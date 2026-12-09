@@ -23,6 +23,9 @@ const plusJakarta = Plus_Jakarta_Sans({
 const HOME_TITLE = 'ExamResizer – Free Photo, Signature & PDF Resizer for All Exams';
 const HOME_DESCRIPTION =
   'Resize photos, signatures, thumb impressions and PDFs for SSC, UPSC, Railway, Banking, NEET, JEE, GATE and other Indian exams. Free, fast and secure.';
+const SOCIAL_IMAGE_URL = 'https://examresizer.online/og-image.png';
+const SOCIAL_IMAGE_ALT =
+  'ExamResizer: free photo, signature and PDF resizer for SSC, UPSC, NEET, JEE, banking and railway exams.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -42,11 +45,20 @@ export const metadata: Metadata = {
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
     locale: 'en_IN',
+    images: [
+      {
+        url: SOCIAL_IMAGE_URL,
+        width: 1200,
+        height: 630,
+        alt: SOCIAL_IMAGE_ALT,
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
+    images: [{ url: SOCIAL_IMAGE_URL, alt: SOCIAL_IMAGE_ALT }],
   },
 };
 
