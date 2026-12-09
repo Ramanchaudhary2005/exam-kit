@@ -10,6 +10,14 @@ const TOOL_PATHS = [
   '/tools/image-converter',
 ];
 
+const POLICY_PATHS = [
+  '/about',
+  '/contact-us',
+  '/privacy-policy',
+  '/terms-and-conditions',
+  '/disclaimer',
+];
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
@@ -36,6 +44,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  const policyEntries: MetadataRoute.Sitemap = POLICY_PATHS.map((path) => ({
+    url: `${SITE_URL}${path}`,
+    lastModified: now,
+    changeFrequency: 'yearly',
+    priority: 0.4,
+  }));
+
   const examEntries: MetadataRoute.Sitemap = EXAMS.filter(
     (exam) => !getPrimaryRootSlugForExam(exam.id),
   ).map((exam) => ({
@@ -45,5 +60,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...homeEntry, ...rootSeoEntries, ...toolEntries, ...examEntries];
+  return [...homeEntry, ...rootSeoEntries, ...toolEntries, ...examEntries, ...policyEntries];
 }

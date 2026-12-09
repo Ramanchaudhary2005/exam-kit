@@ -8,6 +8,11 @@ const SITELINK_HUBS = [
   { href: '/compress-image-to-20kb', label: 'Compress Image to 20KB' },
   { href: '/banking-exam-resizer', label: 'Banking Exam Resizer' },
   { href: '/all-government-exams', label: 'All Government Exams' },
+  { href: '/about', label: 'About Us' },
+  { href: '/contact-us', label: 'Contact Us' },
+  { href: '/privacy-policy', label: 'Privacy Policy' },
+  { href: '/terms-and-conditions', label: 'Terms and Conditions' },
+  { href: '/disclaimer', label: 'Disclaimer' },
 ];
 
 export function Footer() {
@@ -15,7 +20,7 @@ export function Footer() {
     <footer className="border-t border-[#E5E7EB] bg-white">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-5 space-y-3">
         <nav
-          aria-label="Popular exam resizers"
+          aria-label="Site links"
           className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-[#4B5563]"
         >
           {SITELINK_HUBS.map((link) => (

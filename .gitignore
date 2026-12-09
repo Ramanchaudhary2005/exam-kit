@@ -23,3 +23,8 @@ next-env.d.ts
 # misc
 .DS_Store
 *.log
+
+# Local QA testing artifacts
+/qa/
+QA_REPORT.md
+QA_REPORT_AFTER_FIXES.md
