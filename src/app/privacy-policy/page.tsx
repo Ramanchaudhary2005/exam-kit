@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { AnalyticsSettings } from '@/components/analytics/GoogleAnalytics';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -37,9 +38,13 @@ export default function PrivacyPolicyPage() {
           <p>
             Your browser must request the site’s pages and resources from its hosting infrastructure. The hosting provider may process ordinary technical request information, such as network and browser details, to deliver and protect the website under its own policies. ExamResizer does not control the provider’s infrastructure logs.
           </p>
-          <p>
-            The current site does not require an account and does not include advertising, analytics or app-level tracking tools. This policy may be updated if the site’s features or data practices change.
-          </p>
+          <p>With your consent, the site uses Google Analytics 4 (Google LLC) to measure visits and how site tools are used. It receives a pseudonymous online identifier, device/browser and approximate location information, and the safe page path and event details described below. We do not send query strings, page titles, referrer URLs, uploaded files, file names, document contents, passwords, or information entered into tool fields. Analytics is disabled until you opt in; you can reject or change your choice below. Google may process analytics data on its infrastructure under its privacy terms.</p>
+          <p>Analytics events use limited categories such as a tool type, a predefined exam slug, document type, output format, or interface language. We do not use advertising personalization, Google Signals, or advertising cookies for this site.</p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="text-xl font-semibold text-[#1F2937]">Analytics preferences</h2>
+          <AnalyticsSettings />
         </section>
 
         <section className="space-y-2">
