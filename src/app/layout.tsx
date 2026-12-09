@@ -2,7 +2,10 @@ import type { Metadata, Viewport } from 'next';
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
+import { VercelAnalytics } from '@/components/analytics/VercelAnalytics';
+import { SEO_PAGES } from '@/config/seoPages';
 import { SITE_URL } from '@/config/site';
+import { EXAMS } from '@/data/searchIndex';
 import './globals.css';
 
 const inter = Inter({
@@ -23,6 +26,7 @@ const HOME_DESCRIPTION =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  referrer: 'origin',
   title: {
     default: HOME_TITLE,
     template: '%s | ExamResizer',
@@ -69,6 +73,21 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const analyticsSafePaths = [
+    '/',
+    '/about',
+    '/contact-us',
+    '/privacy-policy',
+    '/terms-and-conditions',
+    '/disclaimer',
+    '/tools/image-to-pdf',
+    '/tools/pdf-to-image',
+    '/tools/pdf-compress',
+    '/tools/image-converter',
+    ...SEO_PAGES.map((page) => `/${page.slug}`),
+    ...EXAMS.map((exam) => `/exam/${exam.slug}`),
+  ];
+
   return (
     <html lang="en" className={`${inter.variable} ${plusJakarta.variable}`}>
       <body className="min-h-screen flex flex-col bg-white text-[#1F2937] antialiased">
@@ -79,6 +98,7 @@ export default function RootLayout({
         <Navbar />
         <main className="flex-1 flex flex-col">{children}</main>
         <Footer />
+        <VercelAnalytics safePaths={analyticsSafePaths} />
       </body>
     </html>
   );

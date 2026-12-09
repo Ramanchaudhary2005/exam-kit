@@ -28,3 +28,6 @@ next-env.d.ts
 /qa/
 QA_REPORT.md
 QA_REPORT_AFTER_FIXES.md
+
+# Temporary Vercel Analytics browser testing profile
+/.tmp-va-profile/

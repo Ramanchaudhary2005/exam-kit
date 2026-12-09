@@ -37,7 +37,9 @@ export default function PrivacyPolicyPage() {
           <p>
             Your browser must request the site’s pages and resources from its hosting infrastructure. The hosting provider may process ordinary technical request information, such as network and browser details, to deliver and protect the website under its own policies. ExamResizer does not control the provider’s infrastructure logs.
           </p>
-          <p>ExamResizer currently does not load Google Analytics 4 or send analytics events. No GA4 tracking or analytics cookies are active on this site. If analytics is enabled in the future, this policy will be updated to describe the data collected and your choices.</p>
+          <p>
+            ExamResizer does not load Google Analytics 4 (GA4). We use Vercel Web Analytics for basic page views and visitor counts, without custom events. Before transmission, page URLs are restricted to known site pages and stripped of query parameters and fragments; events for unrecognized URLs are discarded. The browser referrer policy limits referrer information to the referring site’s origin, without its path or query. The analytics integration does not receive selected files, file contents, filenames, form values, email addresses, tokens, or other personal information.
+          </p>
         </section>
 
         <section className="space-y-2">
