@@ -12,6 +12,18 @@ export class EncryptedPdfError extends Error {
   }
 }
 
+/** A safe, user-facing error for unreadable or unsupported PDF input. */
+export class PdfProcessingError extends Error {
+  readonly code = 'PDF_PROCESSING_ERROR';
+  readonly diagnostic: unknown;
+
+  constructor(diagnostic?: unknown) {
+    super('This PDF could not be read or processed. It may be damaged or use an unsupported format.');
+    this.name = 'PdfProcessingError';
+    this.diagnostic = diagnostic;
+  }
+}
+
 export function isBrowser(): boolean {
   return typeof window !== 'undefined' && typeof document !== 'undefined';
 }

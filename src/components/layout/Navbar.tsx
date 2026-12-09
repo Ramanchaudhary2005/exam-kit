@@ -36,7 +36,7 @@ export function Navbar() {
             onClick={() => setDrawerOpen((v) => !v)}
             aria-label="Toggle navigation menu"
             aria-expanded={drawerOpen}
-            className="md:hidden p-1.5 -ml-1.5 rounded-lg text-[#4B5563] hover:bg-gray-100"
+            className="lg:hidden p-1.5 -ml-1.5 rounded-lg text-[#4B5563] hover:bg-gray-100"
           >
             {drawerOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -51,7 +51,7 @@ export function Navbar() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-1"
+          className="hidden lg:flex items-center gap-1"
         >
           {PRIMARY_LINKS.map((item) => {
             const active = pathname === item.href;
@@ -80,7 +80,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {drawerOpen && (
-        <div className="md:hidden border-t border-[#E5E7EB] bg-white px-4 py-3 space-y-3 shadow-md">
+        <div className="lg:hidden border-t border-[#E5E7EB] bg-white px-4 py-3 space-y-3 shadow-md">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280] mb-1.5">
               Popular Exam Hubs

@@ -9,6 +9,7 @@ import type {
 } from '../types/contract';
 import {
   EncryptedPdfError,
+  PdfProcessingError,
   KB,
   assertBrowser,
   bytesToBlob,
@@ -54,7 +55,10 @@ async function openPdfjsDocument(file: Blob, password?: string): Promise<PDFDocu
           : undefined,
       );
     }
-    throw err;
+    if (process.env.NODE_ENV !== 'production') {
+      console.error('[PDF processing diagnostic] PDF.js could not open the input.', err);
+    }
+    throw new PdfProcessingError(err);
   }
 }
 
@@ -153,7 +157,7 @@ export async function pdfToImages(file: Blob, opts: PdfToImageOptions = {}): Pro
       }),
     );
   }
-  await doc.destroy();
+  await doc.loadingTask.destroy();
   return results;
 }
 
@@ -170,7 +174,10 @@ export async function mergePdfs(files: Blob[], fileName = 'merged'): Promise<Pro
       src = await PDFDocument.load(bytes);
     } catch (err) {
       if (isEncryptedPdfLibError(err)) throw new EncryptedPdfError();
-      throw err;
+      if (process.env.NODE_ENV !== 'production') {
+        console.error('[PDF processing diagnostic] pdf-lib could not read an input PDF.', err);
+      }
+      throw new PdfProcessingError(err);
     }
     const pages = await out.copyPages(src, src.getPageIndices());
     pages.forEach((p) => out.addPage(p));
@@ -195,7 +202,7 @@ export async function compressPdf(file: Blob, opts: PdfCompressOptions = {}): Pr
     { dpi: 72, q: 0.4 },
   ];
   const fileName = sanitizeFileName((file as File).name ?? 'compressed', '_compressed.pdf');
-  let last: Uint8Array<ArrayBuffer> | null = null;
+  let best: Uint8Array<ArrayBuffer> | null = null;
   let usedDpi = presets[0].dpi;
 
   for (const preset of presets) {
@@ -220,21 +227,50 @@ export async function compressPdf(file: Blob, opts: PdfCompressOptions = {}): Pr
         height: drawHeight,
       });
     }
-    last = new Uint8Array(await out.save());
-    usedDpi = preset.dpi;
-    const sizeKB = last.length / KB;
+    const candidate = new Uint8Array(await out.save());
+    const sizeKB = candidate.length / KB;
+    if (!best || candidate.length < best.length) {
+      best = candidate;
+      usedDpi = preset.dpi;
+    }
     const withinMaximum = opts.maxKB == null || sizeKB <= opts.maxKB;
     const withinMinimum = opts.minKB == null || sizeKB >= opts.minKB;
-    if (withinMaximum && withinMinimum) break;
+    if (withinMaximum && withinMinimum) {
+      best = candidate;
+      usedDpi = preset.dpi;
+      break;
+    }
     if (opts.minKB != null && sizeKB < opts.minKB) break;
   }
-  await doc.destroy();
+  await doc.loadingTask.destroy();
 
-  const warnings: string[] = ['Pages were rasterised; text is no longer selectable.'];
-  if (opts.maxKB != null && last && last.length / 1024 > opts.maxKB) {
-    warnings.push(`Could not reach ${opts.maxKB} KB; smallest output is ${(last.length / 1024).toFixed(1)} KB at ${usedDpi} DPI.`);
+  const warnings: string[] = [];
+  if (!best) throw new PdfProcessingError(new Error('PDF compression produced no output.'));
+
+  if (best.length >= file.size) {
+    warnings.push('Compression did not reduce this file size; the original PDF is provided.');
+    if (opts.maxKB != null && file.size / KB > opts.maxKB) {
+      warnings.push(`The ${opts.maxKB} KB maximum could not be reached. The original file is ${(file.size / KB).toFixed(1)} KB.`);
+    }
+    if (opts.minKB != null && file.size / KB < opts.minKB) {
+      warnings.push(`The ${opts.minKB} KB minimum could not be reached. The original file is ${(file.size / KB).toFixed(1)} KB.`);
+    }
+    return makeResult({
+      blob: bytesToBlob(new Uint8Array(await file.arrayBuffer()), 'application/pdf'),
+      fileName: sanitizeFileName((file as File).name ?? 'document', '.pdf'),
+      mimeType: 'application/pdf',
+      warnings,
+    });
   }
-  return bytesOut(last!, sanitizeFileName(opts.fileName ?? fileName, '.pdf'), warnings);
+
+  if (opts.maxKB != null && best.length / KB > opts.maxKB) {
+    warnings.push(`Could not reach the ${opts.maxKB} KB maximum; the smallest output is ${(best.length / KB).toFixed(1)} KB at ${usedDpi} DPI.`);
+  }
+  if (opts.minKB != null && best.length / KB < opts.minKB) {
+    warnings.push(`Could not reach the ${opts.minKB} KB minimum; output is ${(best.length / KB).toFixed(1)} KB.`);
+  }
+  warnings.unshift('Pages were rasterised; text is no longer selectable.');
+  return bytesOut(best, sanitizeFileName(opts.fileName ?? fileName, '.pdf'), warnings);
 }
 
 /** Detects a password-protected PDF (pdf-lib refuses to load it). */
@@ -245,7 +281,10 @@ export async function assertNotEncrypted(file: Blob): Promise<void> {
     await PDFDocument.load(bytes);
   } catch (err) {
     if (isEncryptedPdfLibError(err)) throw new EncryptedPdfError();
-    throw err;
+    if (process.env.NODE_ENV !== 'production') {
+      console.error('[PDF processing diagnostic] pdf-lib could not validate the input PDF.', err);
+    }
+    throw new PdfProcessingError(err);
   }
 }
 

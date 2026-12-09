@@ -101,6 +101,9 @@ export function PdfCompressTool({
     result && originalKB > 0
       ? Math.round(((originalKB - result.sizeKB) / originalKB) * 100)
       : null;
+  const originalProvided =
+    mode === 'compress' &&
+    result?.warnings.some((warning) => warning.startsWith('Compression did not reduce this file size'));
 
   return (
     <div className="w-full max-w-2xl mx-auto space-y-5">
@@ -336,7 +339,9 @@ export function PdfCompressTool({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DCFCE7] text-[#16A34A] text-xs font-medium">
               <CheckCircle2 className="w-4 h-4" />
-              {mode === 'compress' && originalKB > 0
+              {originalProvided
+                ? `No size reduction — original ${result.sizeKB.toFixed(1)} KB retained`
+                : mode === 'compress' && originalKB > 0
                 ? `${originalKB.toFixed(1)} KB → ${result.sizeKB.toFixed(1)} KB${
                     savedPct != null && savedPct > 0 ? ` (${savedPct}% smaller)` : ''
                   }`
@@ -359,7 +364,9 @@ export function PdfCompressTool({
             className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#1A73E8] text-white text-sm font-medium hover:bg-[#1557B0] transition-colors"
           >
             <Download className="w-4 h-4" />
-            <span>Download {mode === 'compress' ? 'Compressed PDF' : 'Merged PDF'}</span>
+            <span>
+              Download {originalProvided ? 'Original PDF' : mode === 'compress' ? 'Compressed PDF' : 'Merged PDF'}
+            </span>
           </a>
         </div>
       )}
