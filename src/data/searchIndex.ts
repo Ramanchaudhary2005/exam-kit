@@ -1,0 +1,114 @@
+import raw from './exams.json';
+import type { DocumentSpec, ExamPreset, ExamsDataset } from '../types/contract';
+
+export const DATASET = raw as unknown as ExamsDataset;
+export const EXAMS: ExamPreset[] = DATASET.exams;
+
+const norm = (s: string): string => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const compact = (s: string): string => norm(s).replace(/ /g, '');
+
+type EntryKind = 'id' | 'alias' | 'name' | 'slug' | 'category';
+interface IndexEntry {
+  exam: ExamPreset;
+  kind: EntryKind;
+  key: string;
+  compact: string;
+}
+
+const ENTRIES: IndexEntry[] = EXAMS.flatMap((exam): IndexEntry[] => [
+  { exam, kind: 'id', key: norm(exam.id), compact: compact(exam.id) },
+  { exam, kind: 'slug', key: norm(exam.slug), compact: compact(exam.slug) },
+  { exam, kind: 'name', key: norm(exam.name), compact: compact(exam.name) },
+  ...exam.aliases.map((a): IndexEntry => ({ exam, kind: 'alias', key: norm(a), compact: compact(a) })),
+  { exam, kind: 'category', key: norm(exam.category), compact: compact(exam.category) },
+]);
+
+const BASE_SCORE: Record<EntryKind, number> = { alias: 100, slug: 97, id: 95, name: 70, category: 60 };
+
+function levenshtein(a: string, b: string): number {
+  if (a === b) return 0;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+function scoreEntry(q: string, qc: string, e: IndexEntry): number {
+  const base = BASE_SCORE[e.kind];
+  if (e.key === q || e.compact === qc) return base;
+  if (e.key.startsWith(q) || e.compact.startsWith(qc)) return base - 15;
+  if (qc.length >= 3 && e.compact.includes(qc)) return base - 30;
+  const tokens = q.split(' ');
+  const entryTokens = e.key.split(' ');
+  if (tokens.every((t) => entryTokens.some((x) => x.startsWith(t)))) return base - 35;
+  if (qc.length >= 4 && levenshtein(qc, e.compact) <= 1) return base - 45;
+  return 0;
+}
+
+export interface ExamSearchHit {
+  exam: ExamPreset;
+  score: number;
+  matchedOn: string;
+}
+
+/** Fuzzy search across exam ids, names and aliases. Highest score first. */
+export function searchExams(query: string, limit = 8): ExamSearchHit[] {
+  const q = norm(query);
+  if (!q) return [];
+  const qc = q.replace(/ /g, '');
+  const best = new Map<string, ExamSearchHit>();
+  for (const e of ENTRIES) {
+    const score = scoreEntry(q, qc, e);
+    if (score <= 0) continue;
+    const cur = best.get(e.exam.id);
+    if (!cur || score > cur.score) best.set(e.exam.id, { exam: e.exam, score, matchedOn: e.key });
+  }
+  return [...best.values()]
+    .sort((a, b) => b.score - a.score || a.exam.name.localeCompare(b.exam.name))
+    .slice(0, limit);
+}
+
+/** Exact alias resolver: "IAS" -> UPSC, "SSC CGL" -> SSC, etc. */
+export function resolveAlias(query: string): ExamPreset | undefined {
+  const qc = compact(query);
+  if (!qc) return undefined;
+  const hit = ENTRIES.find((e) => e.kind === 'alias' && e.compact === qc)
+    ?? ENTRIES.find((e) => e.kind === 'name' && e.compact === qc);
+  return hit?.exam;
+}
+
+export function getExamById(id: string): ExamPreset | undefined {
+  return EXAMS.find((e) => e.id === id);
+}
+
+/** Route slug for an exam (kept for existing app/component imports). Prefer `exam.slug`. */
+export function examSlug(exam: ExamPreset): string {
+  return exam.slug;
+}
+
+/** Lookup by the SEO slug used for /exam/[slug] routes. */
+export function getExamBySlug(slug: string): ExamPreset | undefined {
+  const s = slug.trim().toLowerCase();
+  return EXAMS.find((e) => e.slug === s);
+}
+
+/** All slugs, for generateStaticParams in /exam/[slug]. */
+export function getAllExamSlugs(): string[] {
+  return EXAMS.map((e) => e.slug);
+}
+
+/** Exams grouped by category, in dataset order. */
+export function getExamsByCategory(): Record<string, ExamPreset[]> {
+  const out: Record<string, ExamPreset[]> = {};
+  for (const e of EXAMS) (out[e.category] ??= []).push(e);
+  return out;
+}
+
+export function getDocumentSpec(examId: string, docKey: string): DocumentSpec | undefined {
+  return getExamById(examId)?.documents[docKey];
+}

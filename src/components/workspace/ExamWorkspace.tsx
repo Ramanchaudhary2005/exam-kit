@@ -1,0 +1,494 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import { AlertTriangle, Archive, ChevronDown, FileText, Loader2, X } from 'lucide-react';
+import { DATASET } from '@/data/searchIndex';
+import {
+  EncryptedPdfError,
+  ensureDecodable,
+  exportZip,
+  imagesToA4Pdf,
+  processPdfSlot,
+} from '@/engine';
+import type {
+  ExamPreset,
+  ProcessedFileResult,
+  SlotOutputFormat,
+  SpecialTool,
+} from '@/types/contract';
+import { CropModal } from './CropModal';
+import { DocumentSlotCard, type KbVariantMode } from './DocumentSlotCard';
+import { ExamRuleBanner } from './ExamRuleBanner';
+import { SpecialToolModal } from './SpecialToolModal';
+
+interface ExamWorkspaceProps {
+  exam: ExamPreset;
+  /** When set (e.g. on root SEO pages), renders this slot prominently first above the fold. */
+  focusDocumentKey?: string;
+  /** Hide ExamRuleBanner when the parent page already renders its dedicated H1 + spec pill. */
+  hideTopBanner?: boolean;
+}
+
+interface ActiveCropState {
+  docKey: string;
+  file: Blob;
+  imageUrl: string;
+}
+
+interface SlotErrorState {
+  message: string;
+  isEncryptedPdf?: boolean;
+}
+
+function isPdfBlob(file: Blob): boolean {
+  const name = (file as File).name?.toLowerCase() ?? '';
+  return file.type === 'application/pdf' || name.endsWith('.pdf');
+}
+
+export function ExamWorkspace({
+  exam,
+  focusDocumentKey,
+  hideTopBanner = false,
+}: ExamWorkspaceProps) {
+  const [results, setResults] = useState<Record<string, ProcessedFileResult>>({});
+  const [beforeUrls, setBeforeUrls] = useState<Record<string, string>>({});
+  const [sourceFiles, setSourceFiles] = useState<Record<string, Blob>>({});
+  const [outputFormats, setOutputFormats] = useState<Record<string, SlotOutputFormat>>({});
+  const [kbVariants, setKbVariants] = useState<Record<string, KbVariantMode>>({});
+  const [processingSlots, setProcessingSlots] = useState<Record<string, boolean>>({});
+  const [slotErrors, setSlotErrors] = useState<Record<string, SlotErrorState>>({});
+  const [activeCrop, setActiveCrop] = useState<ActiveCropState | null>(null);
+  const [specialModal, setSpecialModal] = useState<{
+    open: boolean;
+    tool: SpecialTool;
+    docKey: string | null;
+  }>({ open: false, tool: 'name_date_strip', docKey: null });
+  const [toastWarning, setToastWarning] = useState<string | null>(null);
+  const [zipping, setZipping] = useState(false);
+
+  const resultsRef = useRef(results);
+  const beforeUrlsRef = useRef(beforeUrls);
+  resultsRef.current = results;
+  beforeUrlsRef.current = beforeUrls;
+
+  useEffect(() => {
+    return () => {
+      Object.values(resultsRef.current).forEach((r) => {
+        if (r?.url) URL.revokeObjectURL(r.url);
+      });
+      Object.values(beforeUrlsRef.current).forEach((u) => {
+        if (u) URL.revokeObjectURL(u);
+      });
+    };
+  }, []);
+
+  const docEntries = Object.entries(exam.documents);
+  const focusedEntry =
+    focusDocumentKey && exam.documents[focusDocumentKey]
+      ? ([focusDocumentKey, exam.documents[focusDocumentKey]] as const)
+      : null;
+  const remainingEntries = focusedEntry
+    ? docEntries.filter(([key]) => key !== focusedEntry[0])
+    : docEntries;
+
+  const uploadableKeys = docEntries
+    .filter(([, spec]) => spec.captureMode !== 'live_camera' && spec.fileType !== 'none')
+    .map(([key]) => key);
+  const hasPdfSlots = docEntries.some(
+    ([, spec]) => spec.fileType === 'pdf' || spec.fileType === 'image_or_pdf',
+  );
+  const readyResults = Object.values(results);
+
+  function getSizeOverride(docKey: string): { minKB?: number; maxKB?: number } | undefined {
+    const spec = exam.documents[docKey];
+    const variant = kbVariants[docKey] ?? 'default';
+    if (variant !== 'alt' || !spec?.sizeKB) return undefined;
+    if (spec.sizeKB.noticeMin != null && spec.sizeKB.noticeMax != null) {
+      return { minKB: spec.sizeKB.noticeMin, maxKB: spec.sizeKB.noticeMax };
+    }
+    if (spec.sizeKB.otrMax != null) {
+      return { minKB: spec.sizeKB.min, maxKB: spec.sizeKB.otrMax };
+    }
+    return undefined;
+  }
+
+  function setSlotError(docKey: string, err: unknown) {
+    const isEnc =
+      err instanceof EncryptedPdfError ||
+      (err as { code?: string })?.code === 'ENCRYPTED_PDF';
+    const message =
+      err instanceof Error
+        ? err.message
+        : isEnc
+        ? 'This PDF is password-protected. Enter the password to unlock it.'
+        : 'Unable to process this file.';
+    setSlotErrors((prev) => ({ ...prev, [docKey]: { message, isEncryptedPdf: isEnc } }));
+    setToastWarning(message);
+  }
+
+  function clearSlotError(docKey: string) {
+    setSlotErrors((prev) => {
+      if (!prev[docKey]) return prev;
+      const next = { ...prev };
+      delete next[docKey];
+      return next;
+    });
+  }
+
+  async function processNonImageSlot(
+    docKey: string,
+    file: Blob,
+    formatOverride?: SlotOutputFormat,
+    password?: string,
+  ) {
+    const spec = exam.documents[docKey];
+    const fmt = formatOverride ?? outputFormats[docKey] ?? 'pdf';
+
+    setProcessingSlots((prev) => ({ ...prev, [docKey]: true }));
+    clearSlotError(docKey);
+    setToastWarning(null);
+
+    try {
+      let processed: ProcessedFileResult;
+      if (spec.fileType === 'pdf') {
+        if (isPdfBlob(file)) {
+          processed = await processPdfSlot(file, spec, {
+            password,
+            fileName: `${exam.id}_${docKey}`,
+          });
+        } else {
+          processed = await imagesToA4Pdf([file], {
+            minKB: spec.sizeKB?.min,
+            maxKB: spec.sizeKB?.max,
+            dpi: spec.dpi ?? 150,
+            fileName: `${exam.id}_${docKey}`,
+          });
+        }
+      } else {
+        processed = await processPdfSlot(file, spec, {
+          output: fmt,
+          password,
+          fileName: `${exam.id}_${docKey}`,
+        });
+      }
+
+      setResults((prev) => {
+        if (prev[docKey]?.url) URL.revokeObjectURL(prev[docKey].url);
+        return { ...prev, [docKey]: processed };
+      });
+      if (processed.warnings.length > 0) {
+        setToastWarning(processed.warnings[0]);
+      }
+    } catch (err) {
+      setSlotError(docKey, err);
+    } finally {
+      setProcessingSlots((prev) => ({ ...prev, [docKey]: false }));
+    }
+  }
+
+  async function handleFileSelected(docKey: string, file: File) {
+    const spec = exam.documents[docKey];
+    clearSlotError(docKey);
+    setToastWarning(null);
+    setSourceFiles((prev) => ({ ...prev, [docKey]: file }));
+
+    if (spec.fileType === 'pdf' || spec.fileType === 'image_or_pdf') {
+      if (!isPdfBlob(file)) {
+        try {
+          const { blob } = await ensureDecodable(file);
+          const previewUrl = URL.createObjectURL(blob);
+          setBeforeUrls((prev) => {
+            if (prev[docKey]) URL.revokeObjectURL(prev[docKey]);
+            return { ...prev, [docKey]: previewUrl };
+          });
+          await processNonImageSlot(docKey, blob);
+        } catch (err) {
+          setSlotError(docKey, err);
+        }
+      } else {
+        setBeforeUrls((prev) => {
+          if (prev[docKey]) URL.revokeObjectURL(prev[docKey]);
+          const next = { ...prev };
+          delete next[docKey];
+          return next;
+        });
+        await processNonImageSlot(docKey, file);
+      }
+      return;
+    }
+
+    try {
+      const { blob, warnings } = await ensureDecodable(file);
+      if (warnings.length > 0) {
+        setToastWarning(warnings.join(' '));
+      }
+      const previewUrl = URL.createObjectURL(blob);
+      setBeforeUrls((prev) => {
+        if (prev[docKey]) URL.revokeObjectURL(prev[docKey]);
+        return { ...prev, [docKey]: previewUrl };
+      });
+      setSourceFiles((prev) => ({ ...prev, [docKey]: blob }));
+      setActiveCrop({ docKey, file: blob, imageUrl: previewUrl });
+    } catch (err) {
+      setSlotError(docKey, err);
+    }
+  }
+
+  function handleOutputFormatChange(docKey: string, format: SlotOutputFormat) {
+    setOutputFormats((prev) => ({ ...prev, [docKey]: format }));
+    const existingSource = sourceFiles[docKey];
+    if (existingSource) {
+      void processNonImageSlot(docKey, existingSource, format);
+    }
+  }
+
+  function handleRecrop(docKey: string) {
+    const file = sourceFiles[docKey];
+    const url = beforeUrls[docKey];
+    if (!file || !url) return;
+    setActiveCrop({ docKey, file, imageUrl: url });
+  }
+
+  function handleCropConfirm(docKey: string, res: ProcessedFileResult) {
+    setResults((prev) => {
+      if (prev[docKey]?.url) URL.revokeObjectURL(prev[docKey].url);
+      return { ...prev, [docKey]: res };
+    });
+    if (res.warnings.length > 0) {
+      setToastWarning(res.warnings[0]);
+    }
+    setActiveCrop(null);
+  }
+
+  function handleClearSlot(docKey: string) {
+    clearSlotError(docKey);
+    setResults((prev) => {
+      if (prev[docKey]?.url) URL.revokeObjectURL(prev[docKey].url);
+      const next = { ...prev };
+      delete next[docKey];
+      return next;
+    });
+    setBeforeUrls((prev) => {
+      if (prev[docKey]) URL.revokeObjectURL(prev[docKey]);
+      const next = { ...prev };
+      delete next[docKey];
+      return next;
+    });
+    setSourceFiles((prev) => {
+      const next = { ...prev };
+      delete next[docKey];
+      return next;
+    });
+  }
+
+  async function handleDownloadZip() {
+    if (readyResults.length === 0) return;
+    setZipping(true);
+    setToastWarning(null);
+    try {
+      const zipRes = await exportZip(readyResults, { zipName: `${exam.id}_documents` });
+      const a = document.createElement('a');
+      a.href = zipRes.url;
+      a.download = zipRes.fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(zipRes.url), 1000);
+    } catch (err) {
+      setToastWarning(err instanceof Error ? err.message : 'ZIP export failed.');
+    } finally {
+      setZipping(false);
+    }
+  }
+
+  const defaultSpecialEntry = docEntries.find(([, spec]) => spec.specialTool != null);
+
+  function renderCard(docKey: string, featured = false) {
+    const spec = exam.documents[docKey];
+    return (
+      <DocumentSlotCard
+        key={docKey}
+        docKey={docKey}
+        spec={spec}
+        beforeUrl={beforeUrls[docKey] ?? null}
+        result={results[docKey] ?? null}
+        outputFormat={outputFormats[docKey] ?? 'pdf'}
+        kbVariant={kbVariants[docKey] ?? 'default'}
+        featured={featured}
+        processing={Boolean(processingSlots[docKey])}
+        slotError={slotErrors[docKey] ?? null}
+        onOutputFormatChange={(fmt) => handleOutputFormatChange(docKey, fmt)}
+        onKbVariantChange={(variant) =>
+          setKbVariants((prev) => ({ ...prev, [docKey]: variant }))
+        }
+        onFileSelected={(file) => void handleFileSelected(docKey, file)}
+        onRetryWithPassword={(pwd) => {
+          const f = sourceFiles[docKey];
+          if (f) void processNonImageSlot(docKey, f, undefined, pwd);
+        }}
+        onRecrop={() => handleRecrop(docKey)}
+        onClear={() => handleClearSlot(docKey)}
+        onOpenSpecialTool={
+          spec.specialTool
+            ? (tool) => setSpecialModal({ open: true, tool, docKey })
+            : undefined
+        }
+      />
+    );
+  }
+
+  return (
+    <div className="flex-1 flex flex-col pb-10">
+      {!hideTopBanner && (
+        <ExamRuleBanner
+          exam={exam}
+          readyCount={readyResults.length}
+          totalUploadableCount={uploadableKeys.length}
+          onOpenSpecialTools={() =>
+            setSpecialModal({
+              open: true,
+              tool: defaultSpecialEntry?.[1].specialTool ?? 'name_date_strip',
+              docKey: defaultSpecialEntry?.[0] ?? null,
+            })
+          }
+        />
+      )}
+
+      {/* Warning Toast / Banner */}
+      {toastWarning && (
+        <div className="max-w-5xl w-full mx-auto px-4 sm:px-6 pt-4">
+          <div
+            role="alert"
+            className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs sm:text-sm text-amber-900 flex items-start justify-between gap-3"
+          >
+            <div className="flex items-start gap-2">
+              <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+              <span>{toastWarning}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setToastWarning(null)}
+              aria-label="Dismiss warning"
+              className="text-amber-700 hover:text-amber-900 shrink-0"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Focused Primary Slot Above the Fold */}
+      {focusedEntry && (
+        <div className="max-w-3xl w-full mx-auto px-4 sm:px-6 pt-4">
+          {renderCard(focusedEntry[0], true)}
+        </div>
+      )}
+
+      {/* Remaining Document Slots */}
+      {remainingEntries.length > 0 && (
+        <div className="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-3">
+          {focusedEntry && (
+            <h2 className="font-display text-sm sm:text-base font-semibold text-[#1F2937]">
+              Other documents for {exam.name}
+            </h2>
+          )}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {remainingEntries.map(([docKey]) => renderCard(docKey, false))}
+          </div>
+        </div>
+      )}
+
+      {/* Collapsible PDF Upload Rules Drawer */}
+      {hasPdfSlots && DATASET.pdfGlobalRules?.length > 0 && (
+        <div className="max-w-5xl w-full mx-auto px-4 sm:px-6 pb-4">
+          <details className="rounded-2xl border border-[#E5E7EB] bg-[#F8FAFC] px-4 sm:px-5 py-3.5 group">
+            <summary className="list-none cursor-pointer flex items-center justify-between gap-2 text-xs sm:text-sm font-medium text-[#1F2937] select-none">
+              <span className="inline-flex items-center gap-2">
+                <FileText className="w-4 h-4 text-[#1A73E8]" />
+                <span>PDF Upload Rules ({DATASET.pdfGlobalRules.length} quick checks)</span>
+              </span>
+              <ChevronDown className="w-4 h-4 text-[#6B7280] transition-transform group-open:rotate-180" />
+            </summary>
+            <ul className="mt-3 pt-3 border-t border-[#E5E7EB] space-y-1.5 text-xs text-[#4B5563]">
+              {DATASET.pdfGlobalRules.map((rule, idx) => (
+                <li key={idx} className="flex items-start gap-2">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#1A73E8] shrink-0" />
+                  <span>{rule}</span>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </div>
+      )}
+
+      {/* Crop Modal */}
+      {activeCrop && (
+        <CropModal
+          open
+          imageUrl={activeCrop.imageUrl}
+          file={activeCrop.file}
+          spec={exam.documents[activeCrop.docKey]}
+          docKey={activeCrop.docKey}
+          examId={exam.id}
+          sizeOverride={getSizeOverride(activeCrop.docKey)}
+          onClose={() => setActiveCrop(null)}
+          onConfirm={(res) => handleCropConfirm(activeCrop.docKey, res)}
+          onError={(err) => setSlotError(activeCrop.docKey, err)}
+        />
+      )}
+
+      {/* Special Tool Modal */}
+      <SpecialToolModal
+        open={specialModal.open}
+        initialTab={specialModal.tool}
+        targetSpec={specialModal.docKey ? exam.documents[specialModal.docKey] : null}
+        targetDocKey={specialModal.docKey}
+        onClose={() => setSpecialModal((prev) => ({ ...prev, open: false }))}
+        onApplyToSlot={(docKey, res) => {
+          clearSlotError(docKey);
+          setBeforeUrls((prev) => {
+            if (prev[docKey]) URL.revokeObjectURL(prev[docKey]);
+            const next = { ...prev };
+            delete next[docKey];
+            return next;
+          });
+          setSourceFiles((prev) => {
+            const next = { ...prev };
+            delete next[docKey];
+            return next;
+          });
+          setResults((prev) => {
+            if (prev[docKey]?.url) URL.revokeObjectURL(prev[docKey].url);
+            return { ...prev, [docKey]: res };
+          });
+        }}
+      />
+
+      {/* Sticky Bottom Action Bar */}
+      {readyResults.length > 0 && (
+        <div className="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-sm border-t border-[#E5E7EB]">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+            <div className="text-xs sm:text-sm text-[#4B5563]">
+              <span className="font-semibold text-[#1F2937]">{readyResults.length}</span>{' '}
+              file{readyResults.length === 1 ? '' : 's'} ready for{' '}
+              <span className="font-medium text-[#1F2937]">{exam.name}</span>
+            </div>
+            <button
+              type="button"
+              onClick={handleDownloadZip}
+              disabled={zipping}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1A73E8] text-white text-xs sm:text-sm font-medium hover:bg-[#1557B0] disabled:opacity-60 transition-colors shrink-0 shadow-xs"
+            >
+              {zipping ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : (
+                <Archive className="w-4 h-4" />
+              )}
+              <span>{zipping ? 'Creating ZIP...' : 'Download All as ZIP'}</span>
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

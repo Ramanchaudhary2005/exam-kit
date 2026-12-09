@@ -1,0 +1,746 @@
+import { getExamById } from '@/data/searchIndex';
+
+export type SeoPageKind =
+  | 'exam'
+  | 'dual_exam'
+  | 'kb_image'
+  | 'kb_pdf_compress'
+  | 'kb_image_to_pdf'
+  | 'directory';
+
+export interface SeoFaqItem {
+  q: string;
+  a: string;
+}
+
+export interface SeoPageConfig {
+  slug: string;
+  kind: SeoPageKind;
+  isSitelinkHub?: boolean;
+  /** If set, this root slug is the canonical URL for that examId (used for sitemap & internal links). */
+  primaryExamId?: string;
+  /** Target examId in src/data/exams.json */
+  examId?: string;
+  /** For dual_exam toggles (e.g., NEET + JEE) */
+  examIds?: string[];
+  /** Primary document slot rendered above the fold */
+  focusDocumentKey?: string;
+  /** For KB utility pages */
+  minKB?: number;
+  maxKB?: number;
+  h1: string;
+  heroSpecPill: string;
+  metaTitle: string;
+  metaDescription: string;
+  rejectionReasons: string[];
+  faqs: SeoFaqItem[];
+  relatedSlugs: string[];
+}
+
+export const SEO_PAGES: SeoPageConfig[] = [
+  // ---- 6 CORE SITELINK HUB PAGES ----
+  {
+    slug: 'ssc-photo-signature-resizer',
+    kind: 'exam',
+    isSitelinkHub: true,
+    primaryExamId: 'ssc',
+    examId: 'ssc',
+    focusDocumentKey: 'signature',
+    h1: 'SSC Photo & Signature Resizer (10–20 KB Exact)',
+    heroSpecPill: 'Signature: 10–20 KB • 6.0×2.0 cm (300 DPI) • Live Webcam Photo Rules',
+    metaTitle: 'SSC Photo & Signature Resizer (10–20 KB, 300 DPI) – CGL, CHSL, MTS, GD',
+    metaDescription:
+      'Resize SSC CGL, CHSL, MTS, GD and CPO signature to exact 10–20 KB JPG at 300 DPI and check MySSC Live Photo rules offline in your browser.',
+    rejectionReasons: [
+      'Uploading a static passport photo instead of capturing Live Photo via the MySSC app or webcam.',
+      'Signature file falling below 10 KB or exceeding 20 KB on the new ssc.gov.in OTR portal.',
+      'Signing in CAPITAL LETTERS or using faint blue ink instead of clear black ink on white paper.',
+      'Blurring signature edges by cropping too loosely around wide margins.',
+    ],
+    faqs: [
+      {
+        q: 'Can I upload a passport photo file on the new ssc.gov.in portal?',
+        a: 'No. SSC OTR and application forms require a Live Photograph captured directly via webcam or the MySSC mobile app on a plain background.',
+      },
+      {
+        q: 'What is the exact SSC signature size in KB and cm?',
+        a: 'SSC requires a JPG signature between 10 KB and 20 KB with a 6.0×2.0 cm aspect ratio (709×236 px at 300 DPI). Some older notices also accept 140×60 px.',
+      },
+      {
+        q: 'Why does my SSC signature become under 10 KB after cropping?',
+        a: 'Small white-background signature JPGs often compress below 10 KB. ExamResizer pads the JFIF comment segment cleanly without reducing visual sharpness so it stays safely inside 10–20 KB.',
+      },
+    ],
+    relatedSlugs: [
+      'ssc-cgl-signature-resizer',
+      'ssc-chsl-signature-resizer',
+      'compress-image-to-20kb',
+      'up-police-signature-resizer',
+    ],
+  },
+  {
+    slug: 'upsc-photo-resizer',
+    kind: 'exam',
+    isSitelinkHub: true,
+    primaryExamId: 'upsc',
+    examId: 'upsc',
+    focusDocumentKey: 'photo',
+    h1: 'UPSC Photo, Triple Signature & PDF Resizer',
+    heroSpecPill: 'Photo: 20–200 KB (300 KB OTR) • Triple Sign: 20–100 KB • PDFs: 50–300 KB',
+    metaTitle: 'UPSC Photo Resizer (20–200 KB), Triple Signature & Certificate PDF Tool',
+    metaDescription:
+      'Resize UPSC CSE, IAS, NDA, CDS and CAPF passport photo (20–200 KB), stack 3 signatures into one JPG, and format 10th/Photo ID PDFs under 300 KB.',
+    rejectionReasons: [
+      'Uploading a single signature instead of the mandatory 3 stacked signatures on a single white sheet.',
+      'Submitting a password-protected e-Aadhaar or DigiLocker PDF for DOB or Photo ID.',
+      'Over-compressing 10th marksheet PDF below the minimum 50 KB threshold.',
+      'Using transparent PNG backgrounds that turn solid black after JPG conversion.',
+    ],
+    faqs: [
+      {
+        q: 'What is the difference between UPSC OTR and CSE application photo limits?',
+        a: 'UPSC OTR allows up to 300 KB, while individual exam applications require 20–200 KB (minimum 350×350 px). Use the OTR/Form toggle right on the Photo card.',
+      },
+      {
+        q: 'How do I create the UPSC Triple Signature JPG?',
+        a: 'Sign 3 times vertically on plain white paper, or upload 3 separate signature photos in our Guided UPSC 3-Sign Tool to stack them into one 400×400 px JPG (20–100 KB).',
+      },
+      {
+        q: 'Should UPSC Photo ID be uploaded as PDF or JPG?',
+        a: 'Older CSE slots accept 20–300 KB A4 PDF while the newer Universal Profile portal accepts 20–200 KB JPG. Switch between Output as PDF and Output as JPG on the Photo ID card.',
+      },
+    ],
+    relatedSlugs: [
+      'nda-photo-signature-resizer',
+      'compress-pdf-to-300kb',
+      'photo-to-pdf-under-300kb',
+      'ssc-photo-signature-resizer',
+    ],
+  },
+  {
+    slug: 'neet-jee-photo-resizer',
+    kind: 'dual_exam',
+    isSitelinkHub: true,
+    examIds: ['neet_ug', 'nta_jee_cuet_net'],
+    focusDocumentKey: 'photo',
+    h1: 'NEET & JEE Photo, Postcard & Signature Resizer (NTA)',
+    heroSpecPill: 'Passport Photo: 10–200 KB • Postcard 4×6" • Signature: 4–50 KB • PDFs: 50–300 KB',
+    metaTitle: 'NEET & JEE Photo Resizer – NTA 10–200 KB Passport, Postcard & Signature',
+    metaDescription:
+      'Switch instantly between NEET UG and JEE Main / CUET / UGC NET NTA presets. Resize passport photos, 4x6 postcard photos, signatures, and category PDFs.',
+    rejectionReasons: [
+      'Less than 80% face visibility or cropped ears in NTA NEET / JEE passport photographs.',
+      'Glare or reflection on spectacles/glasses causing automated NTA validation errors.',
+      'Uploading a passport photo instead of the 4×6 inch (1200×1800 px, 300 DPI) postcard photo in NEET.',
+      'Signature exceeding the 30 KB safe cap used across UGC NET and CUET portals.',
+    ],
+    faqs: [
+      {
+        q: 'What are the NTA photo rules for both NEET UG and JEE Main?',
+        a: 'Both NEET UG and JEE Main require a recent colour JPG (10–200 KB) on a white background with 80% face coverage (including ears) and no glare on spectacles.',
+      },
+      {
+        q: 'Does JEE Main also require a 4×6 inch postcard photograph?',
+        a: 'No, the 4×6 inch postcard photo and 10-finger thumb impression sheet are specific to NEET UG. Use the exam toggle above to see exact required slots.',
+      },
+      {
+        q: 'What is a safe KB size for NTA signatures?',
+        a: 'While JEE allows up to 50–100 KB, UGC NET caps signatures at 30 KB (min 4 KB). Keeping your signature between 10–30 KB works safely across NTA portals.',
+      },
+    ],
+    relatedSlugs: [
+      'neet-photo-resizer',
+      'jee-main-photo-resizer',
+      'gate-photo-resizer',
+      'compress-pdf-to-300kb',
+    ],
+  },
+  {
+    slug: 'compress-image-to-20kb',
+    kind: 'kb_image',
+    isSitelinkHub: true,
+    minKB: 10,
+    maxKB: 20,
+    h1: 'Compress Image to 20KB Online (10–20 KB Exact)',
+    heroSpecPill: 'Target: 10–20 KB JPG • White Background • Optional Pixel & DPI Lock',
+    metaTitle: 'Compress Image to 20KB Online Free (10–20 KB Exact JPG Resizer)',
+    metaDescription:
+      'Compress any JPG, PNG, WebP or iPhone HEIC signature or photo to exact 10–20 KB for SSC, IBPS, SBI, UP Police and Agniveer portals offline in browser.',
+    rejectionReasons: [
+      'Online compressors hitting 20.4 KB, which portals reject because 1 KB = 1024 bytes.',
+      'Signatures dropping to 6 KB and failing minimum 10 KB portal validation.',
+      'PNG transparency turning solid black when saved as JPG without white fill.',
+    ],
+    faqs: [
+      {
+        q: 'Which Indian exam forms require 10–20 KB images?',
+        a: 'SSC (CGL/CHSL/MTS/GD) signatures, IBPS/SBI signatures, UP Police portal signatures, MPSC/TNPSC/JPSC signatures, and Agniveer signatures all require 10–20 KB JPGs.',
+      },
+      {
+        q: 'What happens if my image compresses below 10 KB?',
+        a: 'Our engine pads the JPEG COM segment cleanly without altering a single pixel so your file lands strictly inside 10–20 KB.',
+      },
+      {
+        q: 'Can I also set 200 DPI or 300 DPI for 20 KB files?',
+        a: 'Yes. Select 200 DPI (IBPS/NEET) or 300 DPI (SSC) in the JFIF DPI selector to patch exact header bytes.',
+      },
+    ],
+    relatedSlugs: [
+      'compress-image-to-50kb',
+      'ssc-photo-signature-resizer',
+      'banking-exam-resizer',
+      'up-police-signature-resizer',
+    ],
+  },
+  {
+    slug: 'banking-exam-resizer',
+    kind: 'exam',
+    isSitelinkHub: true,
+    primaryExamId: 'banking_ibps_sbi',
+    examId: 'banking_ibps_sbi',
+    focusDocumentKey: 'photo',
+    h1: 'Banking Exam Photo, Sign, Thumb & Declaration Resizer (IBPS / SBI)',
+    heroSpecPill: 'Photo: 200×230 px (20–50 KB) • Sign: 140×60 px • Thumb: 240×240 px • Decl: 800×400 px • 200 DPI',
+    metaTitle: 'Banking Exam Resizer – IBPS PO, Clerk, SBI, RBI, LIC Photo & Thumb Tool',
+    metaDescription:
+      'Resize IBPS PO/Clerk, SBI PO/Clerk, RBI and LIC documents to strict 200 DPI pixel specs: 200x230 photo, 140x60 sign, 240x240 thumb & 800x400 declaration.',
+    rejectionReasons: [
+      'Uploading a photo that is not strictly 200×230 px or missing 200 DPI JFIF header density.',
+      'Handwritten declaration falling below 50 KB or written in ALL CAPITAL LETTERS.',
+      'Signature written in blue ink or exceeding 20 KB (140×60 px strict box).',
+      'Smudged left thumb ridges or dimensions different from 240×240 px.',
+    ],
+    faqs: [
+      {
+        q: 'Are IBPS PO, IBPS Clerk, SBI PO and LIC AAO sizes identical?',
+        a: 'Yes. IBPS, SBI, RBI Assistant, LIC and NIACL portals follow the same strict 200 DPI dimensions: Photo (200×230 px, 20–50 KB), Signature (140×60 px, 10–20 KB), Left Thumb (240×240 px, 20–50 KB), and Declaration (800×400 px, 50–100 KB).',
+      },
+      {
+        q: 'Why does IBPS reject my 800×400 handwritten declaration if it looks clear?',
+        a: 'IBPS enforces a 50 KB minimum on the handwritten declaration. Simple black-on-white scans often save at 35 KB; ExamResizer pads it cleanly to 50–100 KB.',
+      },
+      {
+        q: 'Does Banking Exam Resizer set 200 DPI metadata automatically?',
+        a: 'Yes. Every IBPS/SBI slot automatically patches bytes 13–17 of the JFIF APP0 header to exact 200 DPI.',
+      },
+    ],
+    relatedSlugs: [
+      'ibps-po-thumb-resizer',
+      'compress-image-to-50kb',
+      'compress-image-to-20kb',
+      'ssc-photo-signature-resizer',
+    ],
+  },
+  {
+    slug: 'all-government-exams',
+    kind: 'directory',
+    isSitelinkHub: true,
+    h1: 'All 36 Indian Government Exam Document Presets',
+    heroSpecPill: 'Central • Banking • Defence • NTA & Teaching • Police • Patwari & Clerk • State PSC',
+    metaTitle: 'All Government Exams Photo, Signature & PDF Size Presets (2026–2027)',
+    metaDescription:
+      'Browse exact photo, signature, thumb impression and PDF upload sizes for all 36 Indian exams: UPSC, SSC, RRB, IBPS, AFCAT, NEET, JEE, GATE, UP Police, BPSC & more.',
+    rejectionReasons: [
+      'Using outdated 2022–2023 blog pixel charts instead of current 2026–2027 OTR and Live Photo portal rules.',
+      'Uploading scanned PDFs with owner/user passwords from DigiLocker or e-Aadhaar.',
+      'Ignoring state-specific tools like UPSSSC dual-script sign or MPESB 3-box combined sheet.',
+    ],
+    faqs: [
+      {
+        q: 'How many government exams are included in ExamResizer?',
+        a: 'ExamResizer covers 36 major Central, Banking, Defence, NTA/Teaching, State Police, Patwari/Clerk, and State PSC portals.',
+      },
+      {
+        q: 'Are my photos and Aadhaar/marksheet PDFs uploaded to any server?',
+        a: 'Never. Every crop, binary-search KB fit, DPI patch, and PDF compression runs 100% locally inside your own browser.',
+      },
+      {
+        q: 'Can I search by exam nickname like IAS, Daroga, or Vyapam?',
+        a: 'Yes. Use the filter box above to match official names, abbreviations, and regional aliases instantly.',
+      },
+    ],
+    relatedSlugs: [
+      'ssc-photo-signature-resizer',
+      'upsc-photo-resizer',
+      'banking-exam-resizer',
+      'neet-jee-photo-resizer',
+    ],
+  },
+
+  // ---- DEDICATED HIGH-INTENT EXAM PAGES ----
+  {
+    slug: 'ssc-cgl-signature-resizer',
+    kind: 'exam',
+    examId: 'ssc',
+    focusDocumentKey: 'signature',
+    h1: 'SSC CGL Signature & Photo Resizer (10–20 KB)',
+    heroSpecPill: 'Signature: 10–20 KB • 6.0×2.0 cm • 300 DPI • Live Photo Guide',
+    metaTitle: 'SSC CGL Signature Resizer (10–20 KB, 6×2 cm) & MySSC Live Photo Rules',
+    metaDescription:
+      'Resize your SSC CGL Tier-1/Tier-2 signature to exact 10–20 KB at 300 DPI (6.0x2.0 cm) and verify MySSC live photograph guidelines.',
+    rejectionReasons: [
+      'Signature width-to-height ratio not matching 6.0×2.0 cm (3:1 horizontal strip).',
+      'Signature file size below 10 KB or above 20 KB causing ssc.gov.in upload rejection.',
+      'Uploading a blurred mobile screenshot or miniature signature surrounded by gray shadows.',
+    ],
+    faqs: [
+      {
+        q: 'What is the SSC CGL signature size for ssc.gov.in OTR?',
+        a: 'SSC CGL requires a horizontal JPG signature between 10 KB and 20 KB in 6.0×2.0 cm proportion (709×236 px at 300 DPI).',
+      },
+      {
+        q: 'Is running-hand signature mandatory for SSC CGL?',
+        a: 'Yes. Signatures in ALL CAPITAL LETTERS or disconnected block letters are rejected during SSC scrutiny.',
+      },
+      {
+        q: 'Do I also need to resize a passport photo for SSC CGL?',
+        a: 'No. SSC CGL uses live webcam/MySSC App photo capture. Only signature (and PwBD scribe PDF if applicable) are uploaded as files.',
+      },
+    ],
+    relatedSlugs: [
+      'ssc-photo-signature-resizer',
+      'ssc-chsl-signature-resizer',
+      'compress-image-to-20kb',
+      'upsc-photo-resizer',
+    ],
+  },
+  {
+    slug: 'ssc-chsl-signature-resizer',
+    kind: 'exam',
+    examId: 'ssc',
+    focusDocumentKey: 'signature',
+    h1: 'SSC CHSL (10+2) Signature Resizer (10–20 KB)',
+    heroSpecPill: 'Signature: 10–20 KB • 300 DPI • 6.0×2.0 cm • MySSC Live Capture',
+    metaTitle: 'SSC CHSL Signature Resizer (10–20 KB, 300 DPI) & Live Photo Rules',
+    metaDescription:
+      'Format SSC CHSL 10+2 signature to exact 10–20 KB JPG at 300 DPI and review MySSC live photo capture instructions in seconds.',
+    rejectionReasons: [
+      'Photographing a printed passport photo during MySSC live capture (instant rejection).',
+      'Signature scanned on ruled notebook paper instead of plain white unruled paper.',
+      'Signature file size exceeding 20 KB or missing clean 3:1 horizontal framing.',
+    ],
+    faqs: [
+      {
+        q: 'Can I use the same resized signature for SSC CHSL and SSC MTS?',
+        a: 'Yes. SSC OTR shares one 10–20 KB (6.0×2.0 cm) signature across SSC CGL, CHSL, MTS, GD, CPO and Stenographer.',
+      },
+      {
+        q: 'What background should I use for the SSC CHSL Live Photo?',
+        a: 'Stand in front of a plain light-colored wall in good lighting without wearing a cap, mask, or dark glasses.',
+      },
+      {
+        q: 'What ink color is safest for SSC CHSL signature?',
+        a: 'Use a black ink ballpoint or gel pen on clean white A4 paper.',
+      },
+    ],
+    relatedSlugs: [
+      'ssc-photo-signature-resizer',
+      'ssc-cgl-signature-resizer',
+      'compress-image-to-20kb',
+      'up-police-signature-resizer',
+    ],
+  },
+  {
+    slug: 'nda-photo-signature-resizer',
+    kind: 'exam',
+    examId: 'upsc',
+    focusDocumentKey: 'photo',
+    h1: 'UPSC NDA Photo & Triple Signature Resizer (20–200 KB)',
+    heroSpecPill: 'Photo: 20–200 KB (300 KB OTR) • 3-Sign: 20–100 KB • Photo ID: 20–300 KB',
+    metaTitle: 'NDA Photo & Signature Resizer (UPSC OTR 20–200 KB, Triple Sign, ID PDF)',
+    metaDescription:
+      'Resize UPSC NDA I & II passport photo (20–200 KB), build the mandatory 3-signature sheet, and format Class 10 / Photo ID PDFs under 300 KB.',
+    rejectionReasons: [
+      'Uploading only 1 signature instead of UPSC’s 3-signature vertical stack.',
+      'Photo resolution smaller than 350×350 px on the UPSC OTR portal.',
+      'Forgetting to keep the exact same original Photo ID uploaded here for the NDA exam hall.',
+    ],
+    faqs: [
+      {
+        q: 'What photo size does UPSC NDA accept?',
+        a: 'UPSC NDA application forms accept 20–200 KB JPG (minimum 350×350 px, recommended 350×450 px), while OTR allows up to 300 KB.',
+      },
+      {
+        q: 'Does NDA require the 3-signature format?',
+        a: 'Yes. On the UPSC Universal / OTR portal, candidates must upload 3 signatures stacked top-to-bottom in one JPG (20–100 KB).',
+      },
+      {
+        q: 'Which document proves Date of Birth for NDA?',
+        a: 'Class 10th Marksheet / Matriculation Certificate uploaded as an unlocked A4 PDF between 50 KB and 300 KB.',
+      },
+    ],
+    relatedSlugs: [
+      'upsc-photo-resizer',
+      'afcat-photo-resizer',
+      'compress-pdf-to-300kb',
+      'photo-to-pdf-under-300kb',
+    ],
+  },
+  {
+    slug: 'gate-photo-resizer',
+    kind: 'exam',
+    primaryExamId: 'gate',
+    examId: 'gate',
+    focusDocumentKey: 'photo',
+    h1: 'GATE 2027 Photo & Signature Resizer (IIT Madras)',
+    heroSpecPill: 'Photo: 200×260–530×690 px (5–600 KB) • Sign: 1:2.75–1:3.75 Ratio (3–300 KB)',
+    metaTitle: 'GATE 2027 Photo & Signature Resizer (IIT Madras Exact Pixel & Ratio)',
+    metaDescription:
+      'Resize GATE 2027 photograph (350x450 px, 60–70% face coverage) and signature (420x140 px, strict 1:2.75–1:3.75 aspect ratio) for GOAPS portal.',
+    rejectionReasons: [
+      'Face occupying less than 60% of the photograph height or wearing tinted glasses.',
+      'Signature aspect ratio outside the strict 1:2.75 to 1:3.75 height-to-width window.',
+      'Dimensions outside GOAPS bounds (Photo 200×260 to 530×690 px; Sign 250×80 to 580×180 px).',
+    ],
+    faqs: [
+      {
+        q: 'What pixel size is guaranteed to pass GATE 2027 GOAPS validation?',
+        a: 'Our preset targets 350×450 px for the photo (strictly inside 200×260 to 530×690 px) and 420×140 px for the signature (exact 1:3 ratio inside 1:2.75–1:3.75).',
+      },
+      {
+        q: 'What is the maximum KB size for GATE 2027 photo and signature?',
+        a: 'GOAPS allows 5–600 KB for the photograph and 3–300 KB for the signature in JPEG/JPG format.',
+      },
+      {
+        q: 'Can I sign with dark blue ink for GATE?',
+        a: 'Yes. GATE accepts either black or dark blue ink running-hand signatures on a white background.',
+      },
+    ],
+    relatedSlugs: [
+      'jee-main-photo-resizer',
+      'neet-photo-resizer',
+      'upsc-photo-resizer',
+      'compress-image-to-50kb',
+    ],
+  },
+  {
+    slug: 'neet-photo-resizer',
+    kind: 'exam',
+    examId: 'neet_ug',
+    primaryExamId: 'neet_ug',
+    focusDocumentKey: 'photo',
+    h1: 'NEET UG Photo, 4×6 Postcard & 10-Finger Resizer',
+    heroSpecPill: 'Photo: 10–200 KB (200 DPI) • Postcard: 4×6" (300 DPI) • Sign: 4–50 KB • 10-Finger: 10–200 KB',
+    metaTitle: 'NEET UG Photo Resizer (10–200 KB), 4×6 Postcard Photo & 10-Finger Sheet',
+    metaDescription:
+      'Format NEET UG passport photo (200 DPI), 4x6 postcard photo (300 DPI), signature, 10-finger thumb impression and 50–300 KB PDFs locally.',
+    rejectionReasons: [
+      'Face covering less than 80% of the passport photo frame or non-white background.',
+      'Uploading a passport-size crop instead of the 4×6 inch (1200×1800 px, 300 DPI) postcard photo.',
+      'Unclear or cut-off fingers on the Left & Right Hand 10-finger impression sheet.',
+      'PDF certificates compressed below 50 KB or locked with a password.',
+    ],
+    faqs: [
+      {
+        q: 'Why does NEET UG ask for both Passport and Postcard photos?',
+        a: 'The passport photo (3.5×4.5 cm, 200 DPI) goes on the admit card header, while the 4×6 inch postcard photo (1200×1800 px, 300 DPI) is pasted at the exam centre.',
+      },
+      {
+        q: 'What should be on the NEET 10-fingers & thumb impression upload?',
+        a: 'All 10 fingers and thumbs of both left and right hands scanned together on a single white sheet (10–200 KB JPG).',
+      },
+      {
+        q: 'What are the NEET PDF limits for 10th, Category and Address Proof?',
+        a: 'All NEET UG supporting documents require unlocked A4 PDFs between 50 KB and 300 KB.',
+      },
+    ],
+    relatedSlugs: [
+      'neet-jee-photo-resizer',
+      'jee-main-photo-resizer',
+      'compress-pdf-to-300kb',
+      'photo-to-pdf-under-300kb',
+    ],
+  },
+  {
+    slug: 'jee-main-photo-resizer',
+    kind: 'exam',
+    examId: 'nta_jee_cuet_net',
+    primaryExamId: 'nta_jee_cuet_net',
+    focusDocumentKey: 'photo',
+    h1: 'JEE Main, CUET & UGC NET Photo Resizer (NTA)',
+    heroSpecPill: 'Photo: 10–200 KB (3.5×4.5 cm) • Sign: 4–30 KB Safe • Certificates: 50–300 KB PDF',
+    metaTitle: 'JEE Main Photo & Signature Resizer (NTA 10–200 KB) – CUET & UGC NET',
+    metaDescription:
+      'Resize JEE Main, CUET UG/PG and UGC NET photos (10–200 KB), signatures (10–30 KB safe) and Category/PwBD PDFs (50–300 KB) cleanly in browser.',
+    rejectionReasons: [
+      'Spectacles causing flash glare over the eyes in NTA photo screening.',
+      'Signature exceeding 30 KB when reused on UGC NET or CUET forms.',
+      'Class 10th or EWS/OBC-NCL PDF exceeding 300 KB or falling under 50 KB.',
+    ],
+    faqs: [
+      {
+        q: 'Can I wear spectacles in my JEE Main passport photo?',
+        a: 'Only if you use glasses regularly and there is zero flash glare hiding your eyes. Removing glasses during capture is safest.',
+      },
+      {
+        q: 'What pixel size works best for JEE Main & CUET photos?',
+        a: '350×450 px (3.5×4.5 cm ratio) between 10 KB and 200 KB on a plain white background.',
+      },
+      {
+        q: 'What is the universal safe KB range for NTA signatures?',
+        a: 'Keeping your signature between 10 KB and 30 KB satisfies JEE Main, CUET UG/PG, and UGC NET together.',
+      },
+    ],
+    relatedSlugs: [
+      'neet-jee-photo-resizer',
+      'neet-photo-resizer',
+      'gate-photo-resizer',
+      'compress-pdf-to-300kb',
+    ],
+  },
+  {
+    slug: 'ibps-po-thumb-resizer',
+    kind: 'exam',
+    examId: 'banking_ibps_sbi',
+    focusDocumentKey: 'left_thumb',
+    h1: 'IBPS PO Left Thumb, Photo & Declaration Resizer (200 DPI)',
+    heroSpecPill: 'Left Thumb: 240×240 px (20–50 KB, 200 DPI) • Photo: 200×230 px • Decl: 800×400 px',
+    metaTitle: 'IBPS PO Left Thumb Resizer (240×240 px, 20–50 KB, 200 DPI) + Declaration',
+    metaDescription:
+      'Resize IBPS PO & Clerk Left Thumb Impression to exact 240x240 px (3x3 cm, 20–50 KB, 200 DPI), plus Photo, Signature, Declaration and 10th PDF.',
+    rejectionReasons: [
+      'Blurred or over-inked thumbprint ridges without clear whorl/loop visibility.',
+      'Dimensions not locked to exact 240×240 px (3×3 cm square) at 200 DPI.',
+      'Uploading right thumb instead of left thumb (unless left thumb is unavailable per notice).',
+    ],
+    faqs: [
+      {
+        q: 'What are the exact IBPS PO Left Thumb Impression specs?',
+        a: '240×240 px (3×3 cm), 20–50 KB JPG at 200 DPI using black or blue ink stamp pad on white paper.',
+      },
+      {
+        q: 'Can I also resize my IBPS Handwritten Declaration on this page?',
+        a: 'Yes. Scroll right below the Left Thumb card to resize your 800×400 px (50–100 KB, 200 DPI) Handwritten Declaration, Photo, Signature, and 10th PDF.',
+      },
+      {
+        q: 'Why does IBPS require 200 DPI in the image header?',
+        a: 'IBPS upload validators inspect JFIF DPI metadata alongside pixel dimensions. ExamResizer patches 200 DPI directly into the JPG header.',
+      },
+    ],
+    relatedSlugs: [
+      'banking-exam-resizer',
+      'compress-image-to-50kb',
+      'compress-image-to-20kb',
+      'compress-pdf-to-300kb',
+    ],
+  },
+  {
+    slug: 'up-police-signature-resizer',
+    kind: 'exam',
+    examId: 'up_police',
+    primaryExamId: 'up_police',
+    focusDocumentKey: 'signature',
+    h1: 'UP Police Signature & DigiLocker PDF Resizer (UPPRPB)',
+    heroSpecPill: 'Signature: 5–20 KB (or 30–50 KB Notice) • Black Ink • Live Photo • PDF ≤300 KB',
+    metaTitle: 'UP Police Signature Resizer (5–20 KB / 30–50 KB) – Constable & SI UPPRPB',
+    metaDescription:
+      'Resize UP Police Constable & SI (UPPRPB) black-ink signature with 5–20 KB portal vs 30–50 KB notice toggle, Live Photo rules, and fallback PDFs.',
+    rejectionReasons: [
+      'Signing with blue pen ink instead of mandatory black ink on white paper.',
+      'Confusion between 5–20 KB live portal validation and 30–50 KB notice text.',
+      'Uploading a static photo instead of capturing the mandatory Live Webcam Photo.',
+    ],
+    faqs: [
+      {
+        q: 'Should my UP Police signature be 5–20 KB or 30–50 KB?',
+        a: 'UPPRPB notices have printed 30–50 KB while the live upload box validates 5–20 KB. Use the built-in Portal vs Notice toggle on the Signature card to match what your form displays.',
+      },
+      {
+        q: 'Is blue ink allowed for UP Police signatures?',
+        a: 'No. UPPRPB strictly requires black ink signatures on plain white paper.',
+      },
+      {
+        q: 'How do I upload 10th, 12th, Caste or Domicile certificates in UP Police?',
+        a: 'DigiLocker fetch is primary. Only if a document is unavailable on DigiLocker, upload an unlocked A4 PDF under 300 KB using the fallback PDF card below.',
+      },
+    ],
+    relatedSlugs: [
+      'compress-image-to-20kb',
+      'compress-pdf-to-300kb',
+      'ssc-photo-signature-resizer',
+      'all-government-exams',
+    ],
+  },
+  {
+    slug: 'afcat-photo-resizer',
+    kind: 'exam',
+    examId: 'afcat',
+    primaryExamId: 'afcat',
+    focusDocumentKey: 'photo',
+    h1: 'AFCAT (01/2027) Photo, Signature & Thumb Resizer',
+    heroSpecPill: 'Photo: 100–200 KB • Signature: 80–150 KB • Thumb: 50–100 KB (Male Left / Female Right)',
+    metaTitle: 'AFCAT Photo Resizer (100–200 KB), Signature (80–150 KB) & Thumb Tool',
+    metaDescription:
+      'Meet updated AFCAT 01/2027 minimum KB limits: Photo 100–200 KB, Signature 80–150 KB, and Thumb Impression 50–100 KB without losing image clarity.',
+    rejectionReasons: [
+      'Photo falling below the updated 100 KB minimum limit (older 10–50 KB photos are rejected).',
+      'Signature failing the strict 80 KB minimum requirement on the AFCAT portal.',
+      'Female candidates uploading Left Thumb instead of Right Thumb (or Male candidates uploading Right Thumb).',
+    ],
+    faqs: [
+      {
+        q: 'Why does AFCAT reject my crisp signature JPG?',
+        a: 'AFCAT 01/2027 requires signatures to be at least 80 KB (80–150 KB). Most clean signatures compress to ~25 KB; ExamResizer pads the JFIF comment segment cleanly above 80 KB without blurring.',
+      },
+      {
+        q: 'Which thumb impression is required for AFCAT?',
+        a: 'Male candidates must upload Left Thumb Impression; Female candidates must upload Right Thumb Impression (50–100 KB JPG).',
+      },
+      {
+        q: 'Is live camera photo capture also needed for AFCAT?',
+        a: 'Yes. Along with uploading your 100–200 KB passport photo, AFCAT requires a live camera capture on the portal.',
+      },
+    ],
+    relatedSlugs: [
+      'nda-photo-signature-resizer',
+      'upsc-photo-resizer',
+      'banking-exam-resizer',
+      'all-government-exams',
+    ],
+  },
+
+  // ---- KB UTILITY LANDING PAGES ----
+  {
+    slug: 'compress-image-to-50kb',
+    kind: 'kb_image',
+    minKB: 20,
+    maxKB: 50,
+    h1: 'Compress Image to 50KB Online (20–50 KB Exact)',
+    heroSpecPill: 'Target: 20–50 KB JPG • White Background • Optional Pixel & DPI Lock',
+    metaTitle: 'Compress Image to 50KB Online Free (20–50 KB Exact JPG Resizer)',
+    metaDescription:
+      'Resize passport photos, thumb impressions and signatures to exact 20–50 KB JPG for IBPS, SBI, UPPSC, BPSC, Agniveer and MPSC forms locally.',
+    rejectionReasons: [
+      'Photo dropping under 20 KB and triggering minimum size validation errors.',
+      'Missing 200 DPI metadata required by banking and medical exam portals.',
+      'HEIC photos from iPhones failing upload on government websites.',
+    ],
+    faqs: [
+      {
+        q: 'Which exams require 20–50 KB photos?',
+        a: 'IBPS PO/Clerk, SBI PO/Clerk, RRB Photo (safe), UPPSC, BPSC, MPSC, TNPSC, JPSC, and Army/Navy Agniveer all accept 20–50 KB JPGs.',
+      },
+      {
+        q: 'Can I set exact pixels like 200×230 px alongside 20–50 KB?',
+        a: 'Yes. Enter optional Width and Height in pixels and pick 200 DPI or 300 DPI before clicking Convert.',
+      },
+      {
+        q: 'Does this tool convert iPhone HEIC files directly?',
+        a: 'Yes. HEIC/HEIF photos are automatically decoded and converted onto a clean white JPG background.',
+      },
+    ],
+    relatedSlugs: [
+      'compress-image-to-20kb',
+      'banking-exam-resizer',
+      'ibps-po-thumb-resizer',
+      'compress-pdf-to-300kb',
+    ],
+  },
+  {
+    slug: 'compress-pdf-to-300kb',
+    kind: 'kb_pdf_compress',
+    minKB: 50,
+    maxKB: 300,
+    h1: 'Compress PDF to 300KB Online (50–300 KB Exact)',
+    heroSpecPill: 'Target: 50–300 KB • Unlocks Password PDFs • Keeps Readable Clarity',
+    metaTitle: 'Compress PDF to 300KB Online Free (50–300 KB Govt Exam Target)',
+    metaDescription:
+      'Compress 10th marksheets, caste certificates, EWS and domicile PDFs to 50–300 KB for UPSC, NEET, JEE, UP Police and State PSC forms offline.',
+    rejectionReasons: [
+      'Over-compressing a 1-page certificate below the 50 KB minimum required by UPSC and NTA.',
+      'Uploading password-protected e-Aadhaar or DigiLocker PDFs directly.',
+      'Including too many high-DPI pages in a single PDF beyond 300 KB.',
+    ],
+    faqs: [
+      {
+        q: 'Why is 50–300 KB the standard PDF range for Indian exam portals?',
+        a: 'UPSC, NEET UG, JEE Main, CUET, IBPS, and most State PSCs require certificate PDFs under 300 KB (and UPSC/NTA reject PDFs under 50 KB).',
+      },
+      {
+        q: 'What if my PDF is password-protected like e-Aadhaar?',
+        a: 'If an encrypted PDF is detected, ExamResizer prompts for its password so you can unlock and compress it safely inside your browser.',
+      },
+      {
+        q: 'Will my PDF stay readable after compression?',
+        a: 'Yes. Our engine steps down DPI/quality gradually starting from 150 DPI and stops as soon as the PDF fits inside your target KB window.',
+      },
+    ],
+    relatedSlugs: [
+      'photo-to-pdf-under-300kb',
+      'upsc-photo-resizer',
+      'neet-photo-resizer',
+      'up-police-signature-resizer',
+    ],
+  },
+  {
+    slug: 'photo-to-pdf-under-300kb',
+    kind: 'kb_image_to_pdf',
+    minKB: 50,
+    maxKB: 300,
+    h1: 'Convert Photo to A4 PDF Under 300KB',
+    heroSpecPill: 'A4 Page Fit (595×842 pt) • 50–300 KB Target • Multi-Page Support',
+    metaTitle: 'Photo to PDF Under 300KB (A4 Size for UPSC, SSC, NEET, State Forms)',
+    metaDescription:
+      'Convert mobile photos of marksheets, Aadhaar, caste or domicile certificates into a clean A4 PDF between 50–300 KB locally in your browser.',
+    rejectionReasons: [
+      'Converting raw phone camera photos into 4 MB non-A4 PDFs that fail portal upload.',
+      'Front and back sides of Aadhaar/marksheet uploaded separately instead of 1 multi-page PDF.',
+      'Spaces or special characters in PDF filenames causing portal errors.',
+    ],
+    faqs: [
+      {
+        q: 'Can I combine front and back photos of my ID or marksheet into one PDF?',
+        a: 'Yes. Select multiple photos (JPG, PNG, WebP, or HEIC), reorder them with the up/down arrows, and export a single A4 PDF under 300 KB.',
+      },
+      {
+        q: 'Does it automatically fit my phone photos to A4 size?',
+        a: 'Yes. Every image is fitted cleanly onto standard A4 pages (595.28 × 841.89 pt) with white margins and preserved aspect ratio.',
+      },
+      {
+        q: 'Are spaces removed from the output PDF filename?',
+        a: 'Yes. Filenames are sanitized to alphanumeric characters and underscores only, matching Indian exam portal requirements.',
+      },
+    ],
+    relatedSlugs: [
+      'compress-pdf-to-300kb',
+      'upsc-photo-resizer',
+      'neet-jee-photo-resizer',
+      'compress-image-to-50kb',
+    ],
+  },
+];
+
+export const SEO_PAGE_MAP = new Map<string, SeoPageConfig>(
+  SEO_PAGES.map((p) => [p.slug, p]),
+);
+
+const PRIMARY_EXAM_SLUG_MAP = new Map<string, string>();
+for (const page of SEO_PAGES) {
+  if (page.primaryExamId) {
+    PRIMARY_EXAM_SLUG_MAP.set(page.primaryExamId, page.slug);
+  }
+}
+
+export function getSeoPageBySlug(slug: string): SeoPageConfig | undefined {
+  return SEO_PAGE_MAP.get(slug.trim().toLowerCase());
+}
+
+export function getAllSeoSlugs(): string[] {
+  return SEO_PAGES.map((p) => p.slug);
+}
+
+export function getSitelinkHubs(): SeoPageConfig[] {
+  return SEO_PAGES.filter((p) => p.isSitelinkHub);
+}
+
+export function getPrimaryRootSlugForExam(examId: string): string | undefined {
+  return PRIMARY_EXAM_SLUG_MAP.get(examId);
+}
+
+/** Canonical href for any examId: prefers its primary root SEO slug if present, else /exam/[slug]. */
+export function getCanonicalExamHref(examId: string): string {
+  const rootSlug = PRIMARY_EXAM_SLUG_MAP.get(examId);
+  if (rootSlug) return `/${rootSlug}`;
+  const exam = getExamById(examId);
+  return exam ? `/exam/${exam.slug}` : '/all-government-exams';
+}

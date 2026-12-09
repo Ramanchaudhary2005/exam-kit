@@ -1,0 +1,3011 @@
+{
+    "schemaVersion": "2.0.0",
+    "lastUpdated": "2026-12",
+    "defaults": {
+        "image": {
+            "mimeType": "image/jpeg",
+            "extension": ".jpg",
+            "backgroundColor": "#FFFFFF"
+        },
+        "pdf": {
+            "mimeType": "application/pdf",
+            "extension": ".pdf",
+            "pageSize": "A4",
+            "recommendedDpi": 150
+        }
+    },
+    "pdfGlobalRules": [
+        "Password-protected PDF (jaise e-Aadhaar ya DigiLocker locked PDF) pehle unlock karein, warna portal reject kar deta hai.",
+        "Jahan minimum 50 KB limit hai (UPSC, NTA), wahan over-compress na karein — 120–250 KB safe target rakhein.",
+        "Phone photo ko direct PDF banane ki jagah A4 page (150–200 DPI) par fit karein.",
+        "Front aur Back dono sides zaroori hon toh single multi-page PDF mein merge karein.",
+        "Filename mein spaces ya special characters (#, &, %, brackets) na rakhein — sirf letters, numbers aur underscore use karein."
+    ],
+    "exams": [
+        {
+            "id": "upsc",
+            "slug": "upsc-cse-nda-cds-photo-signature-pdf",
+            "name": "UPSC (CSE, NDA, CDS, CAPF)",
+            "category": "central",
+            "aliases": [
+                "UPSC",
+                "IAS",
+                "IPS",
+                "NDA",
+                "CDS",
+                "CAPF",
+                "UPSC OTR",
+                "EPFO"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload_and_live",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 200,
+                        "otrMax": 300
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 450,
+                        "minWidth": 350,
+                        "minHeight": 350,
+                        "maxWidth": 1000,
+                        "maxHeight": 1000,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "OTR mein 300 KB tak allowed hai; application form mein 20–200 KB safe hai.",
+                        "Form bharte waqt Live Photo capture bhi zaroori hai."
+                    ]
+                },
+                "signature": {
+                    "label": "Triple Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 100
+                    },
+                    "dimensionsPx": {
+                        "width": 400,
+                        "height": 400,
+                        "minWidth": 350,
+                        "minHeight": 350,
+                        "maxWidth": 1000,
+                        "maxHeight": 1000,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": "triple_signature",
+                    "rules": [
+                        "White paper par black ink se 3 baar upar-neeche sign karke ek hi JPG upload karein."
+                    ]
+                },
+                "class_10_certificate": {
+                    "label": "10th Marksheet / DOB Certificate",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 300
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": "A4",
+                    "dpi": 150,
+                    "specialTool": null,
+                    "rules": [
+                        "Single, unlocked (bina password) readable PDF upload karein.",
+                        "Graduation degree, name-change affidavit aur age-relaxation certificates ki bhi same 50–300 KB PDF limit hai."
+                    ]
+                },
+                "category_pwbd_certificate": {
+                    "label": "Category / EWS / PwBD Certificate",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 300
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": "A4",
+                    "dpi": 150,
+                    "specialTool": null,
+                    "rules": [
+                        "SC/ST/OBC-NCL/EWS/PwBD candidates ke liye unlocked PDF (50–300 KB)."
+                    ]
+                },
+                "photo_id": {
+                    "label": "Photo ID Proof (Aadhaar / PAN / Passport / DL)",
+                    "fileType": "image_or_pdf",
+                    "acceptedFormats": [
+                        "application/pdf",
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 300,
+                        "jpgMax": 200
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": "A4",
+                    "dpi": 150,
+                    "specialTool": null,
+                    "rules": [
+                        "CSE guidelines mein 20–300 KB PDF aur naye Universal Profile portal par 20–200 KB JPG maanga jata hai; upload slot ka extension verify karein.",
+                        "Jo Photo ID upload karenge, exam hall mein wahi original ID le jaani hogi."
+                    ]
+                }
+            }
+        },
+        {
+            "id": "ssc",
+            "slug": "ssc-cgl-chsl-mts-gd-signature-resizer",
+            "name": "SSC (CGL, CHSL, MTS, GD, CPO, Steno)",
+            "category": "central",
+            "aliases": [
+                "SSC",
+                "SSC CGL",
+                "SSC CHSL",
+                "SSC MTS",
+                "SSC GD",
+                "SSC CPO",
+                "Stenographer",
+                "Selection Post"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Live Photograph",
+                    "fileType": "none",
+                    "acceptedFormats": [],
+                    "captureMode": "live_camera",
+                    "required": true,
+                    "sizeKB": null,
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "File upload nahi hoti; webcam ya MySSC App se Live Photo capture hoti hai.",
+                        "Plain background rakhein, seedha camera dekhein, aur printed photo ki photo click na karein."
+                    ]
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 20
+                    },
+                    "dimensionsPx": {
+                        "width": 709,
+                        "height": 236,
+                        "strict": false
+                    },
+                    "physicalSize": "6.0x2.0 cm",
+                    "pageSize": null,
+                    "dpi": 300,
+                    "specialTool": null,
+                    "rules": [
+                        "Kuch notices mein 140x60 px bhi accept hota hai; 6.0x2.0 cm aspect ratio maintain karein."
+                    ]
+                },
+                "pwbd_scribe_pdf": {
+                    "label": "PwBD / Scribe Certificate (Annexure-IA)",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 500,
+                        "safeMax": 200
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": "A4",
+                    "dpi": 150,
+                    "specialTool": null,
+                    "rules": [
+                        "10th marksheet, category certificate aur Photo ID form mein upload nahi hote (sirf details fill hoti hain; physical DV mein check hote hain).",
+                        "Sirf PwBD/Scribe Annexure-IA upload hota hai (usually under 200–500 KB)."
+                    ]
+                }
+            }
+        },
+        {
+            "id": "rrb",
+            "slug": "railway-rrb-ntpc-group-d-alp-photo-signature",
+            "name": "Railway RRB (NTPC, Group D, ALP, JE)",
+            "category": "central",
+            "aliases": [
+                "RRB",
+                "RRB NTPC",
+                "RRB Group D",
+                "RRB ALP",
+                "RRB JE",
+                "Indian Railways"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 30,
+                        "max": 70
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 450,
+                        "strict": false
+                    },
+                    "physicalSize": "35x45 mm",
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "White ya light plain background zaroori hai.",
+                        "320x400 px bhi widely accepted hai."
+                    ]
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 30,
+                        "max": 70,
+                        "safeMax": 49
+                    },
+                    "dimensionsPx": {
+                        "width": 140,
+                        "height": 60,
+                        "minWidth": 140,
+                        "minHeight": 60,
+                        "strict": false
+                    },
+                    "physicalSize": "50x20 mm",
+                    "pageSize": null,
+                    "dpi": null,
+                    "rules": [
+                        "NTPC 2026 notice mein 30–49 KB limit hai; safe side 30–49 KB target karein.",
+                        "Black ink running hand signature; CAPITAL letters reject hote hain."
+                    ]
+                },
+                "sc_st_travel_certificate": {
+                    "label": "SC/ST Certificate (Free Train Travel Pass)",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "min": 1,
+                        "max": 400
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": "A4",
+                    "dpi": 150,
+                    "specialTool": null,
+                    "rules": [
+                        "CEN 2026 notices mein exact limit up to 400 KB PDF hai (minimum KB limit nahi hai).",
+                        "10th marksheet, OBC-NCL, EWS aur Photo ID form mein upload nahi hote — DV mein check hote hain."
+                    ]
+                }
+            }
+        },
+        {
+            "id": "india_post_gds",
+            "slug": "india-post-gds-photo-signature",
+            "name": "India Post GDS",
+            "category": "central",
+            "aliases": [
+                "India Post",
+                "GDS",
+                "Gramin Dak Sevak"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 30,
+                        "max": 100
+                    },
+                    "dimensionsPx": {
+                        "width": 320,
+                        "height": 400,
+                        "strict": true
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Plain background passport photo upload karein."
+                    ]
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 100
+                    },
+                    "dimensionsPx": {
+                        "width": 300,
+                        "height": 120,
+                        "strict": true
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Clean white paper par clear signature karein."
+                    ]
+                }
+            }
+        },
+        {
+            "id": "banking_ibps_sbi",
+            "slug": "ibps-sbi-po-clerk-photo-sign-thumb-declaration",
+            "name": "Banking & Insurance (IBPS, SBI, RBI, LIC, NIACL)",
+            "category": "banking",
+            "aliases": [
+                "IBPS",
+                "IBPS PO",
+                "IBPS Clerk",
+                "IBPS CSA",
+                "IBPS RRB",
+                "IBPS SO",
+                "SBI PO",
+                "SBI Clerk",
+                "RBI Assistant",
+                "LIC AAO",
+                "NIACL"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload_and_live",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 200,
+                        "height": 230,
+                        "strict": true
+                    },
+                    "physicalSize": "3.5x4.5 cm",
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "Light/white background; upload ke saath Live Photo capture bhi hoti hai."
+                    ]
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 20
+                    },
+                    "dimensionsPx": {
+                        "width": 140,
+                        "height": 60,
+                        "strict": true
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "White paper par black ink se running hand mein sign karein.",
+                        "CAPITAL LETTERS mana hain."
+                    ]
+                },
+                "left_thumb": {
+                    "label": "Left Thumb Impression",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 240,
+                        "height": 240,
+                        "strict": true
+                    },
+                    "physicalSize": "3x3 cm",
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "White paper par black ya blue stamp pad se lagayein; ridges clear honi chahiye."
+                    ]
+                },
+                "handwritten_declaration": {
+                    "label": "Handwritten Declaration",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 100
+                    },
+                    "dimensionsPx": {
+                        "width": 800,
+                        "height": 400,
+                        "strict": true
+                    },
+                    "physicalSize": "10x5 cm",
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "English mein apni running handwriting (black ink) mein likhein; CAPITAL letters nahi.",
+                        "50 KB se kam size hone par portal reject kar deta hai."
+                    ]
+                },
+                "class_10_certificate": {
+                    "label": "10th / SSC / SSLC Certificate",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 1,
+                        "max": 500
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": "A4",
+                    "dpi": 150,
+                    "specialTool": null,
+                    "rules": [
+                        "IBPS 2025–2026 forms mein mandatory hai; A4 single PDF max 500 KB.",
+                        "2 pages hon toh merge karke ek hi PDF mein 500 KB ke andar rakhein."
+                    ]
+                },
+                "pwbd_scribe_certificate": {
+                    "label": "PwBD / Scribe Certificate (Clause I/J)",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "min": 1,
+                        "max": 500
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": "A4",
+                    "dpi": 150,
+                    "specialTool": null,
+                    "rules": [
+                        "Category certificate aur Photo ID form mein upload nahi hote; sirf PwBD/Scribe PDF (max 500 KB, A4) upload hota hai."
+                    ]
+                }
+            }
+        },
+        {
+            "id": "afcat",
+            "slug": "afcat-photo-signature-thumb-resizer",
+            "name": "AFCAT (01/2027)",
+            "category": "defence",
+            "aliases": [
+                "AFCAT",
+                "IAF",
+                "Indian Air Force"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload_and_live",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 100,
+                        "max": 200
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 450,
+                        "strict": false
+                    },
+                    "physicalSize": "3.5x4.5 cm",
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "100 KB se kam file reject hoti hai (updated 01/2027 limits).",
+                        "Live photo capture bhi mandatory hai."
+                    ]
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 80,
+                        "max": 150
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 150,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Minimum 80 KB zaroori hai; white paper par clear sign karein."
+                    ]
+                },
+                "thumb": {
+                    "label": "Thumb Impression",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 100
+                    },
+                    "dimensionsPx": {
+                        "width": 240,
+                        "height": 240,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Male candidates: Left Thumb; Female candidates: Right Thumb.",
+                        "Minimum 50 KB maintain karein."
+                    ]
+                }
+            }
+        },
+        {
+            "id": "agniveer",
+            "slug": "army-navy-agniveer-photo-signature",
+            "name": "Army / Navy Agniveer",
+            "category": "defence",
+            "aliases": [
+                "Agniveer",
+                "Indian Army",
+                "Indian Navy",
+                "Agnipath"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 450,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Plain background, clear front view."
+                    ]
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 20
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 150,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "White paper par clear dark ink signature."
+                    ]
+                }
+            }
+        },
+        {
+            "id": "crpf",
+            "slug": "crpf-photo-signature-resizer",
+            "name": "CRPF",
+            "category": "defence",
+            "aliases": [
+                "CRPF",
+                "Central Reserve Police Force"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 100
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 450,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Recent color passport photograph."
+                    ]
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 150,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "White background par clear signature."
+                    ]
+                }
+            }
+        },
+        {
+            "id": "neet_ug",
+            "slug": "neet-ug-nta-photo-postcard-signature-pdf",
+            "name": "NEET UG (NTA)",
+            "category": "nta_engineering_teaching",
+            "aliases": [
+                "NEET",
+                "NEET UG",
+                "NTA NEET"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 200
+                    },
+                    "dimensionsPx": {
+                        "width": 275,
+                        "height": 354,
+                        "strict": false
+                    },
+                    "physicalSize": "3.5x4.5 cm",
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "80% face coverage aur plain white background zaroori hai."
+                    ]
+                },
+                "postcard_photo": {
+                    "label": "Postcard Photograph (4x6 inch)",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 200
+                    },
+                    "dimensionsPx": {
+                        "width": 1200,
+                        "height": 1800,
+                        "strict": false
+                    },
+                    "physicalSize": "4x6 inch",
+                    "pageSize": null,
+                    "dpi": 300,
+                    "specialTool": null,
+                    "rules": [
+                        "Same passport photo ka 4x6 inch postcard version upload karein."
+                    ]
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 4,
+                        "max": 50,
+                        "safeMin": 10
+                    },
+                    "dimensionsPx": {
+                        "width": 275,
+                        "height": 118,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "White paper par black ink se running signature."
+                    ]
+                },
+                "ten_fingers_thumb": {
+                    "label": "Left & Right Hand Fingers + Thumb Impressions",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 200
+                    },
+                    "dimensionsPx": {
+                        "width": 1200,
+                        "height": 800,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Dono haath ki sabhi ungliyan aur anguthe ek white sheet par scan karein."
+                    ]
+                },
+                "class_10_certificate": {
+                    "label": "10th Pass Certificate / Marksheet",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 300
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": "A4",
+                    "dpi": 150,
+                    "specialTool": null,
+                    "rules": [
+                        "Minimum 50 KB aur maximum 300 KB dono strict hain."
+                    ]
+                },
+                "category_pwbd_certificate": {
+                    "label": "Category / PwBD / UDID Certificate",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 300
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": "A4",
+                    "dpi": 150,
+                    "specialTool": null,
+                    "rules": [
+                        "SC/ST/OBC-NCL/EWS/PwBD/UDID certificate single unlocked PDF (50–300 KB)."
+                    ]
+                },
+                "photo_id": {
+                    "label": "Photo ID Proof (Non-Aadhaar/DigiLocker)",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 200,
+                        "safeMin": 50
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Aadhaar/DigiLocker verification par upload nahi lagta.",
+                        "Dusri ID par JPG upload hoti hai (PDF nahi); 50–200 KB JPG sabse safe range hai."
+                    ]
+                },
+                "address_proof": {
+                    "label": "Present & Permanent Address Proof",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 300
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": "A4",
+                    "dpi": 150,
+                    "specialTool": null,
+                    "rules": [
+                        "Present aur permanent address alag hone par dono ko merge karke ek 50–300 KB PDF banayein."
+                    ]
+                }
+            }
+        },
+        {
+            "id": "nta_jee_cuet_net",
+            "slug": "nta-jee-main-cuet-ugc-net-photo-signature-pdf",
+            "name": "JEE Main / CUET / UGC NET (NTA)",
+            "category": "nta_engineering_teaching",
+            "aliases": [
+                "JEE Main",
+                "CUET UG",
+                "CUET PG",
+                "UGC NET",
+                "CSIR NET",
+                "NTA"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 200
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 450,
+                        "strict": false
+                    },
+                    "physicalSize": "3.5x4.5 cm",
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "80% face coverage aur plain white background.",
+                        "Chashme par glare na ho ya chashma utaar kar photo kheenchein."
+                    ]
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 4,
+                        "max": 50,
+                        "safeMax": 30
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 150,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "UGC NET mein 4–30 KB aur JEE mein 100 KB tak allowed hai; 10–30 KB universal safe range hai."
+                    ]
+                },
+                "class_10_certificate": {
+                    "label": "10th Marksheet / Certificate (CUET Mandatory)",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 300
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": "A4",
+                    "dpi": 150,
+                    "specialTool": null,
+                    "rules": [
+                        "CUET mein mandatory; strict 50–300 KB unlocked PDF."
+                    ]
+                },
+                "category_pwbd_certificate": {
+                    "label": "Category / PwBD / UDID Certificate",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 300
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": "A4",
+                    "dpi": 150,
+                    "specialTool": null,
+                    "rules": [
+                        "Strict 50–300 KB unlocked PDF."
+                    ]
+                },
+                "photo_id": {
+                    "label": "Photo ID Proof (Non-Aadhaar/DigiLocker)",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 200
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Aadhaar/DigiLocker par upload nahi lagta; dusri ID JPG format (10–200 KB) mein upload hoti hai."
+                    ]
+                }
+            }
+        },
+        {
+            "id": "gate",
+            "slug": "gate-photo-signature-resizer",
+            "name": "GATE (2027 IIT Madras)",
+            "category": "nta_engineering_teaching",
+            "aliases": [
+                "GATE",
+                "GATE 2027"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 5,
+                        "max": 600
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 450,
+                        "minWidth": 200,
+                        "minHeight": 260,
+                        "maxWidth": 530,
+                        "maxHeight": 690,
+                        "strict": true
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Face 60–70% area cover kare aur background white ho."
+                    ]
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 3,
+                        "max": 300
+                    },
+                    "dimensionsPx": {
+                        "width": 420,
+                        "height": 140,
+                        "minWidth": 250,
+                        "minHeight": 80,
+                        "maxWidth": 580,
+                        "maxHeight": 180,
+                        "strict": true
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Height:Width ratio 1:2.75 se 1:3.75 ke beech hona chahiye.",
+                        "Black ya dark blue ink; running hand signature."
+                    ]
+                }
+            }
+        },
+        {
+            "id": "ctet",
+            "slug": "ctet-cbse-photo-signature-resizer",
+            "name": "CTET (CBSE)",
+            "category": "nta_engineering_teaching",
+            "aliases": [
+                "CTET",
+                "CBSE CTET"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 100,
+                        "portalMax": 200
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 450,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Recent color photo with white background; 2026 portal par 200 KB tak allowed hai."
+                    ]
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 3,
+                        "max": 30
+                    },
+                    "dimensionsPx": {
+                        "width": 256,
+                        "height": 64,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "256x64 px ya 350x150 px dono chalte hain."
+                    ]
+                }
+            }
+        },
+        {
+            "id": "dsssb",
+            "slug": "dsssb-delhi-postcard-photo-sign-thumb",
+            "name": "DSSSB (Delhi)",
+            "category": "nta_engineering_teaching",
+            "aliases": [
+                "DSSSB",
+                "Delhi Subordinate Services Selection Board"
+            ],
+            "documents": {
+                "postcard_photo": {
+                    "label": "Postcard Photograph (5x7 inch)",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 300
+                    },
+                    "dimensionsPx": {
+                        "width": 480,
+                        "height": 672,
+                        "strict": true
+                    },
+                    "physicalSize": "5x7 inch",
+                    "pageSize": null,
+                    "dpi": 96,
+                    "specialTool": null,
+                    "rules": [
+                        "Normal passport ki jagah Postcard size photo upload hoti hai."
+                    ]
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 1,
+                        "max": 20
+                    },
+                    "dimensionsPx": {
+                        "width": 140,
+                        "height": 110,
+                        "strict": true
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Maximum 20 KB; exact 140x110 px."
+                    ]
+                },
+                "left_thumb": {
+                    "label": "Left Thumb Impression",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": null,
+                    "dimensionsPx": {
+                        "width": 110,
+                        "height": 140,
+                        "strict": true
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Exact 110x140 px; current portal KB limit form par verify karein."
+                    ]
+                },
+                "right_thumb": {
+                    "label": "Right Thumb Impression",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": null,
+                    "dimensionsPx": {
+                        "width": 110,
+                        "height": 140,
+                        "strict": true
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Exact 110x140 px; left aur right dono alag-alag upload hote hain."
+                    ]
+                }
+            }
+        },
+        {
+            "id": "up_police",
+            "slug": "up-police-constable-si-signature-pdf",
+            "name": "UP Police (UPPRPB — Constable, SI)",
+            "category": "police",
+            "aliases": [
+                "UP Police",
+                "UPP",
+                "UPPRPB",
+                "UP Police Constable",
+                "UP SI"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Live Webcam Photograph",
+                    "fileType": "none",
+                    "acceptedFormats": [],
+                    "captureMode": "live_camera",
+                    "required": true,
+                    "sizeKB": null,
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Portal par Live Webcam Photo capture hoti hai; static photo upload nahi hoti."
+                    ]
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 5,
+                        "max": 20,
+                        "noticeMin": 30,
+                        "noticeMax": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 140,
+                        "height": 60,
+                        "strict": false
+                    },
+                    "physicalSize": "50x20 mm",
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Portal live validation mein 5–20 KB aur notice mein 30–50 KB mention hota hai — upload box ke neeche likhi live KB limit verify karein.",
+                        "Sirf black ink use karein; blue pen reject ho sakta hai."
+                    ]
+                },
+                "certificates_pdf": {
+                    "label": "10th / 12th / Graduation / Caste / Domicile (Fallback)",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "digilocker_or_upload",
+                    "required": false,
+                    "sizeKB": {
+                        "min": 1,
+                        "max": 300
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": "A4",
+                    "dpi": 150,
+                    "specialTool": null,
+                    "rules": [
+                        "Documents DigiLocker se fetch hote hain; DigiLocker par na hone par scanned PDF under 300 KB upload karein."
+                    ]
+                }
+            }
+        },
+        {
+            "id": "delhi_police",
+            "slug": "delhi-police-constable-hc-mts-signature",
+            "name": "Delhi Police (SSC — Constable, HC, MTS)",
+            "category": "police",
+            "aliases": [
+                "Delhi Police",
+                "DP Constable",
+                "Delhi Police HC",
+                "Delhi Police MTS"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Live Photograph",
+                    "fileType": "none",
+                    "acceptedFormats": [],
+                    "captureMode": "live_camera",
+                    "required": true,
+                    "sizeKB": null,
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Webcam ya MySSC App se Live Photo capture (plain background, no glasses/caps)."
+                    ]
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 20
+                    },
+                    "dimensionsPx": {
+                        "width": 140,
+                        "height": 60,
+                        "strict": false
+                    },
+                    "physicalSize": "4.0x2.0 cm",
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Form mein PDF certificates upload nahi hote; physical DV mein check hote hain."
+                    ]
+                }
+            }
+        },
+        {
+            "id": "punjab_police",
+            "slug": "punjab-police-constable-si-photo-signature",
+            "name": "Punjab Police (Constable / SI — Advt. 01/2026)",
+            "category": "police",
+            "aliases": [
+                "Punjab Police",
+                "PP Constable",
+                "Punjab Police SI"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 80,
+                        "max": 200
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 450,
+                        "strict": false
+                    },
+                    "physicalSize": "3.5x4.5 cm",
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "2026 notification mein minimum 80 KB mandatory hai (purane 20–50 KB presets reject honge).",
+                        "Plain white background rakhein."
+                    ]
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 80,
+                        "max": 200
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 150,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "White paper par clear sign; minimum 80 KB zaroori hai."
+                    ]
+                },
+                "certificates_pdf": {
+                    "label": "10th (Punjabi & DOB), 12th, Category, Domicile, Photo ID, NOC",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": null,
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": "A4",
+                    "dpi": 150,
+                    "specialTool": null,
+                    "rules": [
+                        "Exact per-file KB limit portal upload screen par verify karein (under 300 KB safe default)."
+                    ]
+                }
+            }
+        },
+        {
+            "id": "bihar_police_csbc",
+            "slug": "bihar-police-csbc-constable-photo-hindi-english-sign",
+            "name": "Bihar Police — CSBC (Constable)",
+            "category": "police",
+            "aliases": [
+                "Bihar Police",
+                "CSBC",
+                "Bihar Constable"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 15,
+                        "max": 25
+                    },
+                    "dimensionsPx": {
+                        "width": 200,
+                        "height": 240,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Recent 2 months ki white background photo; tight 15–25 KB limit."
+                    ]
+                },
+                "signature_en": {
+                    "label": "Signature (English)",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 15,
+                        "max": 25
+                    },
+                    "dimensionsPx": {
+                        "width": 220,
+                        "height": 100,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "English aur Hindi signature ki 2 alag JPG files upload hoti hain."
+                    ]
+                },
+                "signature_hi": {
+                    "label": "Signature (Hindi)",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 15,
+                        "max": 25
+                    },
+                    "dimensionsPx": {
+                        "width": 220,
+                        "height": 100,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Alag Hindi signature JPG (15–25 KB); same file repeat karne par form reject hota hai."
+                    ]
+                }
+            }
+        },
+        {
+            "id": "bihar_police_bpssc",
+            "slug": "bihar-police-bpssc-si-photo-signature",
+            "name": "Bihar Police — BPSSC (Sub-Inspector)",
+            "category": "police",
+            "aliases": [
+                "BPSSC",
+                "Bihar Daroga",
+                "Bihar SI",
+                "Bihar Police SI"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 30,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 200,
+                        "height": 230,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Max 50 KB; form mein PDF certificates upload nahi hote (DV mein verify hote hain)."
+                    ]
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 140,
+                        "height": 60,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "White paper par clear dark ink signature (max 50 KB)."
+                    ]
+                }
+            }
+        },
+        {
+            "id": "psssb_punjab",
+            "slug": "psssb-punjab-patwari-clerk-photo-signature",
+            "name": "Punjab — PSSSB (Patwari, Clerk)",
+            "category": "state_patwari_clerk",
+            "aliases": [
+                "PSSSB",
+                "Punjab Patwari",
+                "PSSSB Clerk",
+                "Punjab Clerk"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 450,
+                        "strict": false
+                    },
+                    "physicalSize": "3.5x4.5 cm",
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Max 50 KB; recent passport photo."
+                    ]
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 20,
+                        "extendedMax": 40
+                    },
+                    "dimensionsPx": {
+                        "width": 150,
+                        "height": 60,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Kuch Clerk/Patwari slots mein 40 KB tak allowed hai; 10–20 KB safe target hai."
+                    ]
+                },
+                "certificates_pdf": {
+                    "label": "10th (Punjabi), Graduation, 120-hr Computer/O-Level, Category & Domicile",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": null,
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": "A4",
+                    "dpi": 150,
+                    "specialTool": null,
+                    "rules": [
+                        "Portal slot par exact KB limit check karein (under 300 KB A4 PDF safe default)."
+                    ]
+                }
+            }
+        },
+        {
+            "id": "rssb_rajasthan",
+            "slug": "rajasthan-rssb-rsmssb-patwari-ldc-cet",
+            "name": "Rajasthan — RSSB / RSMSSB (Patwari, LDC, CET)",
+            "category": "state_patwari_clerk",
+            "aliases": [
+                "RSSB",
+                "RSMSSB",
+                "Rajasthan Patwari",
+                "Rajasthan LDC",
+                "Rajasthan CET",
+                "SSO OTR"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 100,
+                        "altMin": 20,
+                        "altMax": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 450,
+                        "minWidth": 240,
+                        "minHeight": 320,
+                        "maxWidth": 480,
+                        "maxHeight": 640,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Kuch SSO forms mein 20–50 KB limit hoti hai; exact slot rule verify karein."
+                    ]
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50,
+                        "altMin": 10,
+                        "altMax": 20
+                    },
+                    "dimensionsPx": {
+                        "width": 280,
+                        "height": 80,
+                        "minWidth": 280,
+                        "minHeight": 80,
+                        "maxWidth": 560,
+                        "maxHeight": 160,
+                        "strict": false
+                    },
+                    "physicalSize": "7x2 cm",
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "7x2 cm box proportion maintain karein; certificates mainly DV ke waqt check hote hain."
+                    ]
+                }
+            }
+        },
+        {
+            "id": "upsssc",
+            "slug": "upsssc-lekhpal-patwari-pet-junior-assistant",
+            "name": "UP — UPSSSC (PET, Lekhpal / Patwari, Junior Assistant)",
+            "category": "state_patwari_clerk",
+            "aliases": [
+                "UPSSSC",
+                "UPSSSC PET",
+                "UP Lekhpal",
+                "UP Patwari",
+                "Junior Assistant",
+                "VDO"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50,
+                        "petMax": 100
+                    },
+                    "dimensionsPx": {
+                        "width": 276,
+                        "height": 354,
+                        "strict": false
+                    },
+                    "physicalSize": "3.5x4.5 cm",
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Lekhpal/Junior Assistant mein 20–50 KB (PET portal par 50–100 KB / 350x450 px bhi chalta hai)."
+                    ]
+                },
+                "signature": {
+                    "label": "Dual-Script Signature (English Sign + Hindi Full Name)",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 30,
+                        "petMax": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 276,
+                        "height": 118,
+                        "minWidth": 132,
+                        "minHeight": 57,
+                        "strict": false
+                    },
+                    "physicalSize": "3.5x1.5 cm",
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": "dual_script_sign",
+                    "rules": [
+                        "Ek hi white paper par upar English signature aur theek neeche Devanagari (Hindi) mein poora naam likh kar scan karein.",
+                        "Sirf English signature upload karna sabse bada rejection reason hai."
+                    ]
+                }
+            }
+        },
+        {
+            "id": "hssc_haryana",
+            "slug": "hssc-haryana-cet-patwari-clerk-photo-pdf",
+            "name": "Haryana — HSSC (CET, Patwari, Clerk)",
+            "category": "state_patwari_clerk",
+            "aliases": [
+                "HSSC",
+                "Haryana CET",
+                "Haryana Patwari",
+                "Haryana Clerk",
+                "Group C",
+                "Group D"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph (with Name & Date)",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50,
+                        "extendedMax": 100
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 450,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": "name_date_strip",
+                    "rules": [
+                        "Photo par Name + Date strip aksar mandatory hoti hai; Group C kuch portals par 10–100 KB allowed hai."
+                    ]
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 20,
+                        "extendedMax": 100
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 150,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "White paper par clear dark ink signature."
+                    ]
+                },
+                "board_university_certificate": {
+                    "label": "Board / University Certificate",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 500
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": "A4",
+                    "dpi": 150,
+                    "specialTool": null,
+                    "rules": [
+                        "10–500 KB unlocked PDF."
+                    ]
+                },
+                "qualification_category_certificate": {
+                    "label": "Qualification / Category Certificate",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 100
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": "A4",
+                    "dpi": 150,
+                    "specialTool": null,
+                    "rules": [
+                        "Tight 10–100 KB PDF limit (post-wise vary karta hai)."
+                    ]
+                }
+            }
+        },
+        {
+            "id": "bssc_bihar",
+            "slug": "bssc-bihar-inter-level-clerk-cgl-photo-sign-pdf",
+            "name": "Bihar — BSSC (Inter Level Clerk / CGL)",
+            "category": "state_patwari_clerk",
+            "aliases": [
+                "BSSC",
+                "BSSC Inter Level",
+                "BSSC CGL",
+                "Bihar Clerk"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload_and_live",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 200,
+                        "height": 230,
+                        "strict": false
+                    },
+                    "physicalSize": "3.5x4.5 cm",
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Upload ke saath Live Webcam Photo bhi leni hoti hai."
+                    ]
+                },
+                "signature_en": {
+                    "label": "Signature (English)",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 20
+                    },
+                    "dimensionsPx": {
+                        "width": 280,
+                        "height": 80,
+                        "minWidth": 280,
+                        "minHeight": 80,
+                        "maxWidth": 560,
+                        "maxHeight": 160,
+                        "strict": false
+                    },
+                    "physicalSize": "7x2 cm",
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "English aur Hindi signature ki 2 alag JPG files upload hoti hain."
+                    ]
+                },
+                "signature_hi": {
+                    "label": "Signature (Hindi)",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 20
+                    },
+                    "dimensionsPx": {
+                        "width": 280,
+                        "height": 80,
+                        "minWidth": 280,
+                        "minHeight": 80,
+                        "maxWidth": 560,
+                        "maxHeight": 160,
+                        "strict": false
+                    },
+                    "physicalSize": "7x2 cm",
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Hindi signature alag JPG (10–20 KB) mein upload karein."
+                    ]
+                },
+                "certificates_pdf": {
+                    "label": "Marksheets & Category Certificates",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 200,
+                        "extendedMax": 1024
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": "A4",
+                    "dpi": 150,
+                    "specialTool": null,
+                    "rules": [
+                        "Usually 50–200 KB PDF (kuch posts mein 1 MB tak allowed hota hai)."
+                    ]
+                }
+            }
+        },
+        {
+            "id": "mpesb_vyapam",
+            "slug": "mpesb-vyapam-mp-patwari-group-4-template",
+            "name": "MP — MPESB / Vyapam (MP Patwari, Group 4)",
+            "category": "state_patwari_clerk",
+            "aliases": [
+                "MPESB",
+                "Vyapam",
+                "MP Patwari",
+                "MP Group 4",
+                "MP Online Profile"
+            ],
+            "documents": {
+                "combined_template": {
+                    "label": "Combined 3-Box Template (Photo with Name+Date + Sign + Self-Declaration)",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 100,
+                        "max": 220,
+                        "safeMin": 150,
+                        "safeMax": 200
+                    },
+                    "dimensionsPx": {
+                        "width": 800,
+                        "height": 1100,
+                        "strict": false
+                    },
+                    "physicalSize": "4x5 cm photo box inside template",
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": "mpesb_combined_template",
+                    "rules": [
+                        "Alag photo aur sign upload nahi hote — MP Online Vyapam ke 3-box template mein Photo (Name+Date ke saath), Running Signature aur Handwritten Declaration ek hi JPG mein (max 220 KB, ideal 150–200 KB) upload hota hai."
+                    ]
+                },
+                "marksheet_category_jpg": {
+                    "label": "10th Marksheet & Caste / PwD Certificate",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 150,
+                        "max": 200
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": 150,
+                    "specialTool": null,
+                    "rules": [
+                        "10th marksheet aur Caste/PwD certificate 150–200 KB JPG format mein upload hote hain."
+                    ]
+                },
+                "cpct_graduation_pdf": {
+                    "label": "CPCT Scorecard & Graduation Certificate",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "min": 100,
+                        "max": 200
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": "A4",
+                    "dpi": 150,
+                    "specialTool": null,
+                    "rules": [
+                        "100–200 KB unlocked PDF."
+                    ]
+                }
+            }
+        },
+        {
+            "id": "uppsc",
+            "slug": "uppsc-up-pcs-ro-aro-photo-signature",
+            "name": "UPPSC (Uttar Pradesh)",
+            "category": "state_psc",
+            "aliases": [
+                "UPPSC",
+                "UP PCS",
+                "RO ARO"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50,
+                        "extendedMax": 100
+                    },
+                    "dimensionsPx": {
+                        "width": 180,
+                        "height": 216,
+                        "strict": false
+                    },
+                    "physicalSize": "3.5x4.5 cm",
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Kuch forms mein 100 KB tak allowed hai; 20–50 KB safe hai."
+                    ]
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 30
+                    },
+                    "dimensionsPx": {
+                        "width": 216,
+                        "height": 108,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": []
+                }
+            }
+        },
+        {
+            "id": "bpsc",
+            "slug": "bpsc-bihar-psc-tre-photo-signature",
+            "name": "BPSC (Bihar)",
+            "category": "state_psc",
+            "aliases": [
+                "BPSC",
+                "BPSC TRE",
+                "Bihar PSC"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 250,
+                        "height": 250,
+                        "strict": true
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": []
+                },
+                "signature_en": {
+                    "label": "Signature (English)",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 20
+                    },
+                    "dimensionsPx": {
+                        "width": 220,
+                        "height": 100,
+                        "strict": true
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "English aur Hindi dono signatures alag upload karni hoti hain."
+                    ]
+                },
+                "signature_hi": {
+                    "label": "Signature (Hindi)",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 20
+                    },
+                    "dimensionsPx": {
+                        "width": 220,
+                        "height": 100,
+                        "strict": true
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Hindi signature alag JPG file mein upload karein."
+                    ]
+                }
+            }
+        },
+        {
+            "id": "ppsc",
+            "slug": "ppsc-punjab-pcs-photo-signature",
+            "name": "PPSC (Punjab)",
+            "category": "state_psc",
+            "aliases": [
+                "PPSC",
+                "Punjab PCS"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 40
+                    },
+                    "dimensionsPx": {
+                        "width": 140,
+                        "height": 177,
+                        "strict": true
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": []
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 40
+                    },
+                    "dimensionsPx": {
+                        "width": 140,
+                        "height": 80,
+                        "strict": true
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": []
+                }
+            }
+        },
+        {
+            "id": "hpsc",
+            "slug": "hpsc-hcs-haryana-psc-photo-signature",
+            "name": "HPSC (Haryana)",
+            "category": "state_psc",
+            "aliases": [
+                "HPSC",
+                "HCS",
+                "Haryana PSC"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 100
+                    },
+                    "dimensionsPx": {
+                        "width": 138,
+                        "height": 177,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": []
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 138,
+                        "height": 59,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": []
+                }
+            }
+        },
+        {
+            "id": "rpsc",
+            "slug": "rpsc-ras-rajasthan-psc-photo-signature",
+            "name": "RPSC (Rajasthan)",
+            "category": "state_psc",
+            "aliases": [
+                "RPSC",
+                "RAS",
+                "Rajasthan PSC"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 100
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 450,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": []
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 280,
+                        "height": 80,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": []
+                }
+            }
+        },
+        {
+            "id": "mppsc",
+            "slug": "mppsc-mp-pcs-photo-signature",
+            "name": "MPPSC (Madhya Pradesh)",
+            "category": "state_psc",
+            "aliases": [
+                "MPPSC",
+                "MP PCS"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 25,
+                        "max": 200
+                    },
+                    "dimensionsPx": {
+                        "width": 275,
+                        "height": 354,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": []
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 25,
+                        "max": 200
+                    },
+                    "dimensionsPx": {
+                        "width": 275,
+                        "height": 118,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": []
+                }
+            }
+        },
+        {
+            "id": "mpsc",
+            "slug": "mpsc-maharashtra-psc-photo-signature",
+            "name": "MPSC (Maharashtra)",
+            "category": "state_psc",
+            "aliases": [
+                "MPSC",
+                "Maharashtra PSC"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 275,
+                        "height": 354,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": []
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 20
+                    },
+                    "dimensionsPx": {
+                        "width": 275,
+                        "height": 118,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": []
+                }
+            }
+        },
+        {
+            "id": "tnpsc",
+            "slug": "tnpsc-tamil-nadu-psc-photo-signature",
+            "name": "TNPSC (Tamil Nadu)",
+            "category": "state_psc",
+            "aliases": [
+                "TNPSC",
+                "TNPSC Group 1",
+                "TNPSC Group 4"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 275,
+                        "height": 354,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": []
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 20
+                    },
+                    "dimensionsPx": {
+                        "width": 275,
+                        "height": 118,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": []
+                }
+            }
+        },
+        {
+            "id": "jpsc",
+            "slug": "jpsc-jharkhand-psc-photo-signature",
+            "name": "JPSC (Jharkhand)",
+            "category": "state_psc",
+            "aliases": [
+                "JPSC",
+                "Jharkhand PSC"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 275,
+                        "height": 354,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": []
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 20
+                    },
+                    "dimensionsPx": {
+                        "width": 275,
+                        "height": 118,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": []
+                }
+            }
+        },
+        {
+            "id": "wbcs",
+            "slug": "wbcs-wbpsc-photo-signature",
+            "name": "WBCS (WBPSC)",
+            "category": "state_psc",
+            "aliases": [
+                "WBCS",
+                "WBPSC",
+                "West Bengal PSC"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 100
+                    },
+                    "dimensionsPx": {
+                        "width": 138,
+                        "height": 177,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": []
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 20
+                    },
+                    "dimensionsPx": {
+                        "width": 138,
+                        "height": 59,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": []
+                }
+            }
+        },
+        {
+            "id": "gpsc",
+            "slug": "gpsc-gujarat-psc-photo-signature",
+            "name": "GPSC (Gujarat)",
+            "category": "state_psc",
+            "aliases": [
+                "GPSC",
+                "Gujarat PSC"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 15
+                    },
+                    "dimensionsPx": {
+                        "width": 130,
+                        "height": 180,
+                        "strict": true
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Very tight 10–15 KB window; compression quality binary-search se tune karein."
+                    ]
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 15
+                    },
+                    "dimensionsPx": {
+                        "width": 275,
+                        "height": 90,
+                        "strict": true
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": []
+                }
+            }
+        },
+        {
+            "id": "kpsc",
+            "slug": "kpsc-kerala-psc-thulasi-photo-signature",
+            "name": "KPSC (Kerala)",
+            "category": "state_psc",
+            "aliases": [
+                "KPSC",
+                "Kerala PSC",
+                "Thulasi"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 30
+                    },
+                    "dimensionsPx": {
+                        "width": 150,
+                        "height": 200,
+                        "strict": true
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": []
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 30
+                    },
+                    "dimensionsPx": {
+                        "width": 150,
+                        "height": 100,
+                        "strict": true
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": []
+                }
+            }
+        }
+    ]
+}
