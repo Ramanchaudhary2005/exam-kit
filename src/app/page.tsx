@@ -34,12 +34,12 @@ export default function HomePage() {
     <div className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 py-10 sm:py-16">
       <div className="w-full max-w-3xl mx-auto flex flex-col items-center text-center">
         {/* Minimal Brand Hero */}
-        <h1 className="mb-2.5 flex items-center justify-center">
+        <div className="mb-2.5 flex items-center justify-center">
           <BrandLogo size="lg" />
+        </div>
+        <h1 className="text-sm sm:text-base text-[#6B7280] mb-7 max-w-xl">
+          Free Photo, Signature &amp; PDF Resizer for Government Exams
         </h1>
-        <p className="text-sm sm:text-base text-[#6B7280] mb-7 max-w-xl">
-          Exact photo, signature, thumb &amp; PDF sizes for Indian Govt exams
-        </p>
 
         {/* Google-style Centered Search */}
         <div className="w-full mb-5">
