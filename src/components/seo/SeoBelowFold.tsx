@@ -172,6 +172,29 @@ export function SeoBelowFold({ page, exams }: SeoBelowFoldProps) {
           )
         )}
 
+        {(page.intro || page.usageSteps?.length || page.limitations) && (
+          <div className="space-y-3">
+            <h2 className="font-display text-lg font-semibold text-[#1F2937]">
+              How to use this tool
+            </h2>
+            {page.intro && (
+              <p className="text-sm text-[#4B5563] leading-relaxed">{page.intro}</p>
+            )}
+            {page.usageSteps && page.usageSteps.length > 0 && (
+              <ol className="list-decimal list-inside space-y-2 rounded-2xl border border-[#E5E7EB] bg-white p-5 text-sm text-[#374151]">
+                {page.usageSteps.map((step, idx) => (
+                  <li key={idx}>{step}</li>
+                ))}
+              </ol>
+            )}
+            {page.limitations && (
+              <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-[#4B5563] leading-relaxed">
+                {page.limitations}
+              </p>
+            )}
+          </div>
+        )}
+
         {/* 2. Common Rejection Reasons */}
         <div className="space-y-3">
           <h2 className="font-display text-lg font-semibold text-[#1F2937]">

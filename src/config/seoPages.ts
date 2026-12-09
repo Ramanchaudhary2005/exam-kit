@@ -32,6 +32,9 @@ export interface SeoPageConfig {
   heroSpecPill: string;
   metaTitle: string;
   metaDescription: string;
+  intro?: string;
+  usageSteps?: string[];
+  limitations?: string;
   rejectionReasons: string[];
   faqs: SeoFaqItem[];
   relatedSlugs: string[];
@@ -707,6 +710,239 @@ export const SEO_PAGES: SeoPageConfig[] = [
       'neet-jee-photo-resizer',
       'compress-image-to-50kb',
     ],
+  },
+  {
+    slug: 'compress-pdf-to-200kb',
+    kind: 'kb_pdf_compress',
+    maxKB: 200,
+    h1: 'Compress PDF to 200KB Online',
+    heroSpecPill: 'Maximum: 200 KB PDF â€¢ Processed locally in your browser',
+    metaTitle: 'Compress PDF to 200KB Online | ExamResizer',
+    metaDescription:
+      'Reduce a PDF toward a 200 KB maximum with a browser-based compressor. Set the size limit, process your document locally, and review the output before uploading.',
+    intro:
+      'Set a 200 KB maximum for a PDF and process it in your browser. The tool reports when the source document cannot be reduced to the requested limit.',
+    usageSteps: [
+      'Select or drop the PDF you want to compress.',
+      'The maximum size is prefilled at 200 KB; adjust the limit if your destination form asks for another value.',
+      'Start compression, then check the output size and readability before saving or uploading it.',
+    ],
+    limitations:
+      'The result depends on the PDF content, page count, and scan quality. Compression may rasterize pages and reduce image clarity; a file may remain above the limit if it cannot be reduced further.',
+    rejectionReasons: [
+      'Assuming every scanned or multi-page PDF can be reduced below 200 KB.',
+      'Using a compressed scan without checking that small text and signatures remain readable.',
+      'Uploading a PDF without checking the destination form’s own size and page requirements.',
+    ],
+    faqs: [
+      {
+        q: 'Can this tool always make a PDF smaller than 200 KB?',
+        a: 'No. The result depends on the original PDF, its page count, and its images. The tool reports when it cannot reach the requested maximum.',
+      },
+      {
+        q: 'Will PDF compression affect selectable text?',
+        a: 'This compressor rasterizes pages to reduce file size, so text may no longer be selectable. Review the saved result before using it.',
+      },
+      {
+        q: 'Are my PDF files uploaded for compression?',
+        a: 'No. The tool processes the selected document in your browser.',
+      },
+    ],
+    relatedSlugs: ['compress-pdf-to-100kb', 'compress-pdf-to-300kb', 'photo-to-pdf-under-300kb'],
+  },
+  {
+    slug: 'compress-pdf-to-100kb',
+    kind: 'kb_pdf_compress',
+    maxKB: 100,
+    h1: 'Compress PDF to 100KB Online',
+    heroSpecPill: 'Maximum: 100 KB PDF â€¢ Processed locally in your browser',
+    metaTitle: 'Compress PDF to 100KB Online | ExamResizer',
+    metaDescription:
+      'Try to reduce a PDF to a 100 KB maximum with a local browser-based compressor. Review compression limits, page readability, and the final file size before use.',
+    intro:
+      'Use the prefilled 100 KB maximum when a form sets a tight PDF limit. Check the output carefully, especially for scanned documents and multi-page files.',
+    usageSteps: [
+      'Select or drop the PDF you want to compress.',
+      'Confirm the maximum size is set to 100 KB and enter a password if the selected PDF requires one.',
+      'Start compression, then review the reported output size and page readability before saving.',
+    ],
+    limitations:
+      'A 100 KB limit may be too small for some documents. Compression can reduce image clarity and rasterize pages; the tool may report that the requested limit was not reached.',
+    rejectionReasons: [
+      'Expecting a detailed scan or long PDF to fit under 100 KB without image quality loss.',
+      'Not checking that reduced text remains readable at normal viewing size.',
+      'Ignoring a warning that the compressed output is still over the requested limit.',
+    ],
+    faqs: [
+      {
+        q: 'Will every PDF compress to 100 KB?',
+        a: 'No. Some PDFs contain too many pages or detailed scans to reach 100 KB. The compressor reports when it cannot reach the requested maximum.',
+      },
+      {
+        q: 'Does compressing a PDF to 100 KB preserve its original quality?',
+        a: 'Not always. Reducing a PDF this much can lower scan clarity, and this compressor rasterizes pages. Check that all text remains legible.',
+      },
+      {
+        q: 'Can I use this for password-protected PDFs?',
+        a: 'Yes. If a selected PDF requires a password, enter it when the tool prompts you.',
+      },
+    ],
+    relatedSlugs: ['compress-pdf-to-200kb', 'compress-pdf-to-300kb', 'photo-to-pdf-under-300kb'],
+  },
+  {
+    slug: 'signature-resizer',
+    kind: 'kb_image',
+    minKB: 10,
+    maxKB: 20,
+    h1: 'Signature Resizer: Resize Signatures to 10–20 KB',
+    heroSpecPill: 'Signature JPG: 10–20 KB â€¢ Optional pixel dimensions',
+    metaTitle: 'Signature Resizer: 10–20 KB JPG and Custom Pixels | ExamResizer',
+    metaDescription:
+      'Resize a signature image to a 10–20 KB JPG in your browser. Enter custom pixel dimensions such as 140×60 when required by your application form.',
+    intro:
+      'Prepare a signature image with a 10–20 KB target and optional pixel dimensions. Requirements vary by form, so use the dimensions and file limits specified by your destination.',
+    usageSteps: [
+      'Select a clear signature image with enough space around the ink.',
+      'The tool is set to 10–20 KB. If your form specifies 140×60 pixels, enter 140 for Width and 60 for Height.',
+      'Convert the image and review both the size and legibility before downloading.',
+    ],
+    limitations:
+      'A size target does not determine the correct signature dimensions for every form. Resizing or compression can affect legibility; check your destination’s instructions and inspect the output.',
+    rejectionReasons: [
+      'Using a pixel size from one form when another form specifies different dimensions.',
+      'Cropping too tightly and cutting off part of the signature.',
+      'Submitting a file without checking its final dimensions, size, and legibility.',
+    ],
+    faqs: [
+      {
+        q: 'How do I resize a signature to 10–20 KB?',
+        a: 'Select the image; the tool starts with a 10–20 KB target. Convert it, then check the final size and signature clarity.',
+      },
+      {
+        q: 'Can I resize my signature to 140×60 pixels?',
+        a: 'Yes. Enter 140 in the Width field and 60 in the Height field before converting, if those are the dimensions requested by your form.',
+      },
+      {
+        q: 'Does every application require a 140×60 signature?',
+        a: 'No. Use the pixel dimensions listed by the specific application form; 140×60 is an optional custom setting here.',
+      },
+    ],
+    relatedSlugs: ['ssc-photo-signature-resizer', 'compress-image-to-20kb', 'compress-image-to-50kb'],
+  },
+  {
+    slug: 'resize-image-to-100kb',
+    kind: 'kb_image',
+    maxKB: 100,
+    h1: 'Resize an Image to 100KB Online',
+    heroSpecPill: 'Maximum: 100 KB JPG â€¢ Optional pixel and DPI settings',
+    metaTitle: 'Resize Image to 100KB Online | ExamResizer',
+    metaDescription:
+      'Convert an image to JPG with a 100 KB maximum and optional pixel dimensions. Processing runs in your browser; check the final file against your upload requirements.',
+    intro:
+      'Set a maximum file size of 100 KB for an image and optionally enter pixel dimensions or DPI. The output is a JPG, so inspect it before uploading.',
+    usageSteps: [
+      'Select one or more JPG, PNG, WebP, or HEIC images.',
+      'Confirm the maximum is 100 KB; optionally enter width, height, or DPI when your destination specifies them.',
+      'Convert and review the output size, dimensions, and image quality before downloading.',
+    ],
+    limitations:
+      'The tool targets a maximum size but cannot guarantee every source image will meet it at acceptable quality. Resizing or compression can reduce detail; use a larger limit if the result is not clear enough.',
+    rejectionReasons: [
+      'Checking the file size without checking that the image remains clear.',
+      'Using dimensions or DPI that do not match the destination form.',
+      'Assuming the same 100 KB limit applies to every upload field.',
+    ],
+    faqs: [
+      {
+        q: 'Does the tool guarantee an image will be exactly 100 KB?',
+        a: 'No. It uses 100 KB as a maximum target. The achievable output depends on the source image and any selected dimensions; review the result before using it.',
+      },
+      {
+        q: 'Can I set image dimensions while targeting 100 KB?',
+        a: 'Yes. Enter optional width and height values before conversion. Use dimensions requested by the destination form.',
+      },
+      {
+        q: 'Which image formats can I convert?',
+        a: 'The tool accepts JPG, PNG, WebP, and HEIC images and produces JPG output.',
+      },
+    ],
+    relatedSlugs: ['image-compressor', 'compress-image-to-50kb', 'compress-image-to-20kb'],
+  },
+  {
+    slug: 'image-compressor',
+    kind: 'kb_image',
+    h1: 'Image Compressor Online',
+    heroSpecPill: 'Set a custom KB limit, dimensions, and DPI â€¢ JPG output',
+    metaTitle: 'Image Compressor Online for JPG, PNG, WebP & HEIC | ExamResizer',
+    metaDescription:
+      'Compress and convert JPG, PNG, WebP, and HEIC images to JPG in your browser. Set a file-size limit and optional pixel dimensions or DPI for your use case.',
+    intro:
+      'Use the image converter as a configurable image compressor: choose your own maximum file size and, when needed, enter output dimensions and DPI.',
+    usageSteps: [
+      'Select one or more supported image files.',
+      'Enter the maximum KB size; add width, height, or DPI only when you have a required target.',
+      'Convert and inspect the JPG output for size, dimensions, and visible quality.',
+    ],
+    limitations:
+      'Compression results depend on the original image and selected output dimensions. A smaller target can reduce detail, and the tool does not promise an exact file size.',
+    rejectionReasons: [
+      'Setting a very low size limit without checking text, edges, and fine detail in the output.',
+      'Entering dimensions that change the image shape unexpectedly.',
+      'Assuming the converted JPG retains the original format or metadata.',
+    ],
+    faqs: [
+      {
+        q: 'What formats can I compress with this image compressor?',
+        a: 'It accepts JPG, PNG, WebP, and HEIC images and converts them to JPG.',
+      },
+      {
+        q: 'Can I choose my own image size limit?',
+        a: 'Yes. Enter a maximum KB target and optional output width, height, or DPI in the tool.',
+      },
+      {
+        q: 'Will compression always reach my chosen size?',
+        a: 'No. Results depend on the source image and settings. Review the reported output and use a larger size limit if quality is not acceptable.',
+      },
+    ],
+    relatedSlugs: ['resize-image-to-100kb', 'compress-image-to-50kb', 'compress-image-to-20kb'],
+  },
+  {
+    slug: 'passport-size-photo-maker',
+    kind: 'kb_image',
+    h1: 'Passport Size Photo Maker',
+    heroSpecPill: 'Set the pixel dimensions and DPI required by your destination',
+    metaTitle: 'Passport Size Photo Maker Online | ExamResizer',
+    metaDescription:
+      'Make a passport-style JPG photo by entering the dimensions and DPI requested by your form. Convert an image locally in your browser and review it before use.',
+    intro:
+      'Prepare a passport-style photo as a JPG and set its pixel dimensions and DPI in the tool. Requirements vary between forms, so use the values provided by your destination.',
+    usageSteps: [
+      'Select a clear photo with the framing and background required by the destination form.',
+      'Enter the required width, height, and DPI; add a maximum KB size if the form specifies one.',
+      'Convert the photo and check its framing, dimensions, file size, and clarity before downloading.',
+    ],
+    limitations:
+      'There is no single pixel size or file limit that applies to every passport-style photo use. Follow the receiving form’s requirements; compression or resizing may affect image quality.',
+    rejectionReasons: [
+      'Using a familiar passport photo size when the form specifies another size.',
+      'Ignoring the required background, crop, or DPI.',
+      'Checking only the dimensions and overlooking the form’s maximum file size.',
+    ],
+    faqs: [
+      {
+        q: 'What dimensions should I use for a passport size photo?',
+        a: 'Requirements vary by application. Enter the pixel width, height, and DPI specified by the form you are submitting.',
+      },
+      {
+        q: 'Can I set a file-size limit for the photo?',
+        a: 'Yes. Enter a maximum KB target in the image tool when your form specifies a file-size limit.',
+      },
+      {
+        q: 'Are my photos uploaded to a server?',
+        a: 'No. Image conversion and resizing are processed in your browser.',
+      },
+    ],
+    relatedSlugs: ['upsc-photo-resizer', 'neet-photo-resizer', 'image-compressor', 'resize-image-to-100kb'],
   },
 ];
 
