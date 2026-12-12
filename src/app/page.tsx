@@ -5,6 +5,7 @@ import { PopularExamChips } from '@/components/home/PopularExamChips';
 import { ToolModeTabs } from '@/components/home/ToolModeTabs';
 import { BrandLogo } from '@/components/layout/BrandLogo';
 import { getCanonicalExamHref } from '@/config/seoPages';
+import { SITE_URL } from '@/config/site';
 import { EXAMS, getExamsByCategory } from '@/data/searchIndex';
 import type { ExamCategory } from '@/types/contract';
 
@@ -29,8 +30,17 @@ const SITELINK_HUBS = [
 
 export default function HomePage() {
   const grouped = getExamsByCategory();
+  const organizationJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'ExamResizer',
+    url: SITE_URL,
+    logo: `${SITE_URL}/icon.svg`,
+  };
 
   return (
+    <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
     <div className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 py-10 sm:py-16">
       <div className="w-full max-w-3xl mx-auto flex flex-col items-center text-center">
         {/* Minimal Brand Hero */}
@@ -113,5 +123,6 @@ export default function HomePage() {
         </details>
       </div>
     </div>
+    </>
   );
 }

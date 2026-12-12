@@ -17,6 +17,26 @@ const CATEGORY_ORDER: { key: ExamCategory; label: string }[] = [
   { key: 'state_psc', label: 'State PSC' },
 ];
 
+const TOOL_LINKS = [
+  { href: '/tools/image-resizer', label: 'Image Resizer' },
+  { href: '/tools/image-to-pdf', label: 'Image to PDF' },
+  { href: '/tools/pdf-to-image', label: 'PDF to Image' },
+  { href: '/tools/pdf-compress', label: 'PDF Compress' },
+  { href: '/tools/image-converter', label: 'JPG Converter' },
+];
+
+const UTILITY_LINKS = [
+  { href: '/compress-image-to-20kb', label: 'Compress Image to 20KB' },
+  { href: '/compress-image-to-50kb', label: 'Compress Image to 50KB' },
+  { href: '/resize-image-to-100kb', label: 'Resize Image to 100KB' },
+  { href: '/image-compressor', label: 'Image Compressor' },
+  { href: '/signature-resizer', label: 'Signature Resizer' },
+  { href: '/compress-pdf-to-100kb', label: 'Compress PDF to 100KB' },
+  { href: '/compress-pdf-to-200kb', label: 'Compress PDF to 200KB' },
+  { href: '/compress-pdf-to-300kb', label: 'Compress PDF to 300KB' },
+  { href: '/photo-to-pdf-under-300kb', label: 'Photo to PDF Under 300KB' },
+];
+
 export function AllExamsDirectory() {
   const [filter, setFilter] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<'all' | ExamCategory>('all');
@@ -130,6 +150,20 @@ export function AllExamsDirectory() {
           })}
         </div>
       )}
+
+      <section className="space-y-3 border-t border-[#E5E7EB] pt-5">
+        <h2 className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">Image &amp; PDF Tools</h2>
+        <div className="flex flex-wrap gap-2.5">
+          {TOOL_LINKS.map((link) => <Link key={link.href} href={link.href} className="min-h-[44px] inline-flex items-center rounded-full border border-[#E5E7EB] bg-white px-3.5 text-sm font-medium text-[#1A73E8] hover:border-[#1A73E8]">{link.label}</Link>)}
+        </div>
+      </section>
+
+      <section className="space-y-3 border-t border-[#E5E7EB] pt-5">
+        <h2 className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">Popular KB &amp; PDF Resizers</h2>
+        <div className="flex flex-wrap gap-2.5">
+          {UTILITY_LINKS.map((link) => <Link key={link.href} href={link.href} className="min-h-[44px] inline-flex items-center rounded-full border border-[#E5E7EB] bg-white px-3.5 text-sm font-medium text-[#1A73E8] hover:border-[#1A73E8]">{link.label}</Link>)}
+        </div>
+      </section>
     </div>
   );
 }

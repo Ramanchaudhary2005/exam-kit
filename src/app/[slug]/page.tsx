@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { AllExamsDirectory } from '@/components/home/AllExamsDirectory';
 import { SeoBelowFold } from '@/components/seo/SeoBelowFold';
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 import { ImageConvertTool } from '@/components/standalone/ImageConvertTool';
 import { ImageToPdfTool } from '@/components/standalone/ImageToPdfTool';
 import { PdfCompressTool } from '@/components/standalone/PdfCompressTool';
@@ -74,8 +75,23 @@ export default async function SeoLandingPage({ params }: PageProps) {
       ? dualExams
       : [];
 
+  const canonicalSlug = page.kind === 'exam' && page.examId
+    ? getPrimaryRootSlugForExam(page.examId) ?? page.slug
+    : page.slug;
+  const pageLabel = page.kind === 'directory'
+    ? 'All Government Exams'
+    : page.h1.split('(')[0].trim();
+  const breadcrumbItems = page.kind === 'directory'
+    ? [{ name: 'Home', path: '/' }, { name: 'All Government Exams', path: '/all-government-exams' }]
+    : page.kind === 'exam' || page.kind === 'dual_exam'
+      ? [{ name: 'Home', path: '/' }, { name: 'All Exams', path: '/all-government-exams' }, { name: pageLabel, path: `/${canonicalSlug}` }]
+      : page.kind === 'kb_image'
+        ? [{ name: 'Home', path: '/' }, { name: 'Image Resizer', path: '/tools/image-resizer' }, { name: pageLabel, path: `/${page.slug}` }]
+        : [{ name: 'Home', path: '/' }, { name: pageLabel, path: `/${page.slug}` }];
+
   return (
     <div className="flex-1 flex flex-col">
+      <BreadcrumbJsonLd items={breadcrumbItems} />
       {/* Ultra-clean Google-style Above-the-Fold Header */}
       <section className="max-w-3xl w-full mx-auto px-4 sm:px-6 pt-5 pb-2 text-center">
         <div className="mb-2 flex items-center justify-center">

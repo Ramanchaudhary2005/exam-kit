@@ -52,7 +52,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
     focusDocumentKey: 'signature',
     h1: 'SSC Photo & Signature Resizer (10–20 KB Exact)',
     heroSpecPill: 'Signature: 10–20 KB • 6.0×2.0 cm (300 DPI) • Live Webcam Photo Rules',
-    metaTitle: 'SSC Photo & Signature Resizer (10–20 KB, 300 DPI) – CGL, CHSL, MTS, GD',
+    metaTitle: 'SSC Photo & Signature Resizer (CGL, MTS, GD) | ExamResizer',
     metaDescription:
       'Resize SSC CGL, CHSL, MTS, GD and CPO signature to exact 10–20 KB JPG at 300 DPI and check MySSC Live Photo rules offline in your browser.',
     rejectionReasons: [
@@ -91,9 +91,11 @@ export const SEO_PAGES: SeoPageConfig[] = [
     focusDocumentKey: 'photo',
     h1: 'UPSC Photo, Triple Signature & PDF Resizer',
     heroSpecPill: 'Photo: 20–200 KB (300 KB OTR) • Triple Sign: 20–100 KB • PDFs: 50–300 KB',
-    metaTitle: 'UPSC Photo Resizer (20–200 KB), Triple Signature & Certificate PDF Tool',
+    metaTitle: 'UPSC Photo & Image Resizer (CSE, NDA, CDS) | ExamResizer',
     metaDescription:
-      'Resize UPSC CSE, IAS, NDA, CDS and CAPF passport photo (20–200 KB), stack 3 signatures into one JPG, and format 10th/Photo ID PDFs under 300 KB.',
+      'Resize UPSC CSE, NDA and CDS photos, triple signatures and Photo IDs to their listed limits. Free, private browser processing for JPG and PDF files.',
+    intro:
+      'Prepare UPSC CSE, NDA, CDS and CAPF uploads in their document slots. Resize application and OTR photos, create the required triple-signature image, and process Photo ID as JPG or PDF to the displayed limits.',
     rejectionReasons: [
       'Uploading a single signature instead of the mandatory 3 stacked signatures on a single white sheet.',
       'Submitting a password-protected e-Aadhaar or DigiLocker PDF for DOB or Photo ID.',
@@ -112,6 +114,10 @@ export const SEO_PAGES: SeoPageConfig[] = [
       {
         q: 'Should UPSC Photo ID be uploaded as PDF or JPG?',
         a: 'Older CSE slots accept 20–300 KB A4 PDF while the newer Universal Profile portal accepts 20–200 KB JPG. Switch between Output as PDF and Output as JPG on the Photo ID card.',
+      },
+      {
+        q: 'Can I resize photos, signatures, and Photo ID for UPSC CDS and NDA?',
+        a: 'Yes. The UPSC workspace supports CDS and NDA photo sizing, the UPSC triple-signature JPG workflow, and Photo ID processing as JPG or PDF. Follow the limits shown for the selected slot and the current notification.',
       },
     ],
     relatedSlugs: [
@@ -167,9 +173,9 @@ export const SEO_PAGES: SeoPageConfig[] = [
     maxKB: 20,
     h1: 'Compress Image to 20KB Online (10–20 KB Exact)',
     heroSpecPill: 'Target: 10–20 KB JPG • White Background • Optional Pixel & DPI Lock',
-    metaTitle: 'Compress Image to 20KB Online Free (10–20 KB Exact JPG Resizer)',
+    metaTitle: 'Compress Image to 20KB Online Free (JPG) | ExamResizer',
     metaDescription:
-      'Compress any JPG, PNG, WebP or iPhone HEIC signature or photo to 10–20 KB for SSC, IBPS, SBI, Delhi Police and Agniveer forms in your browser.',
+      'Resize an image to an exact 20 KB JPG and download it in one click. Free, ad-free processing runs in your browser with zero server uploads or waiting.',
     intro:
       'Applying for UP Police Constable 2026? The official notice specifies a 30–50 KB signature. Use the dedicated UP Police Constable 2026 resizer linked below.',
     rejectionReasons: [
@@ -247,7 +253,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
     isSitelinkHub: true,
     h1: 'All 36 Indian Government Exam Document Presets',
     heroSpecPill: 'Central • Banking • Defence • NTA & Teaching • Police • Patwari & Clerk • State PSC',
-    metaTitle: 'All Government Exams Photo, Signature & PDF Size Presets (2026–2027)',
+    metaTitle: 'All 36 Government Exam Photo & Signature Sizes | ExamResizer',
     metaDescription:
       'Browse exact photo, signature, thumb impression and PDF upload sizes for all 36 Indian exams: UPSC, SSC, RRB, IBPS, AFCAT, NEET, JEE, GATE, UP Police, BPSC & more.',
     rejectionReasons: [
@@ -623,9 +629,9 @@ export const SEO_PAGES: SeoPageConfig[] = [
     maxKB: 50,
     h1: 'Compress Image to 50KB Online (20–50 KB Exact)',
     heroSpecPill: 'Target: 20–50 KB JPG • White Background • Optional Pixel & DPI Lock',
-    metaTitle: 'Compress Image to 50KB Online Free (20–50 KB Exact JPG Resizer)',
+    metaTitle: 'Compress Image to 50KB Online Free (JPG) | ExamResizer',
     metaDescription:
-      'Resize passport photos, thumb impressions and signatures to exact 20–50 KB JPG for IBPS, SBI, UPPSC, BPSC, Agniveer and MPSC forms locally.',
+      'Resize an image to an exact 50 KB JPG and download it in one click. Free, ad-free processing runs in your browser with zero server uploads or waiting.',
     rejectionReasons: [
       'Photo dropping under 20 KB and triggering minimum size validation errors.',
       'Missing 200 DPI metadata required by banking and medical exam portals.',
@@ -659,9 +665,9 @@ export const SEO_PAGES: SeoPageConfig[] = [
     maxKB: 300,
     h1: 'Compress PDF to 300KB Online (50–300 KB Exact)',
     heroSpecPill: 'Target: 50–300 KB • Unlocks Password PDFs • Keeps Readable Clarity',
-    metaTitle: 'Compress PDF to 300KB Online Free (50–300 KB Govt Exam Target)',
+    metaTitle: 'Compress PDF to 300KB Online Free | ExamResizer',
     metaDescription:
-      'Compress 10th marksheets, caste certificates, EWS and domicile PDFs to 50–300 KB for UPSC, NEET, JEE, UP Police and State PSC forms offline.',
+      'Compress a PDF to a 300 KB maximum and download it in one click. Free, ad-free processing runs in your browser with zero server uploads or waiting.',
     rejectionReasons: [
       'Over-compressing a 1-page certificate below the 50 KB minimum required by UPSC and NTA.',
       'Uploading password-protected e-Aadhaar or DigiLocker PDFs directly.',
@@ -730,9 +736,9 @@ export const SEO_PAGES: SeoPageConfig[] = [
     maxKB: 200,
     h1: 'Compress PDF to 200KB Online',
     heroSpecPill: 'Maximum: 200 KB PDF â€¢ Processed locally in your browser',
-    metaTitle: 'Compress PDF to 200KB Online | ExamResizer',
+    metaTitle: 'Compress PDF to 200KB Online Free | ExamResizer',
     metaDescription:
-      'Reduce a PDF toward a 200 KB maximum with a browser-based compressor. Set the size limit, process your document locally, and review the output before uploading.',
+      'Compress a PDF to a 200 KB maximum and download it in one click. Free, ad-free processing runs in your browser with zero server uploads or waiting.',
     intro:
       'Set a 200 KB maximum for a PDF and process it in your browser. The tool reports when the source document cannot be reduced to the requested limit.',
     usageSteps: [
@@ -769,9 +775,9 @@ export const SEO_PAGES: SeoPageConfig[] = [
     maxKB: 100,
     h1: 'Compress PDF to 100KB Online',
     heroSpecPill: 'Maximum: 100 KB PDF â€¢ Processed locally in your browser',
-    metaTitle: 'Compress PDF to 100KB Online | ExamResizer',
+    metaTitle: 'Compress PDF to 100KB Online Free | ExamResizer',
     metaDescription:
-      'Try to reduce a PDF to a 100 KB maximum with a local browser-based compressor. Review compression limits, page readability, and the final file size before use.',
+      'Compress a PDF to a 100 KB maximum and download it in one click. Free, ad-free processing runs in your browser with zero server uploads or waiting.',
     intro:
       'Use the prefilled 100 KB maximum when a form sets a tight PDF limit. Check the output carefully, especially for scanned documents and multi-page files.',
     usageSteps: [
@@ -848,9 +854,9 @@ export const SEO_PAGES: SeoPageConfig[] = [
     maxKB: 100,
     h1: 'Resize an Image to 100KB Online',
     heroSpecPill: 'Maximum: 100 KB JPG â€¢ Optional pixel and DPI settings',
-    metaTitle: 'Resize Image to 100KB Online | ExamResizer',
+    metaTitle: 'Resize Image to 100KB Online Free (JPG) | ExamResizer',
     metaDescription:
-      'Convert an image to JPG with a 100 KB maximum and optional pixel dimensions. Processing runs in your browser; check the final file against your upload requirements.',
+      'Resize an image to an exact 100 KB JPG and download it in one click. Free, ad-free processing runs in your browser with zero server uploads or waiting.',
     intro:
       'Set a maximum file size of 100 KB for an image and optionally enter pixel dimensions or DPI. The output is a JPG, so inspect it before uploading.',
     usageSteps: [
@@ -886,9 +892,9 @@ export const SEO_PAGES: SeoPageConfig[] = [
     kind: 'kb_image',
     h1: 'Image Compressor Online',
     heroSpecPill: 'Set a custom KB limit, dimensions, and DPI â€¢ JPG output',
-    metaTitle: 'Image Compressor Online for JPG, PNG, WebP & HEIC | ExamResizer',
+    metaTitle: 'Free Image Compressor in KB (No Upload) | ExamResizer',
     metaDescription:
-      'Compress and convert JPG, PNG, WebP, and HEIC images to JPG in your browser. Set a file-size limit and optional pixel dimensions or DPI for your use case.',
+      'Compress JPG, PNG, WebP or HEIC to your chosen KB limit. Get a one-click download with free, ad-free browser processing and zero server uploads.',
     intro:
       'Use the image converter as a configurable image compressor: choose your own maximum file size and, when needed, enter output dimensions and DPI.',
     usageSteps: [

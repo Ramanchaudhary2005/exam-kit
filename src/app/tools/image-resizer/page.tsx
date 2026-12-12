@@ -2,9 +2,10 @@ import type { Metadata } from 'next';
 import { ToolModeTabs } from '@/components/home/ToolModeTabs';
 import { ImageResizerTool } from '@/components/standalone/ImageResizerTool';
 import { SITE_URL } from '@/config/site';
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
 
-const title = 'Free Image Resizer in KB & Pixels (JPG, PNG, HEIC) | ExamResizer';
-const description = 'Resize photos and signatures to exact pixels, cm/mm, DPI (200/300), and KB (20KB, 50KB, 100KB) 100% locally in your browser.';
+const title = 'Free Image Resizer in KB & Pixels (JPG)';
+const description = 'Resize photos to exact pixels and KB limits, then download instantly. Free, ad-free JPG, PNG and HEIC processing stays in your browser with zero uploads.';
 const faqs = [
   { q: 'Can I resize an image to an exact pixel size?', a: 'Yes. Enter a width and height in pixels, or choose a preset such as passport, signature, or square. Lock the aspect ratio to keep proportions while editing.' },
   { q: 'Can I resize a photo to a specific KB limit?', a: 'Yes. Enter a maximum KB value or choose a quick limit. JPG uses quality search to fit the requested range and can pad small outputs to meet a minimum size.' },
@@ -30,6 +31,7 @@ export default function ImageResizerPage() {
   };
 
   return <>
+    <BreadcrumbJsonLd items={[{ name: 'Home', path: '/' }, { name: 'Image Resizer', path: '/tools/image-resizer' }]} />
     <main className="max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 space-y-7">
       <ToolModeTabs />
       <ImageResizerTool />
