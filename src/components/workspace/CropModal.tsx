@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Cropper, { type Area } from 'react-easy-crop';
-import { Lock, Loader2, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { Lock, Loader2, RotateCw, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { processDocumentImage } from '@/engine';
 import type { CropArea, DocumentSpec, ProcessedFileResult } from '@/types/contract';
 
@@ -17,6 +17,8 @@ interface CropModalProps {
   onClose: () => void;
   onConfirm: (result: ProcessedFileResult) => void;
   onError: (err: unknown) => void;
+  onCropArea?: (crop: CropArea, rotation: number) => void;
+  aspectRatio?: number | null;
 }
 
 export function CropModal({
@@ -30,14 +32,17 @@ export function CropModal({
   onClose,
   onConfirm,
   onError,
+  onCropArea,
+  aspectRatio,
 }: CropModalProps) {
   const dims = spec.dimensionsPx;
   const isStrict = Boolean(dims?.strict);
-  const defaultAspect = dims ? dims.width / dims.height : 350 / 450;
+  const defaultAspect = aspectRatio === undefined ? (dims ? dims.width / dims.height : 350 / 450) : aspectRatio;
 
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
-  const [aspect, setAspect] = useState<number>(defaultAspect);
+  const [rotation, setRotation] = useState(0);
+  const [aspect, setAspect] = useState<number | null>(defaultAspect);
   const [croppedPixels, setCroppedPixels] = useState<CropArea | null>(null);
   const [processing, setProcessing] = useState(false);
 
@@ -45,6 +50,7 @@ export function CropModal({
     if (open) {
       setCrop({ x: 0, y: 0 });
       setZoom(1);
+      setRotation(0);
       setAspect(dims ? dims.width / dims.height : 350 / 450);
       setCroppedPixels(null);
     }
@@ -66,6 +72,11 @@ export function CropModal({
 
   async function handleConfirm() {
     if (!file) return;
+    if (onCropArea && croppedPixels) {
+      onCropArea(croppedPixels, rotation);
+      onClose();
+      return;
+    }
     setProcessing(true);
     try {
       const result = await processDocumentImage(file, spec, {
@@ -132,8 +143,8 @@ export function CropModal({
             image={imageUrl}
             crop={crop}
             zoom={zoom}
-            aspect={aspect}
-            rotation={0}
+            aspect={aspect ?? undefined}
+            rotation={rotation}
             onCropChange={setCrop}
             onZoomChange={setZoom}
             onCropComplete={handleCropComplete}
@@ -158,6 +169,8 @@ export function CropModal({
             <ZoomIn className="w-4 h-4 text-[#6B7280] shrink-0" />
           </div>
 
+          {onCropArea && <button type="button" onClick={() => setRotation((value) => (value + 90) % 360)} className="min-h-[44px] inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] px-3.5 text-sm font-medium text-[#374151]"><RotateCw className="w-4 h-4" />Rotate 90°</button>}
+
           {!isStrict && (
             <div className="flex flex-wrap items-center gap-1.5 text-xs">
               <span className="text-[#6B7280] mr-1">Ratio:</span>
@@ -173,7 +186,7 @@ export function CropModal({
                   type="button"
                   onClick={() => setAspect(opt.val)}
                   className={`px-2.5 py-1 rounded-full border text-[11px] font-medium transition-colors ${
-                    Math.abs(aspect - opt.val) < 0.01
+                    aspect != null && opt.val != null && Math.abs(aspect - opt.val) < 0.01
                       ? 'bg-[#E8F0FE] text-[#1A73E8] border-[#1A73E8]'
                       : 'bg-white text-[#4B5563] border-[#E5E7EB] hover:border-[#9CA3AF]'
                   }`}

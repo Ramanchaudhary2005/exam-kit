@@ -8,6 +8,7 @@ const SITELINK_HUBS = [
   { href: '/compress-image-to-20kb', label: 'Compress Image to 20KB' },
   { href: '/banking-exam-resizer', label: 'Banking Exam Resizer' },
   { href: '/all-government-exams', label: 'All Government Exams' },
+  { href: '/tools/image-resizer', label: 'Image Resizer' },
   { href: '/about', label: 'About Us' },
   { href: '/contact-us', label: 'Contact Us' },
   { href: '/privacy-policy', label: 'Privacy Policy' },

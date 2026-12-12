@@ -8,6 +8,7 @@ const TOOL_PATHS = [
   '/tools/pdf-to-image',
   '/tools/pdf-compress',
   '/tools/image-converter',
+  '/tools/image-resizer',
 ];
 
 const POLICY_PATHS = [
@@ -42,8 +43,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const toolEntries: MetadataRoute.Sitemap = TOOL_PATHS.map((path) => ({
     url: `${SITE_URL}${path}`,
+    ...(path === '/tools/image-resizer' ? { lastModified: '2026-12-12', priority: 0.9 } : {}),
     changeFrequency: 'monthly',
-    priority: 0.8,
+    ...(path === '/tools/image-resizer' ? {} : { priority: 0.8 }),
   }));
 
   const policyEntries: MetadataRoute.Sitemap = POLICY_PATHS.map((path) => ({

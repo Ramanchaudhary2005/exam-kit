@@ -12,6 +12,7 @@ const PRIMARY_LINKS = [
   { href: '/tools/pdf-to-image', label: 'PDF to Image' },
   { href: '/tools/pdf-compress', label: 'PDF Compress' },
   { href: '/tools/image-converter', label: 'JPG Converter' },
+  { href: '/tools/image-resizer', label: 'Image Resizer' },
 ];
 
 const SITELINK_HUBS = [
@@ -113,7 +114,7 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setDrawerOpen(false)}
-                  className="px-3 py-1.5 rounded-full text-xs font-medium border border-[#E5E7EB] text-[#374151]"
+                  className="min-h-[44px] px-3 py-2 inline-flex items-center rounded-full text-xs font-medium border border-[#E5E7EB] text-[#374151]"
                 >
                   {item.label}
                 </Link>

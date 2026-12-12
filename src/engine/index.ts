@@ -2,6 +2,7 @@
 export * from './core';
 export * from './jpegBytes';
 export * from './imageEngine';
+export * from './resizerEngine';
 export * from './convertEngine';
 export * from './pdfEngine';
 export * from './specialTools';
