@@ -103,7 +103,7 @@ export function ExamSearchBar() {
           aria-label="Search government exam presets"
           aria-expanded={showDropdown}
           aria-autocomplete="list"
-          className="w-full bg-transparent text-sm sm:text-base text-[#1F2937] placeholder:text-[#9CA3AF] focus:outline-none"
+          className="w-full bg-transparent text-base text-[#1F2937] placeholder:text-[#9CA3AF] focus:outline-none"
         />
         {query && (
           <button

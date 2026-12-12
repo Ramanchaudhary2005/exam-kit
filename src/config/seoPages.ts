@@ -1,4 +1,5 @@
-import { getExamById } from '@/data/searchIndex';
+import { EXAMS, getExamById } from '@/data/searchIndex';
+import type { DocumentSpec, ExamPreset } from '@/types/contract';
 
 export type SeoPageKind =
   | 'exam'
@@ -958,16 +959,151 @@ export const SEO_PAGES: SeoPageConfig[] = [
   },
 ];
 
-export const SEO_PAGE_MAP = new Map<string, SeoPageConfig>(
-  SEO_PAGES.map((p) => [p.slug, p]),
-);
-
 const PRIMARY_EXAM_SLUG_MAP = new Map<string, string>();
 for (const page of SEO_PAGES) {
   if (page.primaryExamId) {
     PRIMARY_EXAM_SLUG_MAP.set(page.primaryExamId, page.slug);
   }
 }
+
+const NEW_EXAM_ROOT_SLUGS: Record<string, string> = {
+  rrb: 'rrb-ntpc-image-resizer',
+  india_post_gds: 'india-post-gds-image-resizer',
+  agniveer: 'agniveer-image-resizer',
+  crpf: 'crpf-image-resizer',
+  ctet: 'ctet-image-resizer',
+  dsssb: 'dsssb-image-resizer',
+  delhi_police: 'delhi-police-image-resizer',
+  punjab_police: 'punjab-police-image-resizer',
+  bihar_police_csbc: 'bihar-police-constable-image-resizer',
+  bihar_police_bpssc: 'bihar-police-si-image-resizer',
+  psssb_punjab: 'psssb-patwari-clerk-image-resizer',
+  rssb_rajasthan: 'rajasthan-patwari-image-resizer',
+  upsssc: 'upsssc-pet-image-resizer',
+  hssc_haryana: 'hssc-image-resizer',
+  bssc_bihar: 'bssc-image-resizer',
+  mpesb_vyapam: 'mpesb-image-resizer',
+  uppsc: 'uppsc-image-resizer',
+  bpsc: 'bpsc-image-resizer',
+  ppsc: 'ppsc-image-resizer',
+  hpsc: 'hpsc-image-resizer',
+  rpsc: 'rpsc-image-resizer',
+  mppsc: 'mppsc-image-resizer',
+  mpsc: 'mpsc-image-resizer',
+  tnpsc: 'tnpsc-image-resizer',
+  jpsc: 'jpsc-image-resizer',
+  wbcs: 'wbcs-image-resizer',
+  gpsc: 'gpsc-image-resizer',
+  kpsc: 'kpsc-image-resizer',
+};
+
+function documentSpecText(spec: DocumentSpec): string {
+  const parts: string[] = [];
+  if (spec.sizeKB) {
+    const min = spec.sizeKB.min ?? 0;
+    const max = spec.sizeKB.max ?? 'no maximum';
+    parts.push(`${min}–${max} KB`);
+  }
+  if (spec.dimensionsPx) parts.push(`${spec.dimensionsPx.width}×${spec.dimensionsPx.height} px`);
+  if (spec.physicalSize) parts.push(spec.physicalSize);
+  if (spec.pageSize) parts.push(`${spec.pageSize} PDF${spec.dpi ? ` at ${spec.dpi} DPI` : ''}`);
+  return parts.join(', ') || 'follow the current portal specification';
+}
+
+function makeExamSeoPage(exam: ExamPreset, slug: string): SeoPageConfig {
+  const docs = Object.entries(exam.documents);
+  const photo = exam.documents.photo ?? docs.find(([, d]) => d.fileType === 'image')?.[1];
+  const signature = exam.documents.signature ?? docs.find(([key]) => /sign/i.test(key))?.[1];
+  const shortSpecs = docs.slice(0, 3).map(([, d]) => `${d.label}: ${documentSpecText(d)}`).join(' • ');
+  const docSummary = docs.map(([, d]) => `${d.label} ${documentSpecText(d)}`).join('; ');
+  const captureNotes = docs.filter(([, d]) => d.captureMode !== 'upload').map(([, d]) =>
+    d.captureMode === 'live_camera' ? 'live camera capture is required' :
+      d.captureMode === 'upload_and_live' ? 'the portal may require live capture for some photo slots' :
+        'the portal may use DigiLocker or an uploaded file');
+  const specialNotes = docs.filter(([, d]) => d.specialTool).map(([, d]) => d.specialTool!.replace(/_/g, ' '));
+  const specialText = specialNotes.length ? ` Includes ${specialNotes.join(', ')} guidance.` : '';
+  const captureText = captureNotes.length ? ` Portal note: ${captureNotes.join('; ')}.` : '';
+  const h1 = `${exam.name} Photo & Image Resizer`;
+  const photoAnswer = photo
+    ? `${exam.name} photo requirements in this dataset: ${documentSpecText(photo)}. ${photo.captureMode === 'live_camera' ? 'This photo must be captured live in the official portal or app.' : 'Confirm the current official notice before submitting.'}`
+    : `This exam has no separate photo upload slot in the current dataset. Its listed files are ${docSummary}.`;
+  const signAnswer = signature
+    ? `${exam.name} ${signature.label.toLowerCase()} requirement: ${documentSpecText(signature)}. The page uploader applies the selected document preset locally.`
+    : `The current ${exam.name} preset does not list a separate signature image. Check the document table below for its actual upload slots.`;
+  const otherDoc = docs.find(([key, d]) => key !== 'photo' && key !== 'signature' && (d.fileType === 'pdf' || d.pageSize));
+  const specialAnswer = specialNotes.length
+    ? `The ${exam.name} preset includes ${specialNotes.join(', ')}. Use the matching guided tool shown in the document workspace.`
+    : captureNotes.length
+      ? `${exam.name} rules include ${captureNotes.join('; ')}. File resizing cannot replace a live photo capture when the portal requires one.`
+      : otherDoc
+        ? `${otherDoc[1].label} is specified as ${documentSpecText(otherDoc[1])}. The workspace shows the available image or PDF processing for that slot.`
+        : `The ${exam.name} document slots and their current upload limits are listed in the specification table below.`;
+  const ruleMessages = docs.flatMap(([, d]) => d.rules);
+  const rejectionReasons = [
+    ...new Set([
+      ...ruleMessages,
+      ...captureNotes.map((note) => `Follow the ${exam.name} portal capture rule: ${note}.`),
+      ...docs.filter(([, d]) => d.specialTool).map(([, d]) => `Use the required ${d.specialTool!.replace(/_/g, ' ')} workflow for ${d.label}.`),
+      photo ? `Keep the photo inside its ${documentSpecText(photo)} requirement.` : '',
+      signature ? `Keep the signature inside its ${documentSpecText(signature)} requirement.` : '',
+    ].filter(Boolean)),
+  ].slice(0, 6);
+  const categoryRelated = EXAMS.filter((candidate) => candidate.id !== exam.id && candidate.category === exam.category);
+  const relatedExams = [...categoryRelated, ...EXAMS.filter((candidate) => candidate.id !== exam.id && candidate.category !== exam.category)];
+  const relatedSlugs = relatedExams
+    .map((candidate) => PRIMARY_EXAM_SLUG_MAP.get(candidate.id))
+    .filter((candidate): candidate is string => Boolean(candidate))
+    .slice(0, 6);
+
+  return {
+    slug,
+    kind: 'exam',
+    primaryExamId: exam.id,
+    examId: exam.id,
+    focusDocumentKey: exam.documents.photo ? 'photo' : docs[0]?.[0],
+    h1,
+    heroSpecPill: shortSpecs || 'Exam document upload specifications',
+    metaTitle: `${exam.name} Photo & Image Resizer (${photo ? documentSpecText(photo) : docSummary}) | ExamResizer`,
+    metaDescription: `Photo resizer and image resizer for ${exam.name}. Resize ${docSummary}.${captureText}${specialText} Processing stays private in your browser.`,
+    intro: `Use this ${exam.name} photo and image resizer for the actual upload slots in its exam preset. The specifications below are read from the current document data; processing runs locally in your browser.${captureText}${specialText}`,
+    usageSteps: [
+      `Choose the ${exam.name} document slot you need to prepare.`,
+      'Upload a file or open the slot’s guided tool, then check the shown size and pixel requirements.',
+      'Download the processed file and verify the latest official notification before submitting.',
+    ],
+    rejectionReasons: rejectionReasons.length ? rejectionReasons : [`Check each ${exam.name} upload against the listed size and dimension requirements.`, 'Use the live capture flow if the official portal requires one.'],
+    faqs: [
+      { q: `What photo size does ${exam.name} require?`, a: photoAnswer },
+      { q: `What signature size does ${exam.name} require?`, a: signAnswer },
+      { q: `Does ${exam.name} have a PDF, live photo, or special tool requirement?`, a: specialAnswer },
+      { q: `Are ${exam.name} files uploaded to ExamResizer?`, a: 'No. Image and document processing runs in your browser; files are not uploaded to ExamResizer servers.' },
+    ],
+    relatedSlugs,
+  };
+}
+
+for (const exam of EXAMS) {
+  if (PRIMARY_EXAM_SLUG_MAP.has(exam.id)) continue;
+  const slug = NEW_EXAM_ROOT_SLUGS[exam.id];
+  if (!slug) throw new Error(`Missing canonical root slug for exam ${exam.id}.`);
+  if (SEO_PAGES.some((page) => page.slug === slug)) throw new Error(`Duplicate SEO root slug ${slug}.`);
+  PRIMARY_EXAM_SLUG_MAP.set(exam.id, slug);
+  SEO_PAGES.push(makeExamSeoPage(exam, slug));
+}
+
+// Link new pages to their canonical category peers after every exam has a root mapping.
+for (const exam of EXAMS) {
+  const slug = PRIMARY_EXAM_SLUG_MAP.get(exam.id);
+  const page = slug ? SEO_PAGES.find((candidate) => candidate.slug === slug) : undefined;
+  if (!page || NEW_EXAM_ROOT_SLUGS[exam.id] == null) continue;
+  const sameCategory = EXAMS.filter((candidate) => candidate.id !== exam.id && candidate.category === exam.category);
+  const related = [...sameCategory, ...EXAMS.filter((candidate) => candidate.id !== exam.id && candidate.category !== exam.category)]
+    .map((candidate) => PRIMARY_EXAM_SLUG_MAP.get(candidate.id))
+    .filter((candidate): candidate is string => Boolean(candidate));
+  page.relatedSlugs = related.slice(0, Math.min(6, Math.max(4, sameCategory.length)));
+}
+
+export const SEO_PAGE_MAP = new Map<string, SeoPageConfig>(SEO_PAGES.map((page) => [page.slug, page]));
 
 export function getSeoPageBySlug(slug: string): SeoPageConfig | undefined {
   return SEO_PAGE_MAP.get(slug.trim().toLowerCase());
@@ -985,10 +1121,13 @@ export function getPrimaryRootSlugForExam(examId: string): string | undefined {
   return PRIMARY_EXAM_SLUG_MAP.get(examId);
 }
 
-/** Canonical href for any examId: prefers its primary root SEO slug if present, else /exam/[slug]. */
-export function getCanonicalExamHref(examId: string): string {
+/** The sole indexed root-level URL assigned to an exam record. */
+export function getCanonicalPathForExam(examId: string): string {
   const rootSlug = PRIMARY_EXAM_SLUG_MAP.get(examId);
   if (rootSlug) return `/${rootSlug}`;
   const exam = getExamById(examId);
-  return exam ? `/exam/${exam.slug}` : '/all-government-exams';
+  return exam ? `/${exam.slug}` : '/all-government-exams';
 }
+
+/** Backwards-compatible name used by existing app links. */
+export const getCanonicalExamHref = getCanonicalPathForExam;

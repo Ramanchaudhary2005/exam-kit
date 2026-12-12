@@ -47,7 +47,7 @@ export function AllExamsDirectory() {
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
             placeholder="Filter exams by name or alias (e.g. IAS, Daroga, Vyapam, Clerk)..."
-            className="w-full bg-transparent text-sm text-[#1F2937] placeholder:text-[#9CA3AF] focus:outline-none"
+            className="w-full bg-transparent text-base text-[#1F2937] placeholder:text-[#9CA3AF] focus:outline-none"
           />
           {filter && (
             <button

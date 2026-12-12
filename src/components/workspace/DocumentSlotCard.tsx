@@ -37,6 +37,7 @@ interface DocumentSlotCardProps {
   onOutputFormatChange: (format: SlotOutputFormat) => void;
   onKbVariantChange?: (variant: KbVariantMode) => void;
   onFileSelected: (file: File) => void;
+  onTrySampleSignature?: () => void;
   onRetryWithPassword: (password: string) => void;
   onRecrop: () => void;
   onClear: () => void;
@@ -79,6 +80,7 @@ export function DocumentSlotCard({
   onOutputFormatChange,
   onKbVariantChange,
   onFileSelected,
+  onTrySampleSignature,
   onRetryWithPassword,
   onRecrop,
   onClear,
@@ -388,6 +390,12 @@ export function DocumentSlotCard({
 
       {/* Dropzone OR Processed Preview */}
       {!result ? (
+        <>
+        {onTrySampleSignature && /sign/i.test(spec.label) && (
+          <button type="button" onClick={onTrySampleSignature} disabled={processing} className="min-h-[44px] self-start rounded-full border border-[#E5E7EB] px-3.5 text-xs font-medium text-[#1A73E8] hover:bg-[#E8F0FE]/50 disabled:opacity-50">
+            Try with a sample signature
+          </button>
+        )}
         <div
           onClick={() => !processing && inputRef.current?.click()}
           onDragOver={(e) => {
@@ -442,6 +450,7 @@ export function DocumentSlotCard({
             </>
           )}
         </div>
+        </>
       ) : (
         <div className="space-y-3">
           {result.mimeType === 'application/pdf' ? (

@@ -1,7 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SEO_PAGES, getPrimaryRootSlugForExam } from '@/config/seoPages';
 import { SITE_URL } from '@/config/site';
-import { EXAMS } from '@/data/searchIndex';
 
 const TOOL_PATHS = [
   '/tools/image-to-pdf',
@@ -33,7 +32,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const rootSeoEntries: MetadataRoute.Sitemap = SEO_PAGES.map((page) => ({
+  const canonicalSeoPages = SEO_PAGES.filter((page) =>
+    page.kind !== 'exam' || !page.examId || getPrimaryRootSlugForExam(page.examId) === page.slug,
+  );
+  const rootSeoEntries: MetadataRoute.Sitemap = canonicalSeoPages.map((page) => ({
     url: `${SITE_URL}/${page.slug}`,
     ...(TARGETED_SEO_UPDATES.has(page.slug) ? { lastModified: '2026-12-12' } : {}),
     changeFrequency: 'weekly',
@@ -45,7 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${SITE_URL}${path}`,
     ...(path === '/tools/image-resizer' ? { lastModified: '2026-12-12', priority: 0.9 } : {}),
     changeFrequency: 'monthly',
-    ...(path === '/tools/image-resizer' ? {} : { priority: 0.8 }),
+    ...(path === '/tools/image-resizer' ? {} : { priority: 0.85 }),
   }));
 
   const policyEntries: MetadataRoute.Sitemap = POLICY_PATHS.map((path) => ({
@@ -54,13 +56,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.4,
   }));
 
-  const examEntries: MetadataRoute.Sitemap = EXAMS.filter(
-    (exam) => !getPrimaryRootSlugForExam(exam.id),
-  ).map((exam) => ({
-    url: `${SITE_URL}/exam/${exam.slug}`,
-    changeFrequency: 'weekly',
-    priority: 0.7,
-  }));
-
-  return [...homeEntry, ...rootSeoEntries, ...toolEntries, ...examEntries, ...policyEntries];
+  return [...homeEntry, ...rootSeoEntries, ...toolEntries, ...policyEntries];
 }

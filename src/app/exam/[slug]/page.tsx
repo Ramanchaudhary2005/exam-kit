@@ -1,11 +1,8 @@
 import type { Metadata } from 'next';
-import { notFound, redirect } from 'next/navigation';
-import { ExamWorkspace } from '@/components/workspace/ExamWorkspace';
+import { notFound, permanentRedirect } from 'next/navigation';
 import {
-  getCanonicalExamHref,
-  getPrimaryRootSlugForExam,
+  getCanonicalPathForExam,
 } from '@/config/seoPages';
-import { SITE_URL } from '@/config/site';
 import {
   EXAMS,
   getExamById,
@@ -21,19 +18,15 @@ interface PageProps {
 
 function findExamOrRedirectTarget(slug: string): { exam?: ExamPreset; redirectHref?: string } {
   const direct = getExamBySlug(slug);
-  if (direct) {
-    const primary = getPrimaryRootSlugForExam(direct.id);
-    if (primary) return { redirectHref: `/${primary}` };
-    return { exam: direct };
-  }
+  if (direct) return { redirectHref: getCanonicalPathForExam(direct.id) };
 
   const byId = getExamById(slug.replace(/-/g, '_'));
-  if (byId) return { redirectHref: getCanonicalExamHref(byId.id) };
+  if (byId) return { redirectHref: getCanonicalPathForExam(byId.id) };
 
   const query = slug.replace(/-/g, ' ');
   const aliasMatch = resolveAlias(query) ?? searchExams(query, 1)[0]?.exam;
   if (aliasMatch) {
-    return { redirectHref: getCanonicalExamHref(aliasMatch.id) };
+    return { redirectHref: getCanonicalPathForExam(aliasMatch.id) };
   }
   return {};
 }
@@ -51,9 +44,7 @@ function buildSeoTitle(exam: ExamPreset): string {
 }
 
 export async function generateStaticParams() {
-  return EXAMS.filter((e) => !getPrimaryRootSlugForExam(e.id)).map((e) => ({
-    slug: e.slug,
-  }));
+  return EXAMS.map((e) => ({ slug: e.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -68,7 +59,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     .map((d) => d.label)
     .join(', ');
   const description = `Resize and optimize ${docNames} for ${exam.name} (${exam.aliases.slice(0, 4).join(', ')}). Exact KB, pixel dimensions, A4 PDF, and DPI locally in your browser.`;
-  const canonical = getCanonicalExamHref(exam.id);
+  const canonical = getCanonicalPathForExam(exam.id);
 
   return {
     title,
@@ -78,7 +69,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     openGraph: {
       type: 'website',
-      url: `${SITE_URL}${canonical}`,
       siteName: 'ExamResizer',
       title: `${title} | ExamResizer`,
       description,
@@ -92,11 +82,11 @@ export default async function ExamPage({ params }: PageProps) {
   const { exam, redirectHref } = findExamOrRedirectTarget(slug);
 
   if (redirectHref) {
-    redirect(redirectHref);
+    permanentRedirect(redirectHref);
   }
   if (!exam) {
     notFound();
   }
 
-  return <ExamWorkspace exam={exam} />;
+  return permanentRedirect(getCanonicalPathForExam(exam.id));
 }

@@ -9,7 +9,7 @@ import { ImageToPdfTool } from '@/components/standalone/ImageToPdfTool';
 import { PdfCompressTool } from '@/components/standalone/PdfCompressTool';
 import { DualExamWorkspace } from '@/components/workspace/DualExamWorkspace';
 import { ExamWorkspace } from '@/components/workspace/ExamWorkspace';
-import { getAllSeoSlugs, getSeoPageBySlug } from '@/config/seoPages';
+import { getAllSeoSlugs, getPrimaryRootSlugForExam, getSeoPageBySlug } from '@/config/seoPages';
 import { SITE_URL } from '@/config/site';
 import { getExamById } from '@/data/searchIndex';
 import type { ExamPreset } from '@/types/contract';
@@ -29,15 +29,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: 'Page Not Found' };
   }
 
+  const canonicalSlug = page.kind === 'exam' && page.examId
+    ? getPrimaryRootSlugForExam(page.examId) ?? page.slug
+    : page.slug;
+
   return {
     title: { absolute: page.metaTitle },
     description: page.metaDescription,
     alternates: {
-      canonical: `/${page.slug}`,
+      canonical: `/${canonicalSlug}`,
     },
     openGraph: {
       type: 'website',
-      url: `${SITE_URL}/${page.slug}`,
+      url: `${SITE_URL}/${canonicalSlug}`,
       siteName: 'ExamResizer',
       title: page.metaTitle,
       description: page.metaDescription,

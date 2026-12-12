@@ -234,6 +234,35 @@ export function ExamWorkspace({
     }
   }
 
+  async function handleTrySampleSignature(docKey: string) {
+    try {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="240" viewBox="0 0 720 240"><rect width="720" height="240" fill="#fff"/><path d="M42 163c35-74 37-102 51-101 16 2-22 96-12 103 10 7 51-75 65-70 9 3-2 52 10 59 13 8 42-42 57-39 12 3 6 39 19 44 19 7 52-71 68-66 12 4-16 73-1 79 12 5 47-45 63-41 12 4 9 35 24 41 15 5 50-39 75-38 20 0 30 12 49 5 20-8 39-29 55-34" fill="none" stroke="#172554" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      const source = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+      try {
+        const image = await new Promise<HTMLImageElement>((resolve, reject) => {
+          const element = new Image();
+          element.onload = () => resolve(element);
+          element.onerror = reject;
+          element.src = source;
+        });
+        const canvas = document.createElement('canvas');
+        canvas.width = 720;
+        canvas.height = 240;
+        const context = canvas.getContext('2d');
+        if (!context) throw new Error('Canvas is unavailable.');
+        context.fillStyle = '#FFFFFF';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(image, 0, 0);
+        const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob((value) => value ? resolve(value) : reject(new Error('Could not create a sample image.')), 'image/png'));
+        await handleFileSelected(docKey, new File([blob], 'sample-signature.png', { type: 'image/png' }));
+      } finally {
+        URL.revokeObjectURL(source);
+      }
+    } catch (err) {
+      setSlotError(docKey, err);
+    }
+  }
+
   function handleOutputFormatChange(docKey: string, format: SlotOutputFormat) {
     setOutputFormats((prev) => ({ ...prev, [docKey]: format }));
     const existingSource = sourceFiles[docKey];
@@ -322,6 +351,7 @@ export function ExamWorkspace({
           setKbVariants((prev) => ({ ...prev, [docKey]: variant }))
         }
         onFileSelected={(file) => void handleFileSelected(docKey, file)}
+        onTrySampleSignature={() => void handleTrySampleSignature(docKey)}
         onRetryWithPassword={(pwd) => {
           const f = sourceFiles[docKey];
           if (f) void processNonImageSlot(docKey, f, undefined, pwd);
