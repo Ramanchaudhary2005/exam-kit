@@ -18,7 +18,7 @@ export default function PrivacyPolicyPage() {
         <section className="space-y-2">
           <h2 className="text-xl font-semibold text-[#1F2937]">Files you choose</h2>
           <p>
-            Image and PDF processing on ExamResizer.online runs in your browser. The site reads a file you select on your device and processes it there using browser features such as canvas and locally loaded processing libraries. The application code does not upload the file contents to an ExamResizer processing server. Your source files and generated results remain in your browser session unless you choose to save or share them yourself.
+            Image and PDF processing on ExamResizer.online runs 100% locally in your browser. The site reads a file you select on your device and processes it there using browser features such as canvas and locally loaded processing libraries. The application does not upload your photos, signatures, or PDFs to any server. Your source files and generated results remain in your browser session unless you choose to save or share them yourself.
           </p>
           <p>
             The site may create temporary browser object URLs to display previews or prepare downloads. These are used by your browser and are released by the site when they are no longer needed. We do not provide an account or a server-side file storage feature.
@@ -38,7 +38,7 @@ export default function PrivacyPolicyPage() {
             Your browser must request the site’s pages and resources from its hosting infrastructure. The hosting provider may process ordinary technical request information, such as network and browser details, to deliver and protect the website under its own policies. ExamResizer does not control the provider’s infrastructure logs.
           </p>
           <p>
-            ExamResizer does not load Google Analytics 4 (GA4). We use Vercel Web Analytics for basic page views and visitor counts, without custom events. Before transmission, page URLs are restricted to known site pages and stripped of query parameters and fragments; events for unrecognized URLs are discarded. The browser referrer policy limits referrer information to the referring site’s origin, without its path or query. The analytics integration does not receive selected files, file contents, filenames, form values, email addresses, tokens, or other personal information.
+            ExamResizer uses Vercel Analytics for aggregate page visits and, when configured, Google Analytics 4 (GA4) for aggregate page visits and tool usage. GA4 is loaded only when the site has a measurement ID configured. Page-view paths do not include query strings or fragments. The browser referrer policy limits referrer information to the referring site’s origin. Tool events contain only the tool name and exam ID; selected files, file contents, filenames, form values, email addresses, tokens, and other personal information are not sent. Google Analytics may use browser identifiers or cookies according to Google’s service and your browser settings.
           </p>
         </section>
 

@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { imagesToA4Pdf } from '@/engine';
 import type { ProcessedFileResult } from '@/types/contract';
+import { trackEvent } from '@/lib/analytics';
 
 const KB_PRESETS = [
   { label: '50–300 KB (UPSC / NTA)', min: '50', max: '300' },
@@ -89,6 +90,7 @@ export function ImageToPdfTool({
         maxKB: parsedMax && parsedMax > 0 ? parsedMax : undefined,
         fileName: fileName.trim() || 'exam_document',
       });
+      trackEvent('file_resized', { tool_name: 'image-to-pdf', exam_id: 'standalone' });
       setResult((prev) => {
         if (prev?.url) URL.revokeObjectURL(prev.url);
         return out;
@@ -308,6 +310,7 @@ export function ImageToPdfTool({
           <a
             href={result.url}
             download={result.fileName}
+            onClick={() => trackEvent('file_downloaded', { tool_name: 'image-to-pdf', exam_id: 'standalone' })}
             className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#1A73E8] text-white text-sm font-medium hover:bg-[#1557B0] transition-colors"
           >
             <Download className="w-4 h-4" />

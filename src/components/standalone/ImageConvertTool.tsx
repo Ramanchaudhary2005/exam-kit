@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { convertToJpg, exportZip } from '@/engine';
 import type { ProcessedFileResult } from '@/types/contract';
+import { trackEvent } from '@/lib/analytics';
 
 interface ImageConvertToolProps {
   defaultMinKB?: number;
@@ -77,6 +78,7 @@ export function ImageConvertTool({
           dpi: parsedDpi && parsedDpi > 0 ? parsedDpi : undefined,
           fileName: file.name,
         });
+        trackEvent('file_resized', { tool_name: 'image-converter', exam_id: 'standalone' });
         out.push(res);
       }
       replaceResults(out);
@@ -98,6 +100,7 @@ export function ImageConvertTool({
       document.body.appendChild(a);
       a.click();
       a.remove();
+      trackEvent('file_downloaded', { tool_name: 'image-converter', exam_id: 'standalone' });
       setTimeout(() => URL.revokeObjectURL(zip.url), 1000);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'ZIP export failed.');
@@ -307,6 +310,7 @@ export function ImageConvertTool({
                   <a
                     href={item.url}
                     download={item.fileName}
+                    onClick={() => trackEvent('file_downloaded', { tool_name: 'image-converter', exam_id: 'standalone' })}
                     className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1A73E8] text-white text-xs font-medium hover:bg-[#1557B0] shrink-0"
                   >
                     <Download className="w-3.5 h-3.5" />

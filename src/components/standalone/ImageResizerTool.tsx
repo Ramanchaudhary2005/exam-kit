@@ -5,6 +5,7 @@ import { AlertTriangle, CheckCircle2, Download, Image as ImageIcon, Loader2, Loc
 import { decodeImage, ensureDecodable, resizeImage } from '@/engine';
 import { CropModal } from '@/components/workspace/CropModal';
 import type { CropArea, DocumentSpec, ProcessedFileResult } from '@/types/contract';
+import { trackEvent } from '@/lib/analytics';
 
 const PRESETS = [
   { label: 'Passport (350×450 px)', width: 350, height: 450 },
@@ -105,6 +106,7 @@ export function ImageResizerTool() {
         backgroundColor: background ? '#FFFFFF' : undefined,
         fileName: `resized_${widthPx ?? 'auto'}x${heightPx ?? 'auto'}${ext}`,
       });
+      trackEvent('file_resized', { tool_name: 'image-resizer', exam_id: 'standalone' });
       replaceResult(output);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Image resizing failed.');
@@ -160,7 +162,7 @@ export function ImageResizerTool() {
         <button type="button" onClick={() => void runResize()} disabled={!file || loading} className="w-full min-h-[48px] inline-flex items-center justify-center gap-2.5 px-5 rounded-full bg-[#1A73E8] text-white text-sm font-medium hover:bg-[#1557B0] disabled:opacity-50">{loading && <Loader2 className="w-4 h-4 animate-spin" />}{loading ? 'Resizing...' : 'Resize Image'}</button>
       </section>
 
-      {result && <section className="rounded-2xl border border-[#BBF7D0] bg-[#F0FDF4]/60 p-5 space-y-4"><div className="flex flex-wrap items-center justify-between gap-2"><span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCFCE7] px-3 py-2 text-xs font-medium text-[#15803D]"><CheckCircle2 className="w-4 h-4" />{result.sizeKB.toFixed(1)} KB • {result.width}×{result.height} px{result.dpi ? ` • ${result.dpi} DPI` : ''} • {format.toUpperCase()} • Ready</span>{originalKB > 0 && <span className="text-xs text-[#4B5563]">{originalKB.toFixed(1)} KB → {result.sizeKB.toFixed(1)} KB</span>}</div><div className="h-56 rounded-xl bg-white border border-[#E5E7EB] flex items-center justify-center overflow-hidden p-2"><img src={result.url} alt="Resized image preview" className="max-h-full max-w-full object-contain" /></div><a href={result.url} download={result.fileName} className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-[#1A73E8] text-white text-sm font-medium"><Download className="w-4 h-4" />Download</a><button type="button" onClick={() => { setFile(null); setDimensions(null); setCrop(undefined); setWidth(''); setHeight(''); setMaxKB(''); setMinKB(''); replaceResult(null); }} className="w-full min-h-[44px] text-sm font-medium text-[#1A73E8]">Resize Another</button></section>}
+      {result && <section className="rounded-2xl border border-[#BBF7D0] bg-[#F0FDF4]/60 p-5 space-y-4"><div className="flex flex-wrap items-center justify-between gap-2"><span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCFCE7] px-3 py-2 text-xs font-medium text-[#15803D]"><CheckCircle2 className="w-4 h-4" />{result.sizeKB.toFixed(1)} KB • {result.width}×{result.height} px{result.dpi ? ` • ${result.dpi} DPI` : ''} • {format.toUpperCase()} • Ready</span>{originalKB > 0 && <span className="text-xs text-[#4B5563]">{originalKB.toFixed(1)} KB → {result.sizeKB.toFixed(1)} KB</span>}</div><div className="h-56 rounded-xl bg-white border border-[#E5E7EB] flex items-center justify-center overflow-hidden p-2"><img src={result.url} alt="Resized image preview" className="max-h-full max-w-full object-contain" /></div><a href={result.url} download={result.fileName} onClick={() => trackEvent('file_downloaded', { tool_name: 'image-resizer', exam_id: 'standalone' })} className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-[#1A73E8] text-white text-sm font-medium"><Download className="w-4 h-4" />Download</a><button type="button" onClick={() => { setFile(null); setDimensions(null); setCrop(undefined); setWidth(''); setHeight(''); setMaxKB(''); setMinKB(''); replaceResult(null); }} className="w-full min-h-[44px] text-sm font-medium text-[#1A73E8]">Resize Another</button></section>}
 
       {file && sourceUrl && <CropModal open={cropOpen} imageUrl={sourceUrl} file={file} spec={spec} docKey="image" examId="resized" onClose={() => setCropOpen(false)} onConfirm={() => {}} onError={(err) => setError(err instanceof Error ? err.message : 'Crop failed.')} aspectRatio={width && height ? (px(width) ?? 1) / (px(height) ?? 1) : null} onCropArea={(area, angle) => { setCrop(area); setRotation(angle); replaceResult(null); }} />}
     </div>

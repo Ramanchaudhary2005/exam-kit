@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { EncryptedPdfError, exportZip, pdfToImages } from '@/engine';
 import type { ProcessedFileResult } from '@/types/contract';
+import { trackEvent } from '@/lib/analytics';
 
 export function PdfToImageTool() {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -58,6 +59,7 @@ export function PdfToImageTool() {
         maxKB: parsedMax && parsedMax > 0 ? parsedMax : undefined,
       });
       setNeedsPassword(false);
+      trackEvent('file_resized', { tool_name: 'pdf-to-image', exam_id: 'standalone' });
       replaceResults(pages);
     } catch (err) {
       if (err instanceof EncryptedPdfError || (err as { code?: string })?.code === 'ENCRYPTED_PDF') {
@@ -86,6 +88,7 @@ export function PdfToImageTool() {
       document.body.appendChild(a);
       a.click();
       a.remove();
+      trackEvent('file_downloaded', { tool_name: 'pdf-to-image', exam_id: 'standalone' });
       setTimeout(() => URL.revokeObjectURL(zip.url), 1000);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to create ZIP.');
@@ -275,6 +278,7 @@ export function PdfToImageTool() {
                   <a
                     href={page.url}
                     download={page.fileName}
+                    onClick={() => trackEvent('file_downloaded', { tool_name: 'pdf-to-image', exam_id: 'standalone' })}
                     className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1A73E8] text-white text-xs font-medium hover:bg-[#1557B0]"
                   >
                     <Download className="w-3.5 h-3.5" />

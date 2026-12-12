@@ -37,6 +37,7 @@ interface DocumentSlotCardProps {
   onOutputFormatChange: (format: SlotOutputFormat) => void;
   onKbVariantChange?: (variant: KbVariantMode) => void;
   onFileSelected: (file: File) => void;
+  onDownload?: () => void;
   onTrySampleSignature?: () => void;
   onRetryWithPassword: (password: string) => void;
   onRecrop: () => void;
@@ -80,6 +81,7 @@ export function DocumentSlotCard({
   onOutputFormatChange,
   onKbVariantChange,
   onFileSelected,
+  onDownload,
   onTrySampleSignature,
   onRetryWithPassword,
   onRecrop,
@@ -524,6 +526,7 @@ export function DocumentSlotCard({
             <a
               href={result.url}
               download={result.fileName}
+              onClick={onDownload}
               className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[#1A73E8] text-white text-xs sm:text-sm font-medium hover:bg-[#1557B0] transition-colors"
             >
               <Download className="w-3.5 h-3.5" />

@@ -4,12 +4,14 @@ import { useEffect, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Download, Loader2, Upload, X } from 'lucide-react';
 import { dualScriptSign, mpeshbThreeBox, nameDateStrip, upscTripleSign } from '@/engine';
 import type { DocumentSpec, ProcessedFileResult, SpecialTool } from '@/types/contract';
+import { trackEvent } from '@/lib/analytics';
 
 interface SpecialToolModalProps {
   open: boolean;
   initialTab?: SpecialTool;
   targetSpec?: DocumentSpec | null;
   targetDocKey?: string | null;
+  examId?: string;
   onClose: () => void;
   onApplyToSlot?: (docKey: string, result: ProcessedFileResult) => void;
 }
@@ -26,6 +28,7 @@ export function SpecialToolModal({
   initialTab = 'name_date_strip',
   targetSpec = null,
   targetDocKey = null,
+  examId = 'standalone',
   onClose,
   onApplyToSlot,
 }: SpecialToolModalProps) {
@@ -70,6 +73,11 @@ export function SpecialToolModal({
     });
   }
 
+  function storeGeneratedResult(next: ProcessedFileResult) {
+    trackEvent('file_resized', { tool_name: `special-tool-${tab}`, exam_id: examId });
+    replaceResult(next);
+  }
+
   if (!open) return null;
 
   async function handleGenerateNameDate(e: React.FormEvent) {
@@ -87,7 +95,7 @@ export function SpecialToolModal({
         minKB: 10,
         maxKB: 50,
       });
-      replaceResult(res);
+      storeGeneratedResult(res);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to generate strip.');
     } finally {
@@ -110,7 +118,7 @@ export function SpecialToolModal({
         minKB: targetSpec?.sizeKB?.min ?? 20,
         maxKB: targetSpec?.sizeKB?.max ?? 100,
       });
-      replaceResult(res);
+      storeGeneratedResult(res);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to combine signatures.');
     } finally {
@@ -132,7 +140,7 @@ export function SpecialToolModal({
         minKB: targetSpec?.sizeKB?.min ?? 10,
         maxKB: targetSpec?.sizeKB?.max ?? 30,
       });
-      replaceResult(res);
+      storeGeneratedResult(res);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to build dual-script signature.');
     } finally {
@@ -159,7 +167,7 @@ export function SpecialToolModal({
           maxKB: targetSpec?.sizeKB?.max ?? 220,
         },
       );
-      replaceResult(res);
+      storeGeneratedResult(res);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to build MPESB 3-box sheet.');
     } finally {
@@ -432,6 +440,7 @@ export function SpecialToolModal({
                 <a
                   href={result.url}
                   download={result.fileName}
+                  onClick={() => trackEvent('file_downloaded', { tool_name: `special-tool-${tab}`, exam_id: examId })}
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1A73E8] text-white text-xs font-medium hover:bg-[#1557B0]"
                 >
                   <Download className="w-3.5 h-3.5" />

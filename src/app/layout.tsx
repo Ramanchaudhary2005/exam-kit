@@ -3,6 +3,7 @@ import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
 import { VercelAnalytics } from '@/components/analytics/VercelAnalytics';
+import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics';
 import { SEO_PAGES } from '@/config/seoPages';
 import { SITE_URL } from '@/config/site';
 import { EXAMS } from '@/data/searchIndex';
@@ -97,6 +98,7 @@ export default function RootLayout({
     '/tools/pdf-to-image',
     '/tools/pdf-compress',
     '/tools/image-converter',
+    '/tools/image-resizer',
     ...SEO_PAGES.map((page) => `/${page.slug}`),
     ...EXAMS.map((exam) => `/exam/${exam.slug}`),
   ];
@@ -112,6 +114,7 @@ export default function RootLayout({
         <main className="flex-1 flex flex-col">{children}</main>
         <Footer />
         <VercelAnalytics safePaths={analyticsSafePaths} />
+        <GoogleAnalytics />
       </body>
     </html>
   );

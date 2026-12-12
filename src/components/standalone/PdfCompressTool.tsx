@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { EncryptedPdfError, compressPdf, mergePdfs } from '@/engine';
 import type { ProcessedFileResult } from '@/types/contract';
+import { trackEvent } from '@/lib/analytics';
 
 type PdfMode = 'compress' | 'merge';
 
@@ -74,10 +75,12 @@ export function PdfCompressTool({
           password: password || undefined,
         });
         setNeedsPassword(false);
+        trackEvent('file_resized', { tool_name: 'pdf-compress', exam_id: 'standalone' });
         replaceResult(out);
       } else {
         const out = await mergePdfs(files, 'merged_documents');
         setNeedsPassword(false);
+        trackEvent('file_resized', { tool_name: 'pdf-compress', exam_id: 'standalone' });
         replaceResult(out);
       }
     } catch (err) {
@@ -361,6 +364,7 @@ export function PdfCompressTool({
           <a
             href={result.url}
             download={result.fileName}
+            onClick={() => trackEvent('file_downloaded', { tool_name: 'pdf-compress', exam_id: 'standalone' })}
             className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#1A73E8] text-white text-sm font-medium hover:bg-[#1557B0] transition-colors"
           >
             <Download className="w-4 h-4" />

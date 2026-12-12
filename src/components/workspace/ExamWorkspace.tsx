@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AlertTriangle, Archive, ChevronDown, FileText, Loader2, X } from 'lucide-react';
 import { DATASET } from '@/data/searchIndex';
+import { trackEvent } from '@/lib/analytics';
 import {
   EncryptedPdfError,
   ensureDecodable,
@@ -172,6 +173,7 @@ export function ExamWorkspace({
         });
       }
 
+      trackEvent('file_resized', { tool_name: 'exam-workspace', exam_id: exam.id });
       setResults((prev) => {
         if (prev[docKey]?.url) URL.revokeObjectURL(prev[docKey].url);
         return { ...prev, [docKey]: processed };
@@ -279,6 +281,7 @@ export function ExamWorkspace({
   }
 
   function handleCropConfirm(docKey: string, res: ProcessedFileResult) {
+    trackEvent('file_resized', { tool_name: 'exam-workspace', exam_id: exam.id });
     setResults((prev) => {
       if (prev[docKey]?.url) URL.revokeObjectURL(prev[docKey].url);
       return { ...prev, [docKey]: res };
@@ -322,6 +325,7 @@ export function ExamWorkspace({
       document.body.appendChild(a);
       a.click();
       a.remove();
+      trackEvent('file_downloaded', { tool_name: 'exam-workspace', exam_id: exam.id });
       setTimeout(() => URL.revokeObjectURL(zipRes.url), 1000);
     } catch (err) {
       setToastWarning(err instanceof Error ? err.message : 'ZIP export failed.');
@@ -351,6 +355,7 @@ export function ExamWorkspace({
           setKbVariants((prev) => ({ ...prev, [docKey]: variant }))
         }
         onFileSelected={(file) => void handleFileSelected(docKey, file)}
+        onDownload={() => trackEvent('file_downloaded', { tool_name: 'exam-workspace', exam_id: exam.id })}
         onTrySampleSignature={() => void handleTrySampleSignature(docKey)}
         onRetryWithPassword={(pwd) => {
           const f = sourceFiles[docKey];
@@ -473,6 +478,7 @@ export function ExamWorkspace({
         initialTab={specialModal.tool}
         targetSpec={specialModal.docKey ? exam.documents[specialModal.docKey] : null}
         targetDocKey={specialModal.docKey}
+        examId={exam.id}
         onClose={() => setSpecialModal((prev) => ({ ...prev, open: false }))}
         onApplyToSlot={(docKey, res) => {
           clearSlotError(docKey);
