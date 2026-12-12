@@ -33,6 +33,8 @@ export interface SizeKBRange {
   portalMax?: number;
   noticeMin?: number;
   noticeMax?: number;
+  primaryLabel?: string;
+  alternateLabel?: string;
   altMin?: number;
   altMax?: number;
   petMax?: number;

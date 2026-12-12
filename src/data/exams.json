@@ -1368,6 +1368,9 @@
                 "UPP",
                 "UPPRPB",
                 "UP Police Constable",
+                "UP Police Constable 2026",
+                "UPP Constable 2026",
+                "UPPRPB 2026",
                 "UP SI"
             ],
             "documents": {
@@ -1396,10 +1399,12 @@
                     "captureMode": "upload",
                     "required": true,
                     "sizeKB": {
-                        "min": 5,
-                        "max": 20,
-                        "noticeMin": 30,
-                        "noticeMax": 50
+                        "min": 30,
+                        "max": 50,
+                        "noticeMin": 5,
+                        "noticeMax": 20,
+                        "primaryLabel": "2026 Official Notice",
+                        "alternateLabel": "Portal Fallback"
                     },
                     "dimensionsPx": {
                         "width": 140,
@@ -1411,7 +1416,7 @@
                     "dpi": null,
                     "specialTool": null,
                     "rules": [
-                        "Portal live validation mein 5–20 KB aur notice mein 30–50 KB mention hota hai — upload box ke neeche likhi live KB limit verify karein.",
+                        "Official 2026 notice specifies 30–50 KB (140×60 px, JPG). Because actual portal validation can occasionally enforce a tighter limit, check the upload screen and switch to the 5–20 KB fallback option if needed.",
                         "Sirf black ink use karein; blue pen reject ho sakta hai."
                     ]
                 },

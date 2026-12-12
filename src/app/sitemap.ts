@@ -18,6 +18,11 @@ const POLICY_PATHS = [
   '/disclaimer',
 ];
 
+const TARGETED_SEO_UPDATES = new Set([
+  'up-police-signature-resizer',
+  'compress-image-to-20kb',
+]);
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const homeEntry: MetadataRoute.Sitemap = [
     {
@@ -29,8 +34,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const rootSeoEntries: MetadataRoute.Sitemap = SEO_PAGES.map((page) => ({
     url: `${SITE_URL}/${page.slug}`,
+    ...(TARGETED_SEO_UPDATES.has(page.slug) ? { lastModified: '2026-12-12' } : {}),
     changeFrequency: 'weekly',
-    priority: page.isSitelinkHub ? 0.9 : 0.85,
+    priority:
+      page.slug === 'up-police-signature-resizer' ? 0.9 : page.isSitelinkHub ? 0.9 : 0.85,
   }));
 
   const toolEntries: MetadataRoute.Sitemap = TOOL_PATHS.map((path) => ({

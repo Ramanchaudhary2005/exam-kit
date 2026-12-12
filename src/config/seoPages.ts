@@ -168,7 +168,9 @@ export const SEO_PAGES: SeoPageConfig[] = [
     heroSpecPill: 'Target: 10–20 KB JPG • White Background • Optional Pixel & DPI Lock',
     metaTitle: 'Compress Image to 20KB Online Free (10–20 KB Exact JPG Resizer)',
     metaDescription:
-      'Compress any JPG, PNG, WebP or iPhone HEIC signature or photo to exact 10–20 KB for SSC, IBPS, SBI, UP Police and Agniveer portals offline in browser.',
+      'Compress any JPG, PNG, WebP or iPhone HEIC signature or photo to 10–20 KB for SSC, IBPS, SBI, Delhi Police and Agniveer forms in your browser.',
+    intro:
+      'Applying for UP Police Constable 2026? The official notice specifies a 30–50 KB signature. Use the dedicated UP Police Constable 2026 resizer linked below.',
     rejectionReasons: [
       'Online compressors hitting 20.4 KB, which portals reject because 1 KB = 1024 bytes.',
       'Signatures dropping to 6 KB and failing minimum 10 KB portal validation.',
@@ -177,7 +179,11 @@ export const SEO_PAGES: SeoPageConfig[] = [
     faqs: [
       {
         q: 'Which Indian exam forms require 10–20 KB images?',
-        a: 'SSC (CGL/CHSL/MTS/GD) signatures, IBPS/SBI signatures, UP Police portal signatures, MPSC/TNPSC/JPSC signatures, and Agniveer signatures all require 10–20 KB JPGs.',
+        a: 'SSC (CGL/CHSL/MTS/GD), IBPS/SBI, Delhi Police, MPSC/TNPSC/JPSC, and Agniveer forms use 10–20 KB signature images. Check the current notice for your application.',
+      },
+      {
+        q: 'What signature size does UP Police Constable 2026 require?',
+        a: 'The UPPRPB 2026 notice specifies a 30–50 KB JPG signature at 140×60 pixels. Use the dedicated UP Police Constable 2026 Signature Resizer linked below.',
       },
       {
         q: 'What happens if my image compresses below 10 KB?',
@@ -533,28 +539,34 @@ export const SEO_PAGES: SeoPageConfig[] = [
     examId: 'up_police',
     primaryExamId: 'up_police',
     focusDocumentKey: 'signature',
-    h1: 'UP Police Signature & DigiLocker PDF Resizer (UPPRPB)',
-    heroSpecPill: 'Signature: 5–20 KB (or 30–50 KB Notice) • Black Ink • Live Photo • PDF ≤300 KB',
-    metaTitle: 'UP Police Signature Resizer (5–20 KB / 30–50 KB) – Constable & SI UPPRPB',
+    h1: 'UP Police Constable Signature Resizer (2026 Recruitment)',
+    heroSpecPill: '2026 Notice Updated • Signature 30–50 KB (140×60 px JPG)',
+    metaTitle: 'UP Police Constable Signature Resizer 2026 (30–50 KB, 140×60 px JPG) | ExamResizer',
     metaDescription:
-      'Resize UP Police Constable & SI (UPPRPB) black-ink signature with 5–20 KB portal vs 30–50 KB notice toggle, Live Photo rules, and fallback PDFs.',
+      'Prepare your UP Police Constable 2026 black-ink signature to the official 30–50 KB, 140×60 px JPG notice. Live Photo is captured on the portal; a 5–20 KB fallback is available if prompted. Process files locally in your browser.',
     rejectionReasons: [
-      'Signing with blue pen ink instead of mandatory black ink on white paper.',
-      'Confusion between 5–20 KB live portal validation and 30–50 KB notice text.',
-      'Uploading a static photo instead of capturing the mandatory Live Webcam Photo.',
+      'Using blue ink or block letters instead of a running signature in black ink on white paper.',
+      'Submitting a signature outside the 30–50 KB JPG range or 140×60 pixel dimensions in the 2026 notice.',
+      'Trying to upload a static photo instead of taking the required real-time photo in the application.',
+      'Uploading a certificate as a PDF when it is available through DigiLocker; fallback PDFs must be under 300 KB.',
+      'Relying on a different size from a past recruitment cycle without checking the current portal prompt.',
     ],
     faqs: [
       {
-        q: 'Should my UP Police signature be 5–20 KB or 30–50 KB?',
-        a: 'UPPRPB notices have printed 30–50 KB while the live upload box validates 5–20 KB. Use the built-in Portal vs Notice toggle on the Signature card to match what your form displays.',
+        q: 'What is the UP Police Constable 2026 signature size in KB and pixels?',
+        a: 'The official 2026 notice specifies a 30–50 KB JPG signature at 140×60 pixels, written in black ink on white paper.',
       },
       {
-        q: 'Is blue ink allowed for UP Police signatures?',
-        a: 'No. UPPRPB strictly requires black ink signatures on plain white paper.',
+        q: 'What if the UPPRPB portal asks for a signature under 20 KB?',
+        a: 'The signature card includes a one-tap 5–20 KB Portal Fallback option. Follow the live prompt shown for your application; we have not independently verified portal validation limits.',
       },
       {
-        q: 'How do I upload 10th, 12th, Caste or Domicile certificates in UP Police?',
-        a: 'DigiLocker fetch is primary. Only if a document is unavailable on DigiLocker, upload an unlocked A4 PDF under 300 KB using the fallback PDF card below.',
+        q: 'Do I need to upload a passport photo for UP Police Constable 2026?',
+        a: 'No. The 2026 notice calls for a real-time photo captured in the application using a webcam or another device; a static passport photo upload is not specified.',
+      },
+      {
+        q: 'Are my signature and documents uploaded to a server?',
+        a: 'No. ExamResizer processes selected signatures and documents locally in your browser; it does not upload them to an ExamResizer server.',
       },
     ],
     relatedSlugs: [

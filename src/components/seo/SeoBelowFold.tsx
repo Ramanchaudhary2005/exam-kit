@@ -13,7 +13,7 @@ function formatSizeRange(spec: DocumentSpec): string {
   if (!spec.sizeKB) return '—';
   const base = `${spec.sizeKB.min ?? 0}–${spec.sizeKB.max ?? '∞'} KB`;
   if (spec.sizeKB.noticeMin != null && spec.sizeKB.noticeMax != null) {
-    return `${base} (Notice: ${spec.sizeKB.noticeMin}–${spec.sizeKB.noticeMax} KB)`;
+    return `${base} (${spec.sizeKB.alternateLabel ?? 'Notice'}: ${spec.sizeKB.noticeMin}–${spec.sizeKB.noticeMax} KB)`;
   }
   if (spec.sizeKB.otrMax != null) {
     return `${base} (OTR: ${spec.sizeKB.otrMax} KB)`;

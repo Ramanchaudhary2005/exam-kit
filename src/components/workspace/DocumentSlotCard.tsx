@@ -146,7 +146,7 @@ export function DocumentSlotCard({
     ? 'application/pdf,.pdf,image/*,.heic,.heif'
     : 'image/*,.heic,.heif';
 
-  // Notice/OTR variant toggle support (e.g. UP Police 5-20 KB vs 30-50 KB, UPSC OTR 300 KB)
+  // Notice/OTR variant toggle support (e.g. UP Police 2026 notice and portal fallback, UPSC OTR 300 KB)
   const hasNoticeToggle =
     spec.sizeKB?.noticeMin != null && spec.sizeKB?.noticeMax != null;
   const hasOtrToggle = !hasNoticeToggle && spec.sizeKB?.otrMax != null;
@@ -246,7 +246,7 @@ export function DocumentSlotCard({
               }`}
             >
               {hasNoticeToggle
-                ? `Portal (${spec.sizeKB!.min}–${spec.sizeKB!.max} KB)`
+                ? `${spec.sizeKB!.primaryLabel ?? 'Portal'} (${spec.sizeKB!.min}–${spec.sizeKB!.max} KB)`
                 : `Form (${spec.sizeKB!.min}–${spec.sizeKB!.max} KB)`}
             </button>
             <button
@@ -259,7 +259,7 @@ export function DocumentSlotCard({
               }`}
             >
               {hasNoticeToggle
-                ? `Notice (${spec.sizeKB!.noticeMin}–${spec.sizeKB!.noticeMax} KB)`
+                ? `${spec.sizeKB!.alternateLabel ?? 'Notice'} (${spec.sizeKB!.noticeMin}–${spec.sizeKB!.noticeMax} KB)`
                 : `OTR (up to ${spec.sizeKB!.otrMax} KB)`}
             </button>
           </div>
