@@ -20,9 +20,9 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: 'swap',
 });
 
-const HOME_TITLE = 'ExamResizer – Free Govt Exam Photo, Sign & PDF Resizer';
+const HOME_TITLE = 'ExamResizer: Free & Ad-Free Photo, Sign & PDF Resizer';
 const HOME_DESCRIPTION =
-  'Free, ad-free photo, signature and PDF resizer for government exams. Resize files privately in your browser with no server uploads, account, or wait.';
+  'Resize photos, signatures, thumb impressions & PDFs for SSC, UPSC, NEET, JEE, Banking & Police exams. 100% free, ad-free, fast & private in your browser.';
 const SOCIAL_IMAGE_URL = 'https://examresizer.online/og-image.png';
 const SOCIAL_IMAGE_ALT =
   'ExamResizer: free photo, signature and PDF resizer for SSC, UPSC, NEET, JEE, banking and railway exams.';

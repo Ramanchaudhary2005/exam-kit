@@ -48,7 +48,7 @@ export default function HomePage() {
           <BrandLogo size="lg" />
         </div>
         <h1 className="text-sm sm:text-base text-[#6B7280] mb-7 max-w-xl">
-          Free Photo, Signature &amp; PDF Resizer for Government Exams
+          Free &amp; Ad-Free Photo, Signature &amp; PDF Resizer for Government Exams
         </h1>
 
         {/* Google-style Centered Search */}
