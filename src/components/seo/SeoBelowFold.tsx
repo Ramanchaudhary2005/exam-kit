@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { AlertCircle, ChevronDown } from 'lucide-react';
-import { SEO_PAGE_MAP, type SeoPageConfig } from '@/config/seoPages';
+import { SEO_PAGE_MAP, getCanonicalSlugForPage, type SeoPageConfig } from '@/config/seoPages';
 import { SITE_URL } from '@/config/site';
 import type { DocumentSpec, ExamPreset } from '@/types/contract';
 
@@ -56,7 +56,7 @@ export function SeoBelowFold({ page, exams }: SeoBelowFoldProps) {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     name: page.h1,
-    url: `${SITE_URL}/${page.slug}`,
+    url: `${SITE_URL}/${getCanonicalSlugForPage(page)}`,
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'All',
     offers: {
@@ -87,8 +87,9 @@ export function SeoBelowFold({ page, exams }: SeoBelowFoldProps) {
         {exams.length > 0 ? (
           <div className="space-y-4">
             <h2 className="font-display text-lg font-semibold text-[#1F2937]">
-              Official Size &amp; Specification Table
+              Exam Upload Presets &amp; Specification Table
             </h2>
+            <p className="text-xs text-[#4B5563]">The values below describe ExamResizer's presets. Check the latest official notice and application slot before you submit any file.</p>
             {exams.map((exam) => (
               <div
                 key={exam.id}

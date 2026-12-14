@@ -4,6 +4,7 @@ import { ExamSearchBar } from '@/components/home/ExamSearchBar';
 import { PopularExamChips } from '@/components/home/PopularExamChips';
 import { ToolModeTabs } from '@/components/home/ToolModeTabs';
 import { BrandLogo } from '@/components/layout/BrandLogo';
+import { getExamSearchHeading } from '@/config/examSearchIntent';
 import { getCanonicalExamHref } from '@/config/seoPages';
 import { SITE_URL } from '@/config/site';
 import { EXAMS, getExamsByCategory } from '@/data/searchIndex';
@@ -21,7 +22,8 @@ const CATEGORY_ORDER: { key: ExamCategory; label: string }[] = [
 
 const SITELINK_HUBS = [
   { href: '/ssc-photo-signature-resizer', label: 'SSC Photo & Signature Resizer' },
-  { href: '/upsc-photo-resizer', label: 'UPSC Photo Resizer' },
+  { href: '/upsc-photo-resizer', label: 'UPSC Photo & Signature Resizer' },
+  { href: '/cds-photo-signature-resizer', label: 'CDS Signature & Photo Resizer' },
   { href: '/neet-jee-photo-resizer', label: 'NEET & JEE Photo Resizer' },
   { href: '/compress-image-to-20kb', label: 'Compress Image to 20KB' },
   { href: '/banking-exam-resizer', label: 'Banking Exam Resizer' },
@@ -107,8 +109,8 @@ export default function HomePage() {
                         href={getCanonicalExamHref(exam.id)}
                         className="px-3.5 py-2.5 rounded-xl border border-[#E5E7EB] hover:border-[#1A73E8] hover:bg-[#F8FAFC] transition-colors flex items-center justify-between gap-2"
                       >
-                        <span className="text-xs sm:text-sm font-medium text-[#1F2937] truncate">
-                          {exam.name}
+                        <span className="text-xs sm:text-sm font-medium text-[#1F2937] min-w-0">
+                          {getExamSearchHeading(exam)}
                         </span>
                         <span className="text-[11px] text-[#6B7280] shrink-0">
                           {Object.keys(exam.documents).length} docs

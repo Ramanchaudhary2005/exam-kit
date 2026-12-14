@@ -5,12 +5,13 @@ import { ArrowLeft } from 'lucide-react';
 import { AllExamsDirectory } from '@/components/home/AllExamsDirectory';
 import { SeoBelowFold } from '@/components/seo/SeoBelowFold';
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd';
+import { ExamIntentLinks } from '@/components/seo/ExamIntentLinks';
 import { ImageConvertTool } from '@/components/standalone/ImageConvertTool';
 import { ImageToPdfTool } from '@/components/standalone/ImageToPdfTool';
 import { PdfCompressTool } from '@/components/standalone/PdfCompressTool';
 import { DualExamWorkspace } from '@/components/workspace/DualExamWorkspace';
 import { ExamWorkspace } from '@/components/workspace/ExamWorkspace';
-import { getAllSeoSlugs, getPrimaryRootSlugForExam, getSeoPageBySlug } from '@/config/seoPages';
+import { getAllSeoSlugs, getCanonicalSlugForPage, getPageExamPreset, getSeoPageBySlug } from '@/config/seoPages';
 import { SITE_URL } from '@/config/site';
 import { getExamById } from '@/data/searchIndex';
 import type { ExamPreset } from '@/types/contract';
@@ -30,9 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: 'Page Not Found' };
   }
 
-  const canonicalSlug = page.kind === 'exam' && page.examId
-    ? getPrimaryRootSlugForExam(page.examId) ?? page.slug
-    : page.slug;
+  const canonicalSlug = getCanonicalSlugForPage(page);
 
   return {
     title: { absolute: page.metaTitle },
@@ -63,7 +62,8 @@ export default async function SeoLandingPage({ params }: PageProps) {
     notFound();
   }
 
-  const singleExam = page.examId ? getExamById(page.examId) : undefined;
+  const baseExam = page.examId ? getExamById(page.examId) : undefined;
+  const singleExam = baseExam ? getPageExamPreset(page, baseExam) : undefined;
   const dualExams = (page.examIds ?? [])
     .map((id) => getExamById(id))
     .filter((e): e is ExamPreset => Boolean(e));
@@ -75,9 +75,7 @@ export default async function SeoLandingPage({ params }: PageProps) {
       ? dualExams
       : [];
 
-  const canonicalSlug = page.kind === 'exam' && page.examId
-    ? getPrimaryRootSlugForExam(page.examId) ?? page.slug
-    : page.slug;
+  const canonicalSlug = getCanonicalSlugForPage(page);
   const pageLabel = page.kind === 'directory'
     ? 'All Government Exams'
     : page.h1.split('(')[0].trim();
@@ -112,6 +110,18 @@ export default async function SeoLandingPage({ params }: PageProps) {
           {page.heroSpecPill}
         </p>
       </section>
+
+      {page.source && (
+        <aside className="max-w-3xl w-full mx-auto px-4 sm:px-6 pt-3">
+          <div className="rounded-xl border border-[#BFDBFE] bg-[#F0F7FF] px-4 py-3 text-xs text-[#1E3A8A] leading-relaxed">
+            <a className="font-semibold underline" href={page.source.href} target="_blank" rel="noopener noreferrer">{page.source.label}</a>
+            <span className="block">Notice checked {page.source.checked}. Follow the live portal instructions for exact file sizes; the tool displays existing exam presets.</span>
+          </div>
+        </aside>
+      )}
+      {page.kind === 'exam' && singleExam && (
+        <ExamIntentLinks exam={singleExam} name={page.searchName} />
+      )}
 
       {/* Focused Interactive Tool Above the Fold */}
       {page.kind === 'exam' && singleExam && (

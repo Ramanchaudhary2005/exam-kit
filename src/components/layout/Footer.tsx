@@ -3,7 +3,8 @@ import { Lock } from 'lucide-react';
 
 const SITELINK_HUBS = [
   { href: '/ssc-photo-signature-resizer', label: 'SSC Photo & Signature Resizer' },
-  { href: '/upsc-photo-resizer', label: 'UPSC Photo Resizer' },
+  { href: '/upsc-photo-resizer', label: 'UPSC Photo & Signature Resizer' },
+  { href: '/cds-photo-signature-resizer', label: 'CDS Photo & Signature Resizer' },
   { href: '/neet-jee-photo-resizer', label: 'NEET & JEE Photo Resizer' },
   { href: '/compress-image-to-20kb', label: 'Compress Image to 20KB' },
   { href: '/banking-exam-resizer', label: 'Banking Exam Resizer' },

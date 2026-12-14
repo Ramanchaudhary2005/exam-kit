@@ -1,0 +1,117 @@
+// Run after npm run build. Verifies 36 canonical presets, the CDS guide,
+// rendered metadata, indexable sitemap URLs and actual jump targets.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const Module = require('node:module');
+const ts = require('typescript');
+const root = path.resolve(__dirname, '..');
+const originalResolve = Module._resolveFilename;
+
+Module._resolveFilename = function (request, parent, ...rest) {
+  return originalResolve.call(this, request.startsWith('@/') ? path.join(root, 'src', request.slice(2)) : request, parent, ...rest);
+};
+require.extensions['.ts'] = (module, filename) => {
+  const result = ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, esModuleInterop: true },
+    fileName: filename,
+  });
+  module._compile(result.outputText, filename);
+};
+
+const { EXAMS, searchExams } = require('../src/data/searchIndex.ts');
+const { SEO_PAGES, getCanonicalSlugForPage, getPrimaryRootSlugForExam, getSeoPageBySlug, getPageExamPreset, getExamSearchHref } = require('../src/config/seoPages.ts');
+const { getExamIntentSlots, getDocumentAnchor } = require('../src/config/examSearchIntent.ts');
+const sitemap = fs.readFileSync(path.join(root, '.next/server/app/sitemap.xml.body'), 'utf8');
+const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]));
+const site = 'https://examresizer.online';
+
+assert.equal(EXAMS.length, 36);
+const canonicalExams = new Set();
+for (const exam of EXAMS) {
+  const slug = getPrimaryRootSlugForExam(exam.id);
+  assert.ok(slug, exam.id);
+  assert.ok(!canonicalExams.has(slug), 'duplicate canonical slug ' + slug);
+  canonicalExams.add(slug);
+
+  const page = getSeoPageBySlug(slug);
+  assert.equal(getCanonicalSlugForPage(page), slug);
+  assert.match(page.metaTitle, /signature/i, exam.id);
+  assert.match(page.metaTitle, /photo/i, exam.id);
+  assert.match(page.h1, /signature/i, exam.id);
+  assert.match(page.h1, /photo/i, exam.id);
+
+  const html = fs.readFileSync(path.join(root, '.next/server/app', slug + '.html'), 'utf8');
+  assert.match(html, new RegExp('<link rel="canonical" href="' + site + '/' + slug + '"'));
+  assert.ok(sitemapUrls.has(site + '/' + slug), slug + ' missing from sitemap');
+  assert.match(html, /<title>[^<]*signature[^<]*<\/title>/i);
+  const slots = getExamIntentSlots(exam);
+  assert.ok(slots.length, 'no actual photo/signature shortcuts for ' + exam.id);
+  for (const slot of slots) {
+    assert.ok(exam.documents[slot.key]);
+    const anchor = getDocumentAnchor(slot.key);
+    assert.ok(html.includes('href="#' + anchor + '"'), slug + ' missing jump link ' + anchor);
+    assert.ok(html.includes('id="' + anchor + '"'), slug + ' missing real tool slot ' + anchor);
+    if (exam.documents[slot.key].captureMode === 'live_camera') {
+      assert.match(slot.label, /Live Photo Guide/);
+      assert.doesNotMatch(slot.label, /Photo Resizer/);
+    }
+  }
+}
+assert.match(getSeoPageBySlug('up-police-signature-resizer').metaDescription, /30–50 KB/);
+assert.doesNotMatch(getSeoPageBySlug('up-police-signature-resizer').metaDescription, /5–20 KB/);
+assert.equal(getSeoPageBySlug('cds-photo-signature-resizer').source.checked, '15 December 2026');
+const cds = getSeoPageBySlug('cds-photo-signature-resizer');
+assert.equal(getCanonicalSlugForPage(cds), cds.slug);
+assert.equal(cds.focusDocumentKey, 'signature');
+assert.deepEqual(Object.keys(getPageExamPreset(cds, EXAMS.find(exam => exam.id === 'upsc')).documents), ['signature', 'photo']);
+const cdsHtml = fs.readFileSync(path.join(root, '.next/server/app', cds.slug + '.html'), 'utf8');
+assert.match(cdsHtml, /<title>CDS Signature Resizer &amp; Photo Resizer/);
+assert.ok(cdsHtml.includes('href="https://www.upsc.gov.in/active-examinations/combined-defence-services-examination-i-2027/"'));
+assert.ok(cdsHtml.includes('id="exam-doc-signature"'));
+assert.ok(cdsHtml.includes('id="exam-doc-photo"'));
+assert.ok(cdsHtml.indexOf('id="exam-doc-signature"') < cdsHtml.indexOf('id="exam-doc-photo"'));
+assert.ok(sitemapUrls.has(site + '/' + cds.slug));
+
+for (const [query, examId, suffix] of [
+  ['CDS signature resizer', 'upsc', '/cds-photo-signature-resizer#exam-doc-signature'],
+  ['CDS photo resize', 'upsc', '/cds-photo-signature-resizer#exam-doc-photo'],
+  ['GATE photo resizer', 'gate', '/gate-photo-resizer#exam-doc-photo'],
+  ['TNPSC signature resizer', 'tnpsc', '/tnpsc-image-resizer#exam-doc-signature'],
+  ['BPSC signature resizer', 'bpsc', '/bpsc-image-resizer#exam-doc-signature_en'],
+  ['UP Police photo resizer', 'up_police', '/up-police-signature-resizer#exam-doc-photo'],
+]) {
+  assert.equal(searchExams(query, 1)[0]?.exam.id, examId, query);
+  assert.equal(getExamSearchHref(examId, query), suffix);
+}
+
+// Check both search intents for each primary, existing exam alias. The
+// destination remains a single page with different anchors per document.
+for (const exam of EXAMS) {
+  for (const kind of ['photo', 'signature']) {
+    const query = exam.aliases[0] + ' ' + kind + ' resizer';
+    assert.equal(searchExams(query, 1)[0]?.exam.id, exam.id, query);
+    assert.ok(getExamSearchHref(exam.id, query).startsWith('/' + getPrimaryRootSlugForExam(exam.id) + '#exam-doc-'), query);
+  }
+}
+const home = fs.readFileSync(path.join(root, '.next/server/app/index.html'), 'utf8');
+const directory = fs.readFileSync(path.join(root, '.next/server/app/all-government-exams.html'), 'utf8');
+for (const slug of canonicalExams) {
+  assert.ok(home.includes('href="/' + slug + '"'), 'home missing ' + slug);
+  assert.ok(directory.includes('href="/' + slug + '"'), 'directory missing ' + slug);
+}
+assert.ok(home.includes('href="/cds-photo-signature-resizer"'));
+assert.ok(directory.includes('href="/cds-photo-signature-resizer"'));
+// Every sitemap URL must match its own server-rendered canonical. This also
+// catches inherited homepage canonicals on About/Contact/policy pages.
+for (const url of sitemapUrls) {
+  const pathname = new URL(url).pathname.replace(/^\//, '');
+  const html = fs.readFileSync(path.join(root, '.next/server/app', (pathname || 'index') + '.html'), 'utf8');
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  assert.ok(canonical, url);
+  assert.equal(canonical.replace(/\/$/, ''), url.replace(/\/$/, ''), url);
+  assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/i, url);
+}
+const canonicalExamPages = SEO_PAGES.filter(page => page.kind === 'exam' && getCanonicalSlugForPage(page) === page.slug);
+assert.equal(canonicalExamPages.length, 37, 'avoid duplicate photo/signature doorway pages');
+console.log(`SEO checks passed: ${canonicalExams.size} canonical preset pages + CDS guide, ${sitemapUrls.size} sitemap URLs, real rendered shortcut links, 78 search-intent routes.`);

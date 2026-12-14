@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { AlertTriangle, Archive, ChevronDown, FileText, Loader2, X } from 'lucide-react';
+import { getDocumentAnchor } from '@/config/examSearchIntent';
 import { DATASET } from '@/data/searchIndex';
 import { trackEvent } from '@/lib/analytics';
 import {
@@ -339,8 +340,8 @@ export function ExamWorkspace({
   function renderCard(docKey: string, featured = false) {
     const spec = exam.documents[docKey];
     return (
+      <div key={docKey} id={getDocumentAnchor(docKey)} className="min-w-0 scroll-mt-20">
       <DocumentSlotCard
-        key={docKey}
         docKey={docKey}
         spec={spec}
         beforeUrl={beforeUrls[docKey] ?? null}
@@ -369,6 +370,7 @@ export function ExamWorkspace({
             : undefined
         }
       />
+      </div>
     );
   }
 

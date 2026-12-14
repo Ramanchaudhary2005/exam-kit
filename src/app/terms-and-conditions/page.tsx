@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/terms-and-conditions' },
   title: 'Terms and Conditions',
   description: 'Terms for accessing and using the ExamResizer.online website and tools.',
 };

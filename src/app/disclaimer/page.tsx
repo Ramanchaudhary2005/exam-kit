@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/disclaimer' },
   title: 'Disclaimer',
   description: 'Important information about ExamResizer.online exam guidance and file-processing tools.',
 };
