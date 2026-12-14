@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/about' },
   title: 'About Us',
   description: 'Learn about ExamResizer.online and its browser-based tools for preparing exam documents.',
 };

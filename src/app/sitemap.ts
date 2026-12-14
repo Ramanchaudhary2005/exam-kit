@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { SEO_PAGES, getPrimaryRootSlugForExam } from '@/config/seoPages';
+import { SEO_PAGES, getCanonicalSlugForPage } from '@/config/seoPages';
 import { SITE_URL } from '@/config/site';
 
 const TOOL_PATHS = [
@@ -33,11 +33,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const canonicalSeoPages = SEO_PAGES.filter((page) =>
-    page.kind !== 'exam' || !page.examId || getPrimaryRootSlugForExam(page.examId) === page.slug,
+    getCanonicalSlugForPage(page) === page.slug,
   );
   const rootSeoEntries: MetadataRoute.Sitemap = canonicalSeoPages.map((page) => ({
     url: `${SITE_URL}/${page.slug}`,
-    ...(TARGETED_SEO_UPDATES.has(page.slug) ? { lastModified: '2026-12-12' } : {}),
+    ...(page.kind === 'exam' ? { lastModified: '2026-12-15' } : TARGETED_SEO_UPDATES.has(page.slug) ? { lastModified: '2026-12-12' } : {}),
     changeFrequency: 'weekly',
     priority:
       page.slug === 'up-police-signature-resizer' ? 0.9 : page.isSitelinkHub ? 0.9 : 0.85,

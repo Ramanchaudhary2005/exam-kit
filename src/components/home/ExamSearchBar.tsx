@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, Search, X } from 'lucide-react';
-import { getCanonicalExamHref } from '@/config/seoPages';
+import { isCdsQuery } from '@/config/examSearchIntent';
+import { getExamSearchHref } from '@/config/seoPages';
 import { searchExams } from '@/data/searchIndex';
 import type { ExamCategory } from '@/types/contract';
 
@@ -51,7 +52,7 @@ export function ExamSearchBar() {
 
   function navigateToExam(examId: string) {
     setOpen(false);
-    router.push(getCanonicalExamHref(examId));
+    router.push(getExamSearchHref(examId, query));
   }
 
   function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
@@ -99,7 +100,7 @@ export function ExamSearchBar() {
           }}
           onFocus={() => setOpen(true)}
           onKeyDown={handleKeyDown}
-          placeholder="Search exam — UPSC, SSC, IBPS, AFCAT, NEET, UP Police, Patwari..."
+          placeholder="Search exam — CDS signature resizer, SSC, GATE, UP Police..."
           aria-label="Search government exam presets"
           aria-expanded={showDropdown}
           aria-autocomplete="list"
@@ -149,7 +150,7 @@ export function ExamSearchBar() {
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="text-sm font-medium text-[#1F2937] truncate">
-                            {hit.exam.name}
+                            {hit.exam.id === 'upsc' && isCdsQuery(query) ? 'CDS (UPSC Combined Defence Services)' : hit.exam.name}
                           </span>
                           <span className="px-2 py-0.5 rounded-full bg-[#F1F5F9] text-[#475569] text-[10px] font-medium shrink-0">
                             {CATEGORY_LABELS[hit.exam.category] ?? hit.exam.category}

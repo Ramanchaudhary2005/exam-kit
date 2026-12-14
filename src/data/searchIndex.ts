@@ -58,8 +58,11 @@ export interface ExamSearchHit {
 
 /** Fuzzy search across exam ids, names and aliases. Highest score first. */
 export function searchExams(query: string, limit = 8): ExamSearchHit[] {
-  const q = norm(query);
-  if (!q) return [];
+  const fullQuery = norm(query);
+  if (!fullQuery) return [];
+  // Preserve exam aliases, but ignore tool-intent words when a visitor types a full query.
+  const cleaned = fullQuery.replace(/\b(photo|photograph|signature|sign|image|resizer|resize|compressor|compress|online|free|size|kb|tool)\b/g, ' ').replace(/\s+/g, ' ').trim();
+  const q = (cleaned || fullQuery).replace(/^combined defence services(?: examination)?$/, 'cds');
   const qc = q.replace(/ /g, '');
   const best = new Map<string, ExamSearchHit>();
   for (const e of ENTRIES) {

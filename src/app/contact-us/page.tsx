@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/contact-us' },
   title: 'Contact Us',
   description: 'Contact the ExamResizer.online team with questions, corrections or feedback.',
 };

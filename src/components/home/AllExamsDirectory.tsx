@@ -3,7 +3,8 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Search, X } from 'lucide-react';
-import { getCanonicalExamHref } from '@/config/seoPages';
+import { getExamSearchHeading, isCdsQuery } from '@/config/examSearchIntent';
+import { getExamSearchHref } from '@/config/seoPages';
 import { EXAMS, searchExams } from '@/data/searchIndex';
 import type { ExamCategory } from '@/types/contract';
 
@@ -110,6 +111,8 @@ export function AllExamsDirectory() {
         </div>
       </div>
 
+      <Link href="/cds-photo-signature-resizer" className="block rounded-xl border border-[#BFDBFE] bg-[#F0F7FF] px-4 py-3 text-sm font-medium text-[#1A73E8]">CDS I 2027 Photo &amp; Signature Resizer – 3-signature sheet and live photo guide</Link>
+
       {/* Directory Grid */}
       {filteredExams.length === 0 ? (
         <div className="rounded-2xl border border-[#E5E7EB] bg-[#F8FAFC] p-6 text-center text-sm text-[#6B7280]">
@@ -129,16 +132,15 @@ export function AllExamsDirectory() {
                   {list.map((exam) => (
                     <Link
                       key={exam.id}
-                      href={getCanonicalExamHref(exam.id)}
+                      href={getExamSearchHref(exam.id, filter)}
                       className="px-4 py-3 rounded-xl border border-[#E5E7EB] bg-white hover:border-[#1A73E8] hover:bg-[#F8FAFC] transition-colors flex items-center justify-between gap-3 group"
                     >
                       <div className="min-w-0">
-                        <div className="text-sm font-medium text-[#1F2937] truncate group-hover:text-[#1A73E8]">
-                          {exam.name}
+                        <div className="text-sm font-medium text-[#1F2937] group-hover:text-[#1A73E8]">
+                          {getExamSearchHeading(exam, exam.id === 'upsc' && isCdsQuery(filter) ? 'CDS' : undefined)}
                         </div>
                         <div className="text-xs text-[#6B7280] truncate mt-0.5">
-                          {Object.keys(exam.documents).length} documents •{' '}
-                          {exam.aliases.slice(0, 3).join(', ')}
+                          {exam.name} • {Object.keys(exam.documents).length} documents
                         </div>
                       </div>
                       <ArrowRight className="w-4 h-4 text-[#9CA3AF] group-hover:text-[#1A73E8] shrink-0" />

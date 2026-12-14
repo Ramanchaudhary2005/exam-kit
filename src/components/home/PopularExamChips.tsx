@@ -1,9 +1,10 @@
 import Link from 'next/link';
-import { getCanonicalExamHref } from '@/config/seoPages';
+import { getExamSearchHref } from '@/config/seoPages';
 import { resolveAlias, searchExams } from '@/data/searchIndex';
 
 const FEATURED_QUERIES = [
   { label: 'UPSC', query: 'UPSC' },
+  { label: 'CDS', query: 'CDS' },
   { label: 'SSC', query: 'SSC' },
   { label: 'IBPS / SBI', query: 'IBPS PO' },
   { label: 'AFCAT', query: 'AFCAT' },
@@ -17,7 +18,7 @@ export function PopularExamChips() {
   const chips = FEATURED_QUERIES.flatMap((item) => {
     const exam = resolveAlias(item.query) ?? searchExams(item.query, 1)[0]?.exam;
     if (!exam) return [];
-    return [{ label: item.label, href: getCanonicalExamHref(exam.id) }];
+    return [{ label: item.label, href: getExamSearchHref(exam.id, item.query) }];
   });
 
   return (

@@ -1,5 +1,6 @@
 import { EXAMS, getExamById } from '@/data/searchIndex';
 import type { DocumentSpec, ExamPreset } from '@/types/contract';
+import { getExamSearchHeading, getExamSearchTitle, getExamSearchDescription, isCdsQuery, getDocumentAnchor } from '@/config/examSearchIntent';
 
 export type SeoPageKind =
   | 'exam'
@@ -20,6 +21,12 @@ export interface SeoPageConfig {
   isSitelinkHub?: boolean;
   /** If set, this root slug is the canonical URL for that examId (used for sitemap & internal links). */
   primaryExamId?: string;
+  /** Self-canonical only for an independently useful, exam-specific guide. */
+  selfCanonical?: boolean;
+  /** Use a focused subset of the existing preset rather than duplicating or changing engine rules. */
+  documentKeys?: string[];
+  searchName?: string;
+  source?: { label: string; href: string; checked: string };
   /** Target examId in src/data/exams.json */
   examId?: string;
   /** For dual_exam toggles (e.g., NEET + JEE) */
@@ -121,6 +128,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
       },
     ],
     relatedSlugs: [
+      'cds-photo-signature-resizer',
       'nda-photo-signature-resizer',
       'compress-pdf-to-300kb',
       'photo-to-pdf-under-300kb',
@@ -287,6 +295,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
   {
     slug: 'ssc-cgl-signature-resizer',
     kind: 'exam',
+    searchName: 'SSC CGL',
     examId: 'ssc',
     focusDocumentKey: 'signature',
     h1: 'SSC CGL Signature & Photo Resizer (10–20 KB)',
@@ -323,6 +332,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
   {
     slug: 'ssc-chsl-signature-resizer',
     kind: 'exam',
+    searchName: 'SSC CHSL',
     examId: 'ssc',
     focusDocumentKey: 'signature',
     h1: 'SSC CHSL (10+2) Signature Resizer (10–20 KB)',
@@ -359,6 +369,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
   {
     slug: 'nda-photo-signature-resizer',
     kind: 'exam',
+    searchName: 'NDA',
     examId: 'upsc',
     focusDocumentKey: 'photo',
     h1: 'UPSC NDA Photo & Triple Signature Resizer (20–200 KB)',
@@ -391,6 +402,45 @@ export const SEO_PAGES: SeoPageConfig[] = [
       'compress-pdf-to-300kb',
       'photo-to-pdf-under-300kb',
     ],
+  },
+  {
+    slug: 'cds-photo-signature-resizer',
+    kind: 'exam',
+    examId: 'upsc',
+    selfCanonical: true,
+    searchName: 'CDS',
+    documentKeys: ['signature', 'photo'],
+    focusDocumentKey: 'signature',
+    h1: 'CDS Photo & Signature Resizer (UPSC CDS I 2027)',
+    heroSpecPill: '3-signature sheet • Photo upload + live capture • Free browser tool',
+    metaTitle: 'CDS Signature Resizer & Photo Resizer (UPSC CDS I 2027) | ExamResizer',
+    metaDescription: 'Resize CDS signatures and photos for the UPSC application. Create the 3-signature JPG, check the photo and live capture rules, and download privately.',
+    source: {
+      label: 'UPSC CDS I 2027 Exam Notice 04/2027 (2 December 2026)',
+      href: 'https://www.upsc.gov.in/active-examinations/combined-defence-services-examination-i-2027/',
+      checked: '15 December 2026',
+    },
+    intro: 'Applying for the Combined Defence Services Examination? The CDS I 2027 notice requires a photo upload and a separate live photograph during the Common Application Form (CAF). Use your own three black-ink signatures, arranged vertically on plain white paper, for the signature upload. This page focuses on those two files; the UPSC workspace also supports other documents.',
+    usageSteps: [
+      'Write your own signature three times, one below another, on a clean white sheet. Photograph or scan it in bright, even light.',
+      'Open the guided 3-sign stack tool if you already have three separate images of your own signatures, or crop a complete signature sheet using the signature slot.',
+      'Review the JPEG preview and the file size, then download. Use the photo slot separately and check the current document instructions in the UPSC CAF before submitting.',
+    ],
+    limitations: 'The file sizes shown are ExamResizer’s existing UPSC presets, not an independently verified CDS I 2027 KB or pixel limit. For the exact current upload size and dimensions, follow Instructions and FAQs on the official application portal. A resized picture cannot replace the required live capture.',
+    rejectionReasons: [
+      'Submitting a single signature instead of three separate signatures on one sheet.',
+      'Using pale ink, a cluttered background, or a crop that cuts off any of the signatures.',
+      'Treating an uploaded photo as a substitute for the separate live capture in the CAF.',
+      'Using an old size chart instead of checking the current UPSC application instructions.',
+    ],
+    faqs: [
+      { q: 'How do I use the CDS signature resizer?', a: 'Upload your complete three-signature sheet or use the guided stack for three separate images of signatures you have actually written. Preview and download one JPEG from the signature slot.' },
+      { q: 'Does the CDS I 2027 form need three signatures?', a: 'Yes. Notice 04/2027 explains that the applicant signs three times vertically on plain white paper with black ink and submits the legible image in the common application form.' },
+      { q: 'Can I use the CDS photo resizer instead of live photo capture?', a: 'No. The CDS I 2027 notice calls for both a photo upload and a live photograph captured in the official CAF.' },
+      { q: 'What are the CDS photo and signature size limits?', a: 'The tool displays the existing UPSC presets. The CDS exam notice refers applicants to the current upload instructions on upsconline.nic.in for technical sizes. Confirm those limits for your exact form.' },
+      { q: 'Are my CDS photo and signature files uploaded to ExamResizer?', a: 'No. You prepare and download your files in your own browser, then submit them yourself to the official UPSC application.' },
+    ],
+    relatedSlugs: ['upsc-photo-resizer', 'nda-photo-signature-resizer', 'afcat-photo-resizer', 'all-government-exams'],
   },
   {
     slug: 'gate-photo-resizer',
@@ -507,6 +557,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
   {
     slug: 'ibps-po-thumb-resizer',
     kind: 'exam',
+    searchName: 'IBPS PO',
     examId: 'banking_ibps_sbi',
     focusDocumentKey: 'left_thumb',
     h1: 'IBPS PO Left Thumb, Photo & Declaration Resizer (200 DPI)',
@@ -1029,7 +1080,7 @@ function makeExamSeoPage(exam: ExamPreset, slug: string): SeoPageConfig {
   const specialNotes = docs.filter(([, d]) => d.specialTool).map(([, d]) => d.specialTool!.replace(/_/g, ' '));
   const specialText = specialNotes.length ? ` Includes ${specialNotes.join(', ')} guidance.` : '';
   const captureText = captureNotes.length ? ` Portal note: ${captureNotes.join('; ')}.` : '';
-  const h1 = `${exam.name} Photo & Image Resizer`;
+  const h1 = getExamSearchHeading(exam);
   const photoAnswer = photo
     ? `${exam.name} photo requirements in this dataset: ${documentSpecText(photo)}. ${photo.captureMode === 'live_camera' ? 'This photo must be captured live in the official portal or app.' : 'Confirm the current official notice before submitting.'}`
     : `This exam has no separate photo upload slot in the current dataset. Its listed files are ${docSummary}.`;
@@ -1069,9 +1120,9 @@ function makeExamSeoPage(exam: ExamPreset, slug: string): SeoPageConfig {
     focusDocumentKey: exam.documents.photo ? 'photo' : docs[0]?.[0],
     h1,
     heroSpecPill: shortSpecs || 'Exam document upload specifications',
-    metaTitle: `${exam.name} Photo & Image Resizer (${photo ? documentSpecText(photo) : docSummary}) | ExamResizer`,
-    metaDescription: `Photo resizer and image resizer for ${exam.name}. Resize ${docSummary}.${captureText}${specialText} Processing stays private in your browser.`,
-    intro: `Use this ${exam.name} photo and image resizer for the actual upload slots in its exam preset. The specifications below are read from the current document data; processing runs locally in your browser.${captureText}${specialText}`,
+    metaTitle: getExamSearchTitle(exam),
+    metaDescription: getExamSearchDescription(exam),
+    intro: `Use this ${exam.name} document resizer for the actual upload slots in its exam preset. The specifications below are read from the current document data; processing runs locally in your browser.${captureText}${specialText}`,
     usageSteps: [
       `Choose the ${exam.name} document slot you need to prepare.`,
       'Upload a file or open the slot’s guided tool, then check the shown size and pixel requirements.',
@@ -1109,6 +1160,35 @@ for (const exam of EXAMS) {
   page.relatedSlugs = related.slice(0, Math.min(6, Math.max(4, sameCategory.length)));
 }
 
+// Exactly one core canonical page per preset family. Improve existing URLs
+// without splitting every photo/signature query into near-identical pages.
+for (const exam of EXAMS) {
+  const slug = PRIMARY_EXAM_SLUG_MAP.get(exam.id);
+  const page = SEO_PAGES.find((candidate) => candidate.slug === slug);
+  if (!page) throw new Error(`Missing canonical SEO page for ${exam.id}`);
+  page.h1 = getExamSearchHeading(exam);
+  page.metaTitle = getExamSearchTitle(exam);
+  page.metaDescription = getExamSearchDescription(exam);
+}
+
+export function getCanonicalSlugForPage(page: SeoPageConfig): string {
+  if (page.selfCanonical || page.kind !== 'exam' || !page.examId) return page.slug;
+  return PRIMARY_EXAM_SLUG_MAP.get(page.examId) ?? page.slug;
+}
+
+export function getPageExamPreset(page: SeoPageConfig, exam: ExamPreset): ExamPreset {
+  if (!page.documentKeys) return exam;
+  return {
+    ...exam,
+    name: page.searchName ? `${page.searchName} (${exam.id === 'upsc' ? 'UPSC' : exam.name})` : exam.name,
+    documents: Object.fromEntries(page.documentKeys.map((key) => {
+      const spec = exam.documents[key];
+      if (!spec) throw new Error(`Unknown document ${key} on ${page.slug}`);
+      return [key, spec];
+    })),
+  };
+}
+
 export const SEO_PAGE_MAP = new Map<string, SeoPageConfig>(SEO_PAGES.map((page) => [page.slug, page]));
 
 export function getSeoPageBySlug(slug: string): SeoPageConfig | undefined {
@@ -1137,3 +1217,21 @@ export function getCanonicalPathForExam(examId: string): string {
 
 /** Backwards-compatible name used by existing app links. */
 export const getCanonicalExamHref = getCanonicalPathForExam;
+
+/** Direct visitors to the real document slot they searched for, without creating duplicate pages. */
+export function getExamSearchHref(examId: string, query: string): string {
+  const isCds = examId === 'upsc' && isCdsQuery(query);
+  const href = isCds ? '/cds-photo-signature-resizer' : getCanonicalPathForExam(examId);
+  const exam = getExamById(examId);
+  if (!exam) return href;
+  const signature = /\b(sign|signature)\b/i.test(query);
+  const photo = /\b(photo|photograph|image|postcard)\b/i.test(query);
+  if (signature && photo) return href;
+  const key = signature
+    ? Object.keys(exam.documents).find((key) => key.startsWith('signature'))
+    : photo
+      ? Object.keys(exam.documents).find((key) => key === 'photo' || key === 'postcard_photo')
+      : undefined;
+  const actualKey = key ?? ((signature || photo) && exam.documents.combined_template ? 'combined_template' : undefined);
+  return actualKey ? `${href}#${getDocumentAnchor(actualKey)}` : href;
+}

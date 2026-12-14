@@ -17,6 +17,7 @@ interface PageProps {
 }
 
 function findExamOrRedirectTarget(slug: string): { exam?: ExamPreset; redirectHref?: string } {
+  if (slug === 'cds' || slug === 'cdse') return { redirectHref: '/cds-photo-signature-resizer' };
   const direct = getExamBySlug(slug);
   if (direct) return { redirectHref: getCanonicalPathForExam(direct.id) };
 
