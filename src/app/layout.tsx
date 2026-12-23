@@ -21,9 +21,9 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: 'swap',
 });
 
-const HOME_TITLE = 'ExamResizer: Free & Ad-Free Photo, Sign & PDF Resizer';
+const HOME_TITLE = 'Exam Photo & Signature Resizer by Exam Name | ExamResizer';
 const HOME_DESCRIPTION =
-  'Resize photos, signatures, thumb impressions & PDFs for SSC, UPSC, NEET, JEE, Banking & Police exams. 100% free, ad-free, fast & private in your browser.';
+  'Find your exam photo, signature, image and PDF resizer by exam name: BARC, CDS, JEE, SSC, UPSC, NEET, Banking and Police. Free and private.';
 const SOCIAL_IMAGE_URL = 'https://examresizer.online/og-image.png';
 const SOCIAL_IMAGE_ALT =
   'ExamResizer: free photo, signature and PDF resizer for SSC, UPSC, NEET, JEE, banking and railway exams.';

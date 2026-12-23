@@ -100,8 +100,8 @@ export function ExamSearchBar() {
           }}
           onFocus={() => setOpen(true)}
           onKeyDown={handleKeyDown}
-          placeholder="Search exam — CDS signature resizer, SSC, GATE, UP Police..."
-          aria-label="Search government exam presets"
+          placeholder="Search exam — BARC photo resize, CDS signature, JEE..."
+          aria-label="Search government and entrance exam resizers"
           aria-expanded={showDropdown}
           aria-autocomplete="list"
           className="w-full bg-transparent text-base text-[#1F2937] placeholder:text-[#9CA3AF] focus:outline-none"

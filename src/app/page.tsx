@@ -7,6 +7,7 @@ import { BrandLogo } from '@/components/layout/BrandLogo';
 import { getExamSearchHeading } from '@/config/examSearchIntent';
 import { getCanonicalExamHref } from '@/config/seoPages';
 import { SITE_URL } from '@/config/site';
+import { FEATURED_EXAM_LINKS } from '@/config/featuredExamLinks';
 import { EXAMS, getExamsByCategory } from '@/data/searchIndex';
 import type { ExamCategory } from '@/types/contract';
 
@@ -23,9 +24,7 @@ const CATEGORY_ORDER: { key: ExamCategory; label: string }[] = [
 const SITELINK_HUBS = [
   { href: '/ssc-photo-signature-resizer', label: 'SSC Photo & Signature Resizer' },
   { href: '/upsc-photo-resizer', label: 'UPSC Photo & Signature Resizer' },
-  { href: '/cds-photo-signature-resizer', label: 'CDS Signature & Photo Resizer' },
   { href: '/neet-jee-photo-resizer', label: 'NEET & JEE Photo Resizer' },
-  { href: '/compress-image-to-20kb', label: 'Compress Image to 20KB' },
   { href: '/banking-exam-resizer', label: 'Banking Exam Resizer' },
   { href: '/all-government-exams', label: 'All Government Exams' },
 ];
@@ -50,7 +49,7 @@ export default function HomePage() {
           <BrandLogo size="lg" />
         </div>
         <h1 className="text-sm sm:text-base text-[#6B7280] mb-7 max-w-xl">
-          Free &amp; Ad-Free Photo, Signature &amp; PDF Resizer for Government Exams
+          Free &amp; Ad-Free Photo, Signature &amp; PDF Resizer for Government and Entrance Exams
         </h1>
 
         {/* Google-style Centered Search */}
@@ -63,15 +62,22 @@ export default function HomePage() {
           <PopularExamChips />
         </div>
 
-        {/* Utility Mode Tabs */}
-        <div className="w-full pt-4 border-t border-[#F3F4F6]">
-          <ToolModeTabs />
-        </div>
+        <section className="w-full pt-4 border-t border-[#F3F4F6]" aria-labelledby="featured-exams">
+          <h2 id="featured-exams" className="text-sm font-semibold text-[#374151] mb-3">Find a photo or signature resizer by exam name</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-left">
+            {FEATURED_EXAM_LINKS.map((exam) => (
+              <Link key={exam.href} href={exam.href} className="rounded-xl border border-[#E5E7EB] bg-white px-4 py-3 hover:border-[#1A73E8] transition-colors">
+                <span className="block text-sm font-semibold text-[#1A73E8]">{exam.label}</span>
+                <span className="block mt-1 text-xs text-[#4B5563]">{exam.detail}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
 
         {/* Core Sitelink Hubs */}
         <div className="w-full mt-6 pt-5 border-t border-[#F3F4F6]">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280] mb-2.5">
-            Direct Exam &amp; KB Resizers
+            More Exam Resizers
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2">
             {SITELINK_HUBS.map((hub) => (
@@ -123,6 +129,12 @@ export default function HomePage() {
             })}
           </div>
         </details>
+        {/* General tools remain distinct from specific exam presets. */}
+        <section className="w-full mt-6 pt-5 border-t border-[#F3F4F6] text-center">
+          <h2 className="text-xs font-semibold text-[#6B7280] mb-3">General Image &amp; PDF Tools</h2>
+          <ToolModeTabs />
+          <Link href="/compress-image-to-20kb" className="inline-block mt-3 text-xs text-[#1A73E8] hover:underline">Compress image to 20 KB</Link>
+        </section>
       </div>
     </div>
     </>

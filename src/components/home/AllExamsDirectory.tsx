@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowRight, Search, X } from 'lucide-react';
 import { getExamSearchHeading, isCdsQuery } from '@/config/examSearchIntent';
 import { getExamSearchHref } from '@/config/seoPages';
+import { FEATURED_EXAM_LINKS } from '@/config/featuredExamLinks';
 import { EXAMS, searchExams } from '@/data/searchIndex';
 import type { ExamCategory } from '@/types/contract';
 
@@ -111,7 +112,18 @@ export function AllExamsDirectory() {
         </div>
       </div>
 
-      <Link href="/cds-photo-signature-resizer" className="block rounded-xl border border-[#BFDBFE] bg-[#F0F7FF] px-4 py-3 text-sm font-medium text-[#1A73E8]">CDS I 2027 Photo &amp; Signature Resizer – 3-signature sheet and live photo guide</Link>
+      {!filter.trim() && selectedCategory === 'all' && (
+        <section className="space-y-2" aria-labelledby="featured-directory-exams">
+          <h2 id="featured-directory-exams" className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">Featured government and entrance exam resizers</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {FEATURED_EXAM_LINKS.map((exam) => (
+              <Link key={exam.href} href={exam.href} className="block rounded-xl border border-[#BFDBFE] bg-[#F0F7FF] px-4 py-3 text-sm font-medium text-[#1A73E8]">
+                {exam.label}<span className="block mt-1 text-xs font-normal text-[#4B5563]">{exam.detail}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Directory Grid */}
       {filteredExams.length === 0 ? (
