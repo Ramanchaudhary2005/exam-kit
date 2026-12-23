@@ -1,4 +1,4 @@
-// Run after npm run build. Verifies 38 canonical presets, the CDS guide,
+// Run after npm run build. Verifies 39 canonical presets, the CDS guide,
 // rendered metadata, indexable sitemap URLs and actual jump targets.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -26,7 +26,7 @@ const sitemap = fs.readFileSync(path.join(root, '.next/server/app/sitemap.xml.bo
 const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]));
 const site = 'https://examresizer.online';
 
-assert.equal(EXAMS.length, 38);
+assert.equal(EXAMS.length, 39);
 const canonicalExams = new Set();
 for (const exam of EXAMS) {
   const slug = getPrimaryRootSlugForExam(exam.id);
@@ -61,6 +61,27 @@ for (const exam of EXAMS) {
 assert.match(getSeoPageBySlug('up-police-signature-resizer').metaDescription, /30–50 KB/);
 assert.doesNotMatch(getSeoPageBySlug('up-police-signature-resizer').metaDescription, /5–20 KB/);
 assert.equal(getSeoPageBySlug('cds-photo-signature-resizer').source.checked, '15 December 2026');
+const groupD = EXAMS.find(exam => exam.id === 'rrb_group_d');
+const sharedRrb = EXAMS.find(exam => exam.id === 'rrb');
+assert.equal(getSeoPageBySlug('rrb-group-d-photo-signature-resizer').examId, groupD.id);
+assert.equal(getSeoPageBySlug('rrb-ntpc-image-resizer').examId, sharedRrb.id);
+assert.ok(!sharedRrb.aliases.includes('RRB Group D'));
+assert.ok(!sharedRrb.name.includes('Group D'));
+assert.equal(groupD.documents.photo.captureMode, 'live_camera');
+assert.equal(groupD.documents.photo.fileType, 'none');
+assert.deepEqual(groupD.documents.signature.sizeKB, { min: 30, max: 49 });
+assert.equal(groupD.documents.signature.dimensionsPx.minWidth, 140);
+assert.equal(groupD.documents.signature.dimensionsPx.minHeight, 60);
+assert.equal(groupD.documents.signature.dimensionsPx.strict, false);
+assert.equal(groupD.documents.sc_st_travel_certificate.required, false);
+assert.equal(groupD.documents.sc_st_travel_certificate.sizeKB.max, 399);
+const groupDHtml = fs.readFileSync(path.join(root, '.next/server/app/rrb-group-d-photo-signature-resizer.html'), 'utf8');
+assert.match(groupDHtml, /CEN 09\/2025/);
+assert.match(groupDHtml, /30–49 KB/);
+assert.match(groupDHtml, /window now closed/);
+assert.match(groupDHtml, /रेलवे ग्रुप डी/);
+assert.match(groupDHtml, /639054049190206941.pdf/);
+assert.doesNotMatch(groupDHtml, /id="exam-doc-photo"[^]*?<input[^>]+type="file"[^]*?<h2[^>]+>Candidate Signature/);
 const barc = EXAMS.find(exam => exam.id === 'barc_oces_dgfs_2027');
 const barcPage = getSeoPageBySlug('barc-photo-signature-resizer');
 assert.equal(barcPage.examId, barc.id);
@@ -109,6 +130,14 @@ assert.ok(sitemapUrls.has(site + '/' + cds.slug));
 for (const [query, examId, suffix] of [
   ['CDS signature resizer', 'upsc', '/cds-photo-signature-resizer#exam-doc-signature'],
   ['CDS photo resize', 'upsc', '/cds-photo-signature-resizer#exam-doc-photo'],
+  ['RRB Group D image resize', 'rrb_group_d', '/rrb-group-d-photo-signature-resizer#exam-doc-photo'],
+  ['Railway Group D signature resizer', 'rrb_group_d', '/rrb-group-d-photo-signature-resizer#exam-doc-signature'],
+  ['रेलवे ग्रुप डी हस्ताक्षर रीसाइज़र', 'rrb_group_d', '/rrb-group-d-photo-signature-resizer#exam-doc-signature'],
+  ['रेलवे समूह डी फोटो का आकार', 'rrb_group_d', '/rrb-group-d-photo-signature-resizer#exam-doc-photo'],
+  ['RRB Level 1 photo resizer', 'rrb_group_d', '/rrb-group-d-photo-signature-resizer#exam-doc-photo'],
+  ['RRB NTPC image resize', 'rrb', '/rrb-ntpc-image-resizer#exam-doc-photo'],
+  ['RRB ALP signature resizer', 'rrb', '/rrb-ntpc-image-resizer#exam-doc-signature'],
+  ['RRB JE signature resizer', 'rrb', '/rrb-ntpc-image-resizer#exam-doc-signature'],
   ['BARC image resize', 'barc_oces_dgfs_2027', '/barc-photo-signature-resizer#exam-doc-photo'],
   ['BARC OCES 2027 signature resizer', 'barc_oces_dgfs_2027', '/barc-photo-signature-resizer#exam-doc-signature'],
   ['BARC 2027 photo resizer', 'barc_oces_dgfs_2027', '/barc-photo-signature-resizer#exam-doc-photo'],
@@ -142,7 +171,7 @@ for (const slug of canonicalExams) {
 }
 assert.ok(home.includes('href="/cds-photo-signature-resizer"'));
 assert.ok(directory.includes('href="/cds-photo-signature-resizer"'));
-for (const slug of ['barc-photo-signature-resizer', 'cds-photo-signature-resizer', 'up-police-signature-resizer', 'jee-main-photo-resizer']) {
+for (const slug of ['barc-photo-signature-resizer', 'cds-photo-signature-resizer', 'up-police-signature-resizer', 'jee-main-photo-resizer', 'rrb-group-d-photo-signature-resizer']) {
   assert.ok(home.includes('href="/' + slug + '"'));
   assert.ok(directory.includes('href="/' + slug + '"'));
 }
@@ -160,5 +189,5 @@ for (const url of sitemapUrls) {
   assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/i, url);
 }
 const canonicalExamPages = SEO_PAGES.filter(page => page.kind === 'exam' && getCanonicalSlugForPage(page) === page.slug);
-assert.equal(canonicalExamPages.length, 39, 'avoid duplicate photo/signature doorway pages');
+assert.equal(canonicalExamPages.length, 40, 'avoid duplicate photo/signature doorway pages');
 console.log(`SEO checks passed: ${canonicalExams.size} canonical preset pages + CDS guide, ${sitemapUrls.size} sitemap URLs, real rendered shortcut links, updated search-intent routes.`);

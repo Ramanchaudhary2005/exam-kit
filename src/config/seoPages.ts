@@ -1,4 +1,4 @@
-import { EXAMS, getExamById } from '@/data/searchIndex';
+import { EXAMS, getExamById, normalizeGroupDQuery } from '@/data/searchIndex';
 import type { DocumentSpec, ExamPreset } from '@/types/contract';
 import { getExamSearchHeading, getExamSearchTitle, getExamSearchDescription, isCdsQuery, getDocumentAnchor } from '@/config/examSearchIntent';
 
@@ -171,6 +171,44 @@ export const SEO_PAGES: SeoPageConfig[] = [
     relatedSlugs: ['gate-photo-resizer', 'upsc-photo-resizer', 'cds-photo-signature-resizer', 'compress-image-to-20kb', 'all-government-exams'],
   },
   {
+    slug: 'rrb-group-d-photo-signature-resizer',
+    kind: 'exam',
+    examId: 'rrb_group_d',
+    primaryExamId: 'rrb_group_d',
+    focusDocumentKey: 'signature',
+    h1: 'RRB Group D Photo & Signature Resizer (Level 1)',
+    heroSpecPill: 'CEN 09/2025 reference • Signature 30–49 KB JPG • Live photo on RRB form • SC/ST travel PDF <400 KB',
+    metaTitle: 'RRB Group D Photo & Signature Resizer 30–49 KB | Level 1',
+    metaDescription: 'Railway RRB Group D (CEN 09/2025) signature resizer: 30–49 KB JPG, minimum 140×60 px, 100 DPI scan. Live photo guide and SC/ST travel pass PDF below 400 KB.',
+    source: {
+      label: 'Official RRB Level 1 detailed CEN 09/2025, §§16.4–16.5.2',
+      href: 'https://rrbajmer.gov.in/Upload_PDF/Final-Detailed%20CEN%2009-2025%20Level-1-updated%20on%2030012026-639054049190206941.pdf#page=31',
+      checked: '23 December 2026',
+    },
+    intro: 'This Railway Group D image resizer follows the published Level 1 CEN 09/2025 (2026 application window now closed). Prepare a signature JPG or JPEG in the 30–49 KB range; a live photograph must be captured on the official RRB application form, not uploaded here. If a future notification is released, confirm its own requirements before using this tool. रेलवे ग्रुप डी के हस्ताक्षर का आकार 30–49 KB रखें और फोटो आवेदन फॉर्म में लाइव लें।',
+    usageSteps: [
+      'Write your signature in running handwriting in black ink on white paper and scan at least 100 DPI.',
+      'Resize the signature in this tool. Keep it centered and fully visible in the designated 35×20 mm scan box; use at least 140×60 px.',
+      'Only if requesting SC/ST free railway travel, prepare a clear valid certificate PDF strictly below 400 KB.',
+      'Follow the next official RRB notification and capture your live photograph within the application form when available.',
+    ],
+    limitations: 'This page is a reference to CEN 09/2025, not an announcement of an open application or a verified future-cycle specification. The 350×200 px / 254 DPI output is a tool preset consistent with the scan box, not an exact mandatory resolution. RRB specifies minimum source scan resolution and minimum image dimensions.',
+    rejectionReasons: [
+      'Attempting to upload an existing photo instead of the required live photograph on the RRB form.',
+      'Signature below 30 KB, above 49 KB, or smaller than 140×60 px.',
+      'Non-black ink, non-white paper, block/capital letters, partial or unclear signature.',
+      'For travel pass applicants, a certificate that is unclear, invalid or not below 400 KB.',
+    ],
+    faqs: [
+      { q: 'What is the RRB Group D signature size in KB and pixels?', a: 'Detailed CEN 09/2025 specifies JPG/JPEG, 30–49 KB, at least 140×60 px, with a minimum 100 DPI source scan. Center the signature inside the 35×20 mm scan box. Larger pixel dimensions meeting the minimum are not an error by themselves.' },
+      { q: 'Do I need to resize a photo for Railway Group D?', a: 'No pre-existing photograph is uploaded under CEN 09/2025. The official form requires live capture using a webcam or mobile front camera. Follow the official notice for the next cycle.' },
+      { q: 'Can a PwBD candidate use a fingerprint instead of a signature?', a: 'The detailed CEN allows certain PwBD candidates whose disability prevents signing to upload an applicable fingerprint, in the stated preference order. Follow that specific official exception; other candidates should upload their own signature.' },
+      { q: 'What is the PDF file size for the SC/ST free railway travel certificate?', a: 'The optional certificate for candidates requesting free railway travel must be a clear valid PDF under 400 KB. This tool processes to a conservative maximum.' },
+      { q: 'रेलवे ग्रुप डी में फोटो और हस्ताक्षर का आकार क्या है?', a: 'CEN 09/2025 के अनुसार पहले से फोटो अपलोड नहीं होती; लाइव फोटो RRB फॉर्म में लें। हस्ताक्षर JPG/JPEG 30–49 KB, न्यूनतम 140×60 पिक्सेल और कम से कम 100 DPI पर स्कैन करें। नए नोटिस के निर्देश अलग हो सकते हैं।' },
+    ],
+    relatedSlugs: ['rrb-ntpc-image-resizer', 'ssc-photo-signature-resizer', 'up-police-signature-resizer', 'all-government-exams', 'compress-pdf-to-300kb'],
+  },
+  {
     slug: 'neet-jee-photo-resizer',
     kind: 'dual_exam',
     isSitelinkHub: true,
@@ -294,11 +332,11 @@ export const SEO_PAGES: SeoPageConfig[] = [
     slug: 'all-government-exams',
     kind: 'directory',
     isSitelinkHub: true,
-    h1: 'All 38 Indian Exam Document Presets',
+    h1: 'All 39 Indian Exam Document Presets',
     heroSpecPill: 'Central • Banking • Defence • NTA & Teaching • Police • Patwari & Clerk • State PSC',
-    metaTitle: 'All 38 Exam Photo & Signature Sizes | ExamResizer',
+    metaTitle: 'All 39 Exam Photo & Signature Sizes | ExamResizer',
     metaDescription:
-      'Browse exact photo, signature, thumb impression and PDF upload sizes for all 38 Indian exam presets: UPSC, SSC, RRB, IBPS, AFCAT, NEET, JEE, GATE, BARC, UP Police, BPSC & more.',
+      'Browse exact photo, signature, thumb impression and PDF upload sizes for all 39 Indian exam presets: UPSC, SSC, RRB, IBPS, AFCAT, NEET, JEE, GATE, BARC, UP Police, BPSC & more.',
     rejectionReasons: [
       'Using outdated 2022–2023 blog pixel charts instead of current 2026–2027 OTR and Live Photo portal rules.',
       'Uploading scanned PDFs with owner/user passwords from DigiLocker or e-Aadhaar.',
@@ -307,7 +345,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
     faqs: [
       {
         q: 'How many government exams are included in ExamResizer?',
-        a: 'ExamResizer covers 38 major Central, Banking, Defence, NTA/Teaching, State Police, Patwari/Clerk, and State PSC portals.',
+        a: 'ExamResizer covers 39 major Central, Banking, Defence, NTA/Teaching, State Police, Patwari/Clerk, and State PSC portals.',
       },
       {
         q: 'Are my photos and Aadhaar/marksheet PDFs uploaded to any server?',
@@ -1239,7 +1277,7 @@ for (const exam of EXAMS) {
   const slug = PRIMARY_EXAM_SLUG_MAP.get(exam.id);
   const page = SEO_PAGES.find((candidate) => candidate.slug === slug);
   if (!page) throw new Error(`Missing canonical SEO page for ${exam.id}`);
-  if (exam.id !== 'jee_main_2027' && exam.id !== 'barc_oces_dgfs_2027') {
+  if (!['jee_main_2027', 'barc_oces_dgfs_2027', 'rrb_group_d'].includes(exam.id)) {
     page.h1 = getExamSearchHeading(exam);
     page.metaTitle = getExamSearchTitle(exam);
     page.metaDescription = getExamSearchDescription(exam);
@@ -1299,8 +1337,9 @@ export function getExamSearchHref(examId: string, query: string): string {
   const href = isCds ? '/cds-photo-signature-resizer' : getCanonicalPathForExam(examId);
   const exam = getExamById(examId);
   if (!exam) return href;
-  const signature = /\b(sign|signature)\b/i.test(query);
-  const photo = /\b(photo|photograph|image|postcard)\b/i.test(query);
+  const intentQuery = examId === 'rrb_group_d' ? normalizeGroupDQuery(query) : query;
+  const signature = /\b(sign|signature)\b/i.test(intentQuery);
+  const photo = /\b(photo|photograph|image|postcard)\b/i.test(intentQuery);
   if (signature && photo) return href;
   const key = signature
     ? Object.keys(exam.documents).find((key) => key.startsWith('signature'))

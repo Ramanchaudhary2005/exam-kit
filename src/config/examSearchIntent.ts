@@ -5,7 +5,7 @@ import type { DocumentSpec, ExamPreset } from '@/types/contract';
  * separate from the engine dataset: SEO labels must never alter file rules.
  */
 const EXAM_SEARCH_NAMES: Record<string, string> = {
-  upsc: 'UPSC', barc_oces_dgfs_2027: 'BARC OCES/DGFS 2027', ssc: 'SSC', rrb: 'Railway RRB', india_post_gds: 'India Post GDS',
+  upsc: 'UPSC', barc_oces_dgfs_2027: 'BARC OCES/DGFS 2027', ssc: 'SSC', rrb: 'Railway RRB', rrb_group_d: 'RRB Group D / Level 1', india_post_gds: 'India Post GDS',
   banking_ibps_sbi: 'IBPS & SBI', afcat: 'AFCAT', agniveer: 'Army & Navy Agniveer',
   crpf: 'CRPF', neet_ug: 'NEET UG', jee_main_2027: 'JEE Main 2027', nta_jee_cuet_net: 'CUET & UGC NET',
   gate: 'GATE 2027', ctet: 'CTET', dsssb: 'DSSSB', up_police: 'UP Police',
@@ -21,7 +21,7 @@ const EXAM_SEARCH_NAMES: Record<string, string> = {
 const EXAM_TITLE_CONTEXT: Record<string, string> = {
   upsc: 'CSE, NDA, CDS, CAPF',
   ssc: 'CGL, CHSL, MTS, GD',
-  rrb: 'NTPC, Group D, ALP, JE',
+  rrb: 'NTPC, ALP, JE',
   banking_ibps_sbi: 'PO, Clerk, RBI, LIC',
   afcat: '01/2027',
   up_police: 'Constable 2026',

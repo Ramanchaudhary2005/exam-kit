@@ -325,12 +325,11 @@
         {
             "id": "rrb",
             "slug": "railway-rrb-ntpc-group-d-alp-photo-signature",
-            "name": "Railway RRB (NTPC, Group D, ALP, JE)",
+            "name": "Railway RRB (NTPC, ALP, JE)",
             "category": "central",
             "aliases": [
                 "RRB",
                 "RRB NTPC",
-                "RRB Group D",
                 "RRB ALP",
                 "RRB JE",
                 "Indian Railways"
@@ -410,6 +409,98 @@
                     "rules": [
                         "CEN 2026 notices mein exact limit up to 400 KB PDF hai (minimum KB limit nahi hai).",
                         "10th marksheet, OBC-NCL, EWS aur Photo ID form mein upload nahi hote — DV mein check hote hain."
+                    ]
+                }
+            }
+        },
+        {
+            "id": "rrb_group_d",
+            "slug": "railway-rrb-group-d-level-1-photo-signature",
+            "name": "RRB Group D / Level 1",
+            "category": "central",
+            "aliases": [
+                "RRB Group D",
+                "Railway Group D",
+                "RRB Group D 2026",
+                "Railway Group D 2026",
+                "RRB Group D 2025",
+                "Railway Group D 2025",
+                "RRB Level 1",
+                "Railway Level 1",
+                "RRB Level-1",
+                "CEN 09/2025",
+                "RRB Group D CEN 09/2025",
+                "RRB Group D 2027",
+                "Railway Group D 2027"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Live Photograph (official RRB form)",
+                    "fileType": "none",
+                    "acceptedFormats": [],
+                    "captureMode": "live_camera",
+                    "required": true,
+                    "sizeKB": null,
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "The CEN 09/2025 application takes a fresh photograph through its webcam or mobile front camera. It does not accept a pre-existing photo.",
+                        "Use a plain light background, dark/non-white clothing, camera at eye level, good lighting, and face the camera directly. Follow the live official instructions.",
+                        "रेलवे ग्रुप डी फॉर्म में लाइव फोटो लें। पहले से तैयार फोटो अपलोड नहीं होती।"
+                    ]
+                },
+                "signature": {
+                    "label": "Candidate Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 30,
+                        "max": 49
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 200,
+                        "minWidth": 140,
+                        "minHeight": 60,
+                        "strict": false
+                    },
+                    "physicalSize": "35×20 mm scan box",
+                    "pageSize": null,
+                    "dpi": 254,
+                    "specialTool": null,
+                    "rules": [
+                        "Use black ink on white paper. Sign yourself in joined/running handwriting; do not use separate, block or capital letters. Keep the full signature legible and centered in the 35×20 mm scan box.",
+                        "Scan at minimum 100 DPI and save as JPG/JPEG 30–49 KB, at least 140×60 px. The tool outputs a suggested 350×200 px crop at 254 DPI to match the box proportions; these exact pixels and DPI are not mandatory.",
+                        "Some eligible PwBD candidates unable to sign may use a scanned fingerprint in the notice’s stated order: left thumb, right thumb, any hand finger, any toe. Follow the official exception.",
+                        "हस्ताक्षर काली स्याही से सफेद कागज पर साफ और जुड़े हुए अक्षरों में करें। JPG/JPEG 30–49 KB, न्यूनतम 140×60 पिक्सेल और स्कैन 100 DPI रखें।"
+                    ]
+                },
+                "sc_st_travel_certificate": {
+                    "label": "SC/ST Certificate (free railway travel pass)",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "max": 399
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Only for SC/ST candidates requesting a free railway travel pass. Upload a clear, readable and valid certificate PDF strictly below 400 KB. This tool uses a conservative maximum of 399 KB.",
+                        "मुफ्त रेल यात्रा पास चाहने वाले SC/ST अभ्यर्थियों के लिए वैध और स्पष्ट प्रमाणपत्र PDF 400 KB से कम रखें।"
                     ]
                 }
             }

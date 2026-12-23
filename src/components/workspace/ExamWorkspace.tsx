@@ -115,11 +115,10 @@ export function ExamWorkspace({
     return undefined;
   }
 
-  // NTA does not define whether KB means decimal or binary in Step 2.
-  // For JEE, stay inside both interpretations without changing
-  // the site's other exams or the displayed official range.
-  function jeeProcessingSpec(spec: DocumentSpec): DocumentSpec {
-    if (exam.id !== 'jee_main_2027' || spec.sizeKB?.max == null) return spec;
+  // Stay inside both KB interpretations for verified individual notices.
+  // Leave unrelated exam presets and the displayed official ranges unchanged.
+  function noticeProcessingSpec(spec: DocumentSpec): DocumentSpec {
+    if (!['jee_main_2027', 'rrb_group_d'].includes(exam.id) || spec.sizeKB?.max == null) return spec;
     return {
       ...spec,
       sizeKB: { ...spec.sizeKB, max: Math.floor(spec.sizeKB.max * 1000 / 1024) },
@@ -127,17 +126,19 @@ export function ExamWorkspace({
   }
 
   function assertNoticeOutput(docKey: string, result: ProcessedFileResult) {
-    if (!['jee_main_2027', 'barc_oces_dgfs_2027'].includes(exam.id)) return;
+    if (!['jee_main_2027', 'barc_oces_dgfs_2027', 'rrb_group_d'].includes(exam.id)) return;
     const spec = exam.documents[docKey];
     const range = spec.sizeKB;
     if (!range) return;
     const size = result.blob.size;
     const strictBarcMin = exam.id === 'barc_oces_dgfs_2027' && docKey === 'signature';
-    if ((range.min != null && (strictBarcMin ? size <= range.min * 1024 : size < range.min * 1024)) ||
+    const groupDSignature = exam.id === 'rrb_group_d' && docKey === 'signature';
+    if ((groupDSignature && ((result.width ?? 0) < 140 || (result.height ?? 0) < 60 || (result.dpi ?? 0) < 100)) ||
+        (range.min != null && (strictBarcMin ? size <= range.min * 1024 : size < range.min * 1024)) ||
         (range.max != null && size > range.max * 1000) ||
         !spec.acceptedFormats.includes(result.mimeType)) {
       URL.revokeObjectURL(result.url);
-      throw new Error(`Could not create a file in the ${exam.name} ${range.min}–${range.max} KB range. Try a clearer, smaller, or differently scanned file.`);
+      throw new Error(`Could not create a file in the ${exam.name} ${range.min ?? 0}–${range.max} KB range. Try a clearer, smaller, or differently scanned file.`);
     }
   }
 
@@ -170,7 +171,7 @@ export function ExamWorkspace({
     formatOverride?: SlotOutputFormat,
     password?: string,
   ) {
-    const spec = jeeProcessingSpec(exam.documents[docKey]);
+    const spec = noticeProcessingSpec(exam.documents[docKey]);
     const fmt = formatOverride ?? outputFormats[docKey] ?? 'pdf';
 
     setProcessingSlots((prev) => ({ ...prev, [docKey]: true }));
