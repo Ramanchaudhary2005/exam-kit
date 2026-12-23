@@ -988,12 +988,180 @@
             }
         },
         {
-            "id": "nta_jee_cuet_net",
-            "slug": "nta-jee-main-cuet-ugc-net-photo-signature-pdf",
-            "name": "JEE Main / CUET / UGC NET (NTA)",
+            "id": "jee_main_2027",
+            "slug": "jee-main-2027-photo-signature-pdf",
+            "name": "JEE Main 2027",
             "category": "nta_engineering_teaching",
             "aliases": [
                 "JEE Main",
+                "JEE Main 2027",
+                "JEE",
+                "JEE Mains"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph (separate upload)",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 200
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 450,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Recent colour JPG/JPEG, white background, 80% face visible including ears; no mask.",
+                        "350×450 px is a suggested crop, not a mandatory NTA pixel size or DPI.",
+                        "पासपोर्ट फोटो अलग से तैयार करें: सफेद बैकग्राउंड, कान सहित 80% चेहरा, 10–200 KB JPG/JPEG।"
+                    ]
+                },
+                "live_photo": {
+                    "label": "Live Photograph (on the NTA application)",
+                    "fileType": "none",
+                    "acceptedFormats": [],
+                    "captureMode": "live_camera",
+                    "required": true,
+                    "sizeKB": null,
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Capture a separate live photo directly on the NTA form using a webcam, or use its mobile QR option. White background, good lighting, 80% face including ears.",
+                        "लाइव फोटो NTA के आवेदन फ़ॉर्म में लें। अपलोड के लिए पासपोर्ट फोटो अलग से तैयार करें।"
+                    ]
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 100
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 150,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "JPG/JPEG, clearly legible, 10–100 KB. Suggested crop 350×150 px; NTA does not mandate those pixels or DPI in the 2027 bulletin.",
+                        "हस्ताक्षर साफ़ हों और JPG/JPEG का आकार 10–100 KB हो।"
+                    ]
+                },
+                "class_10_certificate": {
+                    "label": "Class 10 Marksheet / Equivalent Certificate",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 300
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Required: clear scanned Class X marksheet or equivalent certificate in 50–300 KB PDF.",
+                        "कक्षा 10 की अंकतालिका या समकक्ष प्रमाणपत्र का स्पष्ट PDF (50–300 KB) आवश्यक है।"
+                    ]
+                },
+                "disability_udid_certificate": {
+                    "label": "Disability / UDID Certificate (if applicable)",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 300
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "If applicable, upload a clearly legible PDF, 50–300 KB."
+                    ]
+                },
+                "writing_limitation_certificate": {
+                    "label": "Certificate of Physical Limitation to Write (if applicable)",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 300
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "If applicable, upload a clearly legible PDF, 50–300 KB."
+                    ]
+                },
+                "foreign_passport": {
+                    "label": "Non-Indian Passport (foreign nationals / OCI)",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 300
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "For foreign nationals including OCI, upload the applicable passport PDF, 50–300 KB."
+                    ]
+                }
+            }
+        },
+        {
+            "id": "nta_jee_cuet_net",
+            "slug": "nta-jee-main-cuet-ugc-net-photo-signature-pdf",
+            "name": "CUET / UGC NET (NTA)",
+            "category": "nta_engineering_teaching",
+            "aliases": [
                 "CUET UG",
                 "CUET PG",
                 "UGC NET",
@@ -1050,7 +1218,7 @@
                     "dpi": null,
                     "specialTool": null,
                     "rules": [
-                        "UGC NET mein 4–30 KB aur JEE mein 100 KB tak allowed hai; 10–30 KB universal safe range hai."
+                        "CUET aur UGC NET ke current portal ka minimum aur maximum check karein; is shared preset ka target 4–50 KB hai."
                     ]
                 },
                 "class_10_certificate": {

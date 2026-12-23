@@ -139,18 +139,18 @@ export const SEO_PAGES: SeoPageConfig[] = [
     slug: 'neet-jee-photo-resizer',
     kind: 'dual_exam',
     isSitelinkHub: true,
-    examIds: ['neet_ug', 'nta_jee_cuet_net'],
+    examIds: ['neet_ug', 'jee_main_2027'],
     focusDocumentKey: 'photo',
     h1: 'NEET & JEE Photo, Postcard & Signature Resizer (NTA)',
-    heroSpecPill: 'Passport Photo: 10–200 KB • Postcard 4×6" • Signature: 4–50 KB • PDFs: 50–300 KB',
+    heroSpecPill: 'Passport Photo: 10–200 KB • NEET Postcard 4×6" • JEE Signature: 10–100 KB • PDFs: 50–300 KB',
     metaTitle: 'NEET & JEE Photo Resizer – NTA 10–200 KB Passport, Postcard & Signature',
     metaDescription:
-      'Switch instantly between NEET UG and JEE Main / CUET / UGC NET NTA presets. Resize passport photos, 4x6 postcard photos, signatures, and category PDFs.',
+      'Switch instantly between NEET UG and JEE Main 2027 presets. Resize passport photos, 4x6 postcard photos, signatures, and category PDFs.',
     rejectionReasons: [
       'Less than 80% face visibility or cropped ears in NTA NEET / JEE passport photographs.',
       'Glare or reflection on spectacles/glasses causing automated NTA validation errors.',
       'Uploading a passport photo instead of the 4×6 inch (1200×1800 px, 300 DPI) postcard photo in NEET.',
-      'Signature exceeding the 30 KB safe cap used across UGC NET and CUET portals.',
+      'Using a signature outside the chosen exam’s own upload limit.',
     ],
     faqs: [
       {
@@ -162,8 +162,8 @@ export const SEO_PAGES: SeoPageConfig[] = [
         a: 'No, the 4×6 inch postcard photo and 10-finger thumb impression sheet are specific to NEET UG. Use the exam toggle above to see exact required slots.',
       },
       {
-        q: 'What is a safe KB size for NTA signatures?',
-        a: 'While JEE allows up to 50–100 KB, UGC NET caps signatures at 30 KB (min 4 KB). Keeping your signature between 10–30 KB works safely across NTA portals.',
+        q: 'What is the JEE Main 2027 signature size?',
+        a: 'JEE Main 2027 requires a clearly legible JPG/JPEG between 10 and 100 KB. Choose the correct exam toggle; NEET uses a different preset.',
       },
     ],
     relatedSlugs: [
@@ -259,11 +259,11 @@ export const SEO_PAGES: SeoPageConfig[] = [
     slug: 'all-government-exams',
     kind: 'directory',
     isSitelinkHub: true,
-    h1: 'All 36 Indian Government Exam Document Presets',
+    h1: 'All 37 Indian Exam Document Presets',
     heroSpecPill: 'Central • Banking • Defence • NTA & Teaching • Police • Patwari & Clerk • State PSC',
-    metaTitle: 'All 36 Government Exam Photo & Signature Sizes | ExamResizer',
+    metaTitle: 'All 37 Exam Photo & Signature Sizes | ExamResizer',
     metaDescription:
-      'Browse exact photo, signature, thumb impression and PDF upload sizes for all 36 Indian exams: UPSC, SSC, RRB, IBPS, AFCAT, NEET, JEE, GATE, UP Police, BPSC & more.',
+      'Browse exact photo, signature, thumb impression and PDF upload sizes for all 37 Indian exam presets: UPSC, SSC, RRB, IBPS, AFCAT, NEET, JEE, GATE, UP Police, BPSC & more.',
     rejectionReasons: [
       'Using outdated 2022–2023 blog pixel charts instead of current 2026–2027 OTR and Live Photo portal rules.',
       'Uploading scanned PDFs with owner/user passwords from DigiLocker or e-Aadhaar.',
@@ -272,7 +272,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
     faqs: [
       {
         q: 'How many government exams are included in ExamResizer?',
-        a: 'ExamResizer covers 36 major Central, Banking, Defence, NTA/Teaching, State Police, Patwari/Clerk, and State PSC portals.',
+        a: 'ExamResizer covers 37 major Central, Banking, Defence, NTA/Teaching, State Police, Patwari/Clerk, and State PSC portals.',
       },
       {
         q: 'Are my photos and Aadhaar/marksheet PDFs uploaded to any server?',
@@ -520,35 +520,73 @@ export const SEO_PAGES: SeoPageConfig[] = [
   {
     slug: 'jee-main-photo-resizer',
     kind: 'exam',
+    examId: 'jee_main_2027',
+    primaryExamId: 'jee_main_2027',
+    focusDocumentKey: 'photo',
+    h1: 'JEE Main 2027 Photo & Signature Resizer',
+    heroSpecPill: 'Photo: 10–200 KB JPG • Live photo required • Signature: 10–100 KB JPG • Class 10 PDF: 50–300 KB',
+    metaTitle: 'JEE Main 2027 Photo & Signature Resizer | ExamResizer',
+    metaDescription: 'Resize JEE Main 2027 photo (10–200 KB JPG), signature (10–100 KB JPG) and Class 10 PDF (50–300 KB). Live photo guide, private and free.',
+    source: {
+      label: 'NTA JEE (Main) 2027 Information Bulletin — Step 2',
+      href: 'https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf#page=9',
+      checked: '23 December 2026',
+    },
+    intro: 'Prepare three separate uploads and capture a live photo directly on the NTA form. Photo: 10–200 KB JPG/JPEG, signature: 10–100 KB JPG/JPEG, Class 10 marksheet or equivalent: 50–300 KB PDF. Processing is private in your browser. लाइव फोटो NTA के आवेदन फ़ॉर्म में लें। पासपोर्ट फोटो अलग से तैयार करें।',
+    usageSteps: [
+      'Prepare your clear colour passport photo on a white background, with 80% face visible including ears and no mask.',
+      'Resize your photo and signature separately using the matching slots. Prepare your Class 10 PDF in its own slot.',
+      'Capture the separate live photo on the official NTA form using its webcam or mobile QR workflow.',
+      'Download and review all files. Recheck the live NTA portal before submitting.',
+    ],
+    limitations: 'NTA does not state exact photo or signature pixels or DPI for this upload step. The crop dimensions are optional tool suggestions. This site cannot capture or submit the official live photo.',
+    rejectionReasons: [
+      'Trying to use a prepared passport JPG in place of the separate live capture on the NTA form.',
+      'Photo without a white background, sufficient face coverage or visible ears.',
+      'Photo outside 10–200 KB or signature outside 10–100 KB.',
+      'Missing Class 10 marksheet or equivalent certificate, or an illegible PDF outside 50–300 KB.',
+    ],
+    faqs: [
+      { q: 'Does JEE Main 2027 need two photographs?', a: 'Yes. NTA requires a live capture on the application form and a separate recent colour passport JPG/JPEG of 10–200 KB. Use a white background, good lighting and 80% face visibility including ears.' },
+      { q: 'What is the JEE Main 2027 signature size?', a: 'The NTA bulletin specifies clearly legible JPG/JPEG between 10 KB and 100 KB. The suggested crop is not an NTA-mandated pixel size or DPI.' },
+      { q: 'Is the Class 10 PDF required?', a: 'Yes. Prepare a clear scanned Class 10 or equivalent certificate or marksheet PDF of 50–300 KB.' },
+      { q: 'JEE Main 2027 में फोटो और हस्ताक्षर का आकार कितना होना चाहिए?', a: 'पासपोर्ट फोटो 10–200 KB JPG/JPEG, हस्ताक्षर 10–100 KB JPG/JPEG और कक्षा 10 का PDF 50–300 KB होना चाहिए। लाइव फोटो NTA फ़ॉर्म में अलग से लें।' },
+    ],
+    relatedSlugs: ['neet-jee-photo-resizer', 'cuet-ugc-net-photo-resizer', 'neet-photo-resizer', 'gate-photo-resizer', 'compress-pdf-to-300kb'],
+  },
+  {
+    slug: 'cuet-ugc-net-photo-resizer',
+    kind: 'exam',
     examId: 'nta_jee_cuet_net',
     primaryExamId: 'nta_jee_cuet_net',
     focusDocumentKey: 'photo',
-    h1: 'JEE Main, CUET & UGC NET Photo Resizer (NTA)',
-    heroSpecPill: 'Photo: 10–200 KB (3.5×4.5 cm) • Sign: 4–30 KB Safe • Certificates: 50–300 KB PDF',
-    metaTitle: 'JEE Main Photo & Signature Resizer (NTA 10–200 KB) – CUET & UGC NET',
+    h1: 'CUET & UGC NET Photo Resizer (NTA)',
+    heroSpecPill: 'Photo: 10–200 KB • Sign: 4–50 KB preset • Certificates: 50–300 KB PDF',
+    metaTitle: 'CUET & UGC NET Photo & Signature Resizer (NTA)',
     metaDescription:
-      'Resize JEE Main, CUET UG/PG and UGC NET photos (10–200 KB), signatures (10–30 KB safe) and Category/PwBD PDFs (50–300 KB) cleanly in browser.',
+      'Resize CUET UG/PG and UGC NET photos (10–200 KB), signatures (4–50 KB preset) and Category/PwBD PDFs (50–300 KB) cleanly in browser.',
     rejectionReasons: [
       'Spectacles causing flash glare over the eyes in NTA photo screening.',
-      'Signature exceeding 30 KB when reused on UGC NET or CUET forms.',
+      'Signature outside the size limit for your specific CUET or UGC NET application.',
       'Class 10th or EWS/OBC-NCL PDF exceeding 300 KB or falling under 50 KB.',
     ],
     faqs: [
       {
-        q: 'Can I wear spectacles in my JEE Main passport photo?',
+        q: 'Can I wear spectacles in my passport photo?',
         a: 'Only if you use glasses regularly and there is zero flash glare hiding your eyes. Removing glasses during capture is safest.',
       },
       {
-        q: 'What pixel size works best for JEE Main & CUET photos?',
+        q: 'What suggested crop is used for CUET photos?',
         a: '350×450 px (3.5×4.5 cm ratio) between 10 KB and 200 KB on a plain white background.',
       },
       {
-        q: 'What is the universal safe KB range for NTA signatures?',
-        a: 'Keeping your signature between 10 KB and 30 KB satisfies JEE Main, CUET UG/PG, and UGC NET together.',
+        q: 'What signature range does this shared preset use?',
+        a: 'This shared preset targets 4–50 KB. Check the current individual exam notice before submitting.',
       },
     ],
     relatedSlugs: [
       'neet-jee-photo-resizer',
+      'jee-main-photo-resizer',
       'neet-photo-resizer',
       'gate-photo-resizer',
       'compress-pdf-to-300kb',
@@ -1166,9 +1204,11 @@ for (const exam of EXAMS) {
   const slug = PRIMARY_EXAM_SLUG_MAP.get(exam.id);
   const page = SEO_PAGES.find((candidate) => candidate.slug === slug);
   if (!page) throw new Error(`Missing canonical SEO page for ${exam.id}`);
-  page.h1 = getExamSearchHeading(exam);
-  page.metaTitle = getExamSearchTitle(exam);
-  page.metaDescription = getExamSearchDescription(exam);
+  if (exam.id !== 'jee_main_2027') {
+    page.h1 = getExamSearchHeading(exam);
+    page.metaTitle = getExamSearchTitle(exam);
+    page.metaDescription = getExamSearchDescription(exam);
+  }
 }
 
 export function getCanonicalSlugForPage(page: SeoPageConfig): string {
