@@ -1,4 +1,4 @@
-// Run after npm run build. Verifies 36 canonical presets, the CDS guide,
+// Run after npm run build. Verifies 37 canonical presets, the CDS guide,
 // rendered metadata, indexable sitemap URLs and actual jump targets.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -26,7 +26,7 @@ const sitemap = fs.readFileSync(path.join(root, '.next/server/app/sitemap.xml.bo
 const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]));
 const site = 'https://examresizer.online';
 
-assert.equal(EXAMS.length, 36);
+assert.equal(EXAMS.length, 37);
 const canonicalExams = new Set();
 for (const exam of EXAMS) {
   const slug = getPrimaryRootSlugForExam(exam.id);
@@ -61,6 +61,27 @@ for (const exam of EXAMS) {
 assert.match(getSeoPageBySlug('up-police-signature-resizer').metaDescription, /30–50 KB/);
 assert.doesNotMatch(getSeoPageBySlug('up-police-signature-resizer').metaDescription, /5–20 KB/);
 assert.equal(getSeoPageBySlug('cds-photo-signature-resizer').source.checked, '15 December 2026');
+const jee = EXAMS.find(exam => exam.id === 'jee_main_2027');
+const cuet = EXAMS.find(exam => exam.id === 'nta_jee_cuet_net');
+const jeePage = getSeoPageBySlug('jee-main-photo-resizer');
+assert.equal(jeePage.examId, jee.id);
+assert.deepEqual(jee.documents.photo.sizeKB, { min: 10, max: 200 });
+assert.deepEqual(jee.documents.signature.sizeKB, { min: 10, max: 100 });
+assert.equal(jee.documents.live_photo.captureMode, 'live_camera');
+assert.equal(jee.documents.live_photo.required, true);
+assert.equal(jee.documents.class_10_certificate.required, true);
+assert.deepEqual(jee.documents.class_10_certificate.sizeKB, { min: 50, max: 300 });
+assert.equal(jee.documents.photo.dpi, null);
+assert.equal(jee.documents.signature.dpi, null);
+assert.deepEqual(cuet.documents.signature.sizeKB, { min: 4, max: 50, safeMax: 30 });
+assert.equal(getSeoPageBySlug('cuet-ugc-net-photo-resizer').examId, cuet.id);
+assert.ok(getSeoPageBySlug('neet-jee-photo-resizer').examIds.includes(jee.id));
+const jeeHtml = fs.readFileSync(path.join(root, '.next/server/app/jee-main-photo-resizer.html'), 'utf8');
+assert.match(jeeHtml, /id="exam-doc-live_photo"/);
+assert.match(jeeHtml, /10–100 KB/);
+assert.match(jeeHtml, /लाइव फोटो/);
+assert.match(jeeHtml, /202610241890224107.pdf/);
+assert.doesNotMatch(jeeHtml, /CUET Mandatory/);
 const cds = getSeoPageBySlug('cds-photo-signature-resizer');
 assert.equal(getCanonicalSlugForPage(cds), cds.slug);
 assert.equal(cds.focusDocumentKey, 'signature');
@@ -76,6 +97,10 @@ assert.ok(sitemapUrls.has(site + '/' + cds.slug));
 for (const [query, examId, suffix] of [
   ['CDS signature resizer', 'upsc', '/cds-photo-signature-resizer#exam-doc-signature'],
   ['CDS photo resize', 'upsc', '/cds-photo-signature-resizer#exam-doc-photo'],
+  ['JEE Main 2027 signature resizer', 'jee_main_2027', '/jee-main-photo-resizer#exam-doc-signature'],
+  ['JEE Main photo resizer', 'jee_main_2027', '/jee-main-photo-resizer#exam-doc-photo'],
+  ['CUET UG signature resizer', 'nta_jee_cuet_net', '/cuet-ugc-net-photo-resizer#exam-doc-signature'],
+  ['UGC NET photo resizer', 'nta_jee_cuet_net', '/cuet-ugc-net-photo-resizer#exam-doc-photo'],
   ['GATE photo resizer', 'gate', '/gate-photo-resizer#exam-doc-photo'],
   ['TNPSC signature resizer', 'tnpsc', '/tnpsc-image-resizer#exam-doc-signature'],
   ['BPSC signature resizer', 'bpsc', '/bpsc-image-resizer#exam-doc-signature_en'],
@@ -113,5 +138,5 @@ for (const url of sitemapUrls) {
   assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/i, url);
 }
 const canonicalExamPages = SEO_PAGES.filter(page => page.kind === 'exam' && getCanonicalSlugForPage(page) === page.slug);
-assert.equal(canonicalExamPages.length, 37, 'avoid duplicate photo/signature doorway pages');
-console.log(`SEO checks passed: ${canonicalExams.size} canonical preset pages + CDS guide, ${sitemapUrls.size} sitemap URLs, real rendered shortcut links, 78 search-intent routes.`);
+assert.equal(canonicalExamPages.length, 38, 'avoid duplicate photo/signature doorway pages');
+console.log(`SEO checks passed: ${canonicalExams.size} canonical preset pages + CDS guide, ${sitemapUrls.size} sitemap URLs, real rendered shortcut links, updated search-intent routes.`);

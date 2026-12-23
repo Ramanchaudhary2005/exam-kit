@@ -1,13 +1,13 @@
 import type { DocumentSpec, ExamPreset } from '@/types/contract';
 
 /**
- * Short, recognisable names for the 36 existing preset families. Keep this
+ * Short, recognisable names for the existing preset families. Keep this
  * separate from the engine dataset: SEO labels must never alter file rules.
  */
 const EXAM_SEARCH_NAMES: Record<string, string> = {
   upsc: 'UPSC', ssc: 'SSC', rrb: 'Railway RRB', india_post_gds: 'India Post GDS',
   banking_ibps_sbi: 'IBPS & SBI', afcat: 'AFCAT', agniveer: 'Army & Navy Agniveer',
-  crpf: 'CRPF', neet_ug: 'NEET UG', nta_jee_cuet_net: 'JEE Main, CUET & UGC NET',
+  crpf: 'CRPF', neet_ug: 'NEET UG', jee_main_2027: 'JEE Main 2027', nta_jee_cuet_net: 'CUET & UGC NET',
   gate: 'GATE 2027', ctet: 'CTET', dsssb: 'DSSSB', up_police: 'UP Police',
   delhi_police: 'Delhi Police', punjab_police: 'Punjab Police',
   bihar_police_csbc: 'Bihar Police Constable', bihar_police_bpssc: 'Bihar Police SI',
@@ -68,7 +68,7 @@ export function getExamIntentSlots(exam: ExamPreset, name = getExamSearchName(ex
     }];
   }
 
-  const photos = entries.filter(([key]) => key === 'photo' || key === 'postcard_photo');
+  const photos = entries.filter(([key]) => key === 'photo' || key === 'postcard_photo' || key === 'live_photo');
   const signatures = entries.filter(([key]) => key.startsWith('signature'));
   const photoSlots: ExamIntentSlot[] = photos.map(([key, spec]) => {
     const liveOnly = spec.captureMode === 'live_camera' || spec.fileType === 'none';

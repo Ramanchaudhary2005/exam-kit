@@ -79,11 +79,14 @@ export function CropModal({
     }
     setProcessing(true);
     try {
+      const processingMaxKB = examId === 'jee_main_2027' && effectiveMaxKB != null
+        ? Math.floor(effectiveMaxKB * 1000 / 1024)
+        : effectiveMaxKB;
       const result = await processDocumentImage(file, spec, {
         crop: croppedPixels ?? undefined,
         fileName: `${examId}_${docKey}`,
         ...(effectiveMinKB != null ? { minKB: effectiveMinKB } : {}),
-        ...(effectiveMaxKB != null ? { maxKB: effectiveMaxKB } : {}),
+        ...(processingMaxKB != null ? { maxKB: processingMaxKB } : {}),
       });
       onConfirm(result);
     } catch (err) {
