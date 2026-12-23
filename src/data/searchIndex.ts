@@ -4,7 +4,19 @@ import type { DocumentSpec, ExamPreset, ExamsDataset } from '../types/contract';
 export const DATASET = raw as unknown as ExamsDataset;
 export const EXAMS: ExamPreset[] = DATASET.exams;
 
-const norm = (s: string): string => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+/** Transliterate only explicit Group D/Level 1 exam queries and their tool intent. */
+export function normalizeGroupDQuery(query: string): string {
+  if (!/(?:ग्रुप|समूह)[\s-]*डी|(?:लेवल|स्तर)[\s-]*[1१]/u.test(query)) return query;
+  return query
+    .replace(/(?:आर[\s-]*आर[\s-]*बी|आरआरबी)/gu, ' RRB ')
+    .replace(/रेलवे/gu, ' Railway ')
+    .replace(/(?:ग्रुप|समूह)[\s-]*डी/gu, ' Group D ')
+    .replace(/(?:लेवल|स्तर)[\s-]*[1१]/gu, ' Level 1 ')
+    .replace(/हस्ताक्षर|सिग्नेचर/gu, ' signature ')
+    .replace(/फोटो|फ़ोटो|इमेज|चित्र/gu, ' photo ');
+}
+
+const norm = (s: string): string => normalizeGroupDQuery(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const compact = (s: string): string => norm(s).replace(/ /g, '');
 
 type EntryKind = 'id' | 'alias' | 'name' | 'slug' | 'category';
