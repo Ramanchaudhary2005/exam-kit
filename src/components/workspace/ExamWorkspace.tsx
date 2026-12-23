@@ -116,7 +116,7 @@ export function ExamWorkspace({
   }
 
   // NTA does not define whether KB means decimal or binary in Step 2.
-  // For this JEE preset, stay inside both interpretations without changing
+  // For JEE, stay inside both interpretations without changing
   // the site's other exams or the displayed official range.
   function jeeProcessingSpec(spec: DocumentSpec): DocumentSpec {
     if (exam.id !== 'jee_main_2027' || spec.sizeKB?.max == null) return spec;
@@ -126,17 +126,18 @@ export function ExamWorkspace({
     };
   }
 
-  function assertJeeOutput(docKey: string, result: ProcessedFileResult) {
-    if (exam.id !== 'jee_main_2027') return;
+  function assertNoticeOutput(docKey: string, result: ProcessedFileResult) {
+    if (!['jee_main_2027', 'barc_oces_dgfs_2027'].includes(exam.id)) return;
     const spec = exam.documents[docKey];
     const range = spec.sizeKB;
     if (!range) return;
     const size = result.blob.size;
-    if ((range.min != null && size < range.min * 1024) ||
+    const strictBarcMin = exam.id === 'barc_oces_dgfs_2027' && docKey === 'signature';
+    if ((range.min != null && (strictBarcMin ? size <= range.min * 1024 : size < range.min * 1024)) ||
         (range.max != null && size > range.max * 1000) ||
         !spec.acceptedFormats.includes(result.mimeType)) {
       URL.revokeObjectURL(result.url);
-      throw new Error(`Could not create a file in the JEE 2027 ${range.min}–${range.max} KB range. Try a clearer, smaller, or differently scanned file.`);
+      throw new Error(`Could not create a file in the ${exam.name} ${range.min}–${range.max} KB range. Try a clearer, smaller, or differently scanned file.`);
     }
   }
 
@@ -200,7 +201,7 @@ export function ExamWorkspace({
         });
       }
 
-      assertJeeOutput(docKey, processed);
+      assertNoticeOutput(docKey, processed);
       trackEvent('file_resized', { tool_name: 'exam-workspace', exam_id: exam.id });
       setResults((prev) => {
         if (prev[docKey]?.url) URL.revokeObjectURL(prev[docKey].url);
@@ -309,7 +310,7 @@ export function ExamWorkspace({
   }
 
   function handleCropConfirm(docKey: string, res: ProcessedFileResult) {
-    assertJeeOutput(docKey, res);
+    assertNoticeOutput(docKey, res);
     trackEvent('file_resized', { tool_name: 'exam-workspace', exam_id: exam.id });
     setResults((prev) => {
       if (prev[docKey]?.url) URL.revokeObjectURL(prev[docKey].url);

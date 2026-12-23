@@ -136,6 +136,41 @@ export const SEO_PAGES: SeoPageConfig[] = [
     ],
   },
   {
+    slug: 'barc-photo-signature-resizer',
+    kind: 'exam',
+    examId: 'barc_oces_dgfs_2027',
+    primaryExamId: 'barc_oces_dgfs_2027',
+    focusDocumentKey: 'photo',
+    h1: 'BARC OCES/DGFS 2027 Photo & Signature Resizer',
+    heroSpecPill: 'Photo: 20–50 KB JPG • 3.5×4.5 cm • Signature: >10–20 KB JPG • 4.5×2 cm',
+    metaTitle: 'BARC Photo & Signature Resizer 2027 (20–50 KB, 10–20 KB)',
+    metaDescription: 'Resize BARC OCES/DGFS 2027 photo to 20–50 KB JPG, 3.5×4.5 cm, and signature to over 10–20 KB JPG, 4.5×2 cm. Free, private image resizer.',
+    source: {
+      label: 'Official BARC OCES/DGFS 2027 Information Brochure — Step 6',
+      href: 'https://documents-oces-dgfs-ddfs.onlinereg.in/common/Information_brochure_OCES_DGFS-2027.pdf#page=21',
+      checked: '23 December 2026',
+    },
+    intro: 'Use the BARC 2027 image resizer for the OCES/DGFS scientific officer application. Prepare the portrait JPG/JPEG at 20–50 KB and a horizontal signature JPG/JPEG of more than 10 KB and at most 20 KB. BARC specifies physical proportions; this tool provides suggested pixel crops rather than claiming mandatory DPI. BARC आवेदन के लिए फोटो और हस्ताक्षर अलग-अलग तैयार करें।',
+    usageSteps: [
+      'Choose the passport photograph tool to resize a recent clear portrait to 20–50 KB.',
+      'Choose the signature resizer, crop your signature in the 4.5×2 cm ratio and review its size and legibility.',
+      'Download both JPGs and follow the live BARC form for any additional GATE scorecard, category or fee-exemption documents.',
+    ],
+    limitations: 'This is the OCES/DGFS 2027 photograph and signature tool, not an official BARC application portal and not a DDFS or other recruitment preset. The 2027 brochure does not mandate an exact DPI or pixel count for these uploads. Verify the live form before submitting.',
+    rejectionReasons: [
+      'Photo outside 20–50 KB or signature not greater than 10 KB or above 20 KB.',
+      'Photo or signature not in JPG/JPEG format.',
+      'Portrait or signature with incorrect proportions or unclear details.',
+    ],
+    faqs: [
+      { q: 'What is the BARC OCES/DGFS 2027 photo size?', a: 'Use a recent passport-sized JPG/JPEG of 20–50 KB, 3.5 cm wide and 4.5 cm high.' },
+      { q: 'What is the BARC 2027 signature size?', a: 'The signature is a horizontal JPG/JPEG of 4.5 cm wide by 2 cm high. Section 5.1.9 is stricter than the Step 6 shorthand: the file should be more than 10 KB and not larger than 20 KB.' },
+      { q: 'Does BARC require 300 DPI or a specific pixel size?', a: 'The brochure specifies centimetres and file size, not a required DPI or exact pixel count. Suggested crops are 350×450 px for the photo and 450×200 px for the signature; follow any live form validation.' },
+      { q: 'BARC 2027 फोटो और हस्ताक्षर कितने KB के होने चाहिए?', a: 'फोटो 20–50 KB JPG/JPEG (3.5×4.5 सेमी) और हस्ताक्षर 10 KB से अधिक से 20 KB तक JPG/JPEG (4.5×2 सेमी) रखें।' },
+    ],
+    relatedSlugs: ['gate-photo-resizer', 'upsc-photo-resizer', 'cds-photo-signature-resizer', 'compress-image-to-20kb', 'all-government-exams'],
+  },
+  {
     slug: 'neet-jee-photo-resizer',
     kind: 'dual_exam',
     isSitelinkHub: true,
@@ -259,11 +294,11 @@ export const SEO_PAGES: SeoPageConfig[] = [
     slug: 'all-government-exams',
     kind: 'directory',
     isSitelinkHub: true,
-    h1: 'All 37 Indian Exam Document Presets',
+    h1: 'All 38 Indian Exam Document Presets',
     heroSpecPill: 'Central • Banking • Defence • NTA & Teaching • Police • Patwari & Clerk • State PSC',
-    metaTitle: 'All 37 Exam Photo & Signature Sizes | ExamResizer',
+    metaTitle: 'All 38 Exam Photo & Signature Sizes | ExamResizer',
     metaDescription:
-      'Browse exact photo, signature, thumb impression and PDF upload sizes for all 37 Indian exam presets: UPSC, SSC, RRB, IBPS, AFCAT, NEET, JEE, GATE, UP Police, BPSC & more.',
+      'Browse exact photo, signature, thumb impression and PDF upload sizes for all 38 Indian exam presets: UPSC, SSC, RRB, IBPS, AFCAT, NEET, JEE, GATE, BARC, UP Police, BPSC & more.',
     rejectionReasons: [
       'Using outdated 2022–2023 blog pixel charts instead of current 2026–2027 OTR and Live Photo portal rules.',
       'Uploading scanned PDFs with owner/user passwords from DigiLocker or e-Aadhaar.',
@@ -272,7 +307,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
     faqs: [
       {
         q: 'How many government exams are included in ExamResizer?',
-        a: 'ExamResizer covers 37 major Central, Banking, Defence, NTA/Teaching, State Police, Patwari/Clerk, and State PSC portals.',
+        a: 'ExamResizer covers 38 major Central, Banking, Defence, NTA/Teaching, State Police, Patwari/Clerk, and State PSC portals.',
       },
       {
         q: 'Are my photos and Aadhaar/marksheet PDFs uploaded to any server?',
@@ -1204,7 +1239,7 @@ for (const exam of EXAMS) {
   const slug = PRIMARY_EXAM_SLUG_MAP.get(exam.id);
   const page = SEO_PAGES.find((candidate) => candidate.slug === slug);
   if (!page) throw new Error(`Missing canonical SEO page for ${exam.id}`);
-  if (exam.id !== 'jee_main_2027') {
+  if (exam.id !== 'jee_main_2027' && exam.id !== 'barc_oces_dgfs_2027') {
     page.h1 = getExamSearchHeading(exam);
     page.metaTitle = getExamSearchTitle(exam);
     page.metaDescription = getExamSearchDescription(exam);

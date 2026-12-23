@@ -168,6 +168,78 @@
             }
         },
         {
+            "id": "barc_oces_dgfs_2027",
+            "slug": "barc-oces-dgfs-2027-photo-signature",
+            "name": "BARC OCES/DGFS 2027",
+            "category": "central",
+            "aliases": [
+                "BARC",
+                "BARC 2027",
+                "BARC OCES",
+                "BARC OCES 2027",
+                "BARC OCES DGFS 2027",
+                "OCES",
+                "DGFS",
+                "BARC Scientific Officer"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 450,
+                        "strict": false
+                    },
+                    "physicalSize": "3.5 × 4.5 cm (W × H)",
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Latest clear passport-size JPG/JPEG, 3.5 cm wide × 4.5 cm high, 20–50 KB.",
+                        "350×450 px is a suggested crop ratio, not an official mandatory DPI or pixel size.",
+                        "नवीनतम पासपोर्ट फोटो 3.5 × 4.5 सेमी, JPG/JPEG, 20–50 KB रखें।"
+                    ]
+                },
+                "signature": {
+                    "label": "Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 20
+                    },
+                    "dimensionsPx": {
+                        "width": 450,
+                        "height": 200,
+                        "strict": false
+                    },
+                    "physicalSize": "4.5 × 2 cm (W × H)",
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Clear and legible JPG/JPEG, 4.5 cm wide × 2 cm high, more than 10 KB and no more than 20 KB (brochure §5.1.9).",
+                        "The tool targets above 10 KB and below the 20 KB cap. 450×200 px is a suggested crop, not an official mandatory pixel size or DPI.",
+                        "हस्ताक्षर 4.5 × 2 सेमी, JPG/JPEG, 10 KB से अधिक और 20 KB से ज़्यादा नहीं।"
+                    ]
+                }
+            }
+        },
+        {
             "id": "ssc",
             "slug": "ssc-cgl-chsl-mts-gd-signature-resizer",
             "name": "SSC (CGL, CHSL, MTS, GD, CPO, Steno)",

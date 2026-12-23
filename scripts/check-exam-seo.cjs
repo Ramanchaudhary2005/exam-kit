@@ -1,4 +1,4 @@
-// Run after npm run build. Verifies 37 canonical presets, the CDS guide,
+// Run after npm run build. Verifies 38 canonical presets, the CDS guide,
 // rendered metadata, indexable sitemap URLs and actual jump targets.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -26,7 +26,7 @@ const sitemap = fs.readFileSync(path.join(root, '.next/server/app/sitemap.xml.bo
 const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]));
 const site = 'https://examresizer.online';
 
-assert.equal(EXAMS.length, 37);
+assert.equal(EXAMS.length, 38);
 const canonicalExams = new Set();
 for (const exam of EXAMS) {
   const slug = getPrimaryRootSlugForExam(exam.id);
@@ -61,6 +61,18 @@ for (const exam of EXAMS) {
 assert.match(getSeoPageBySlug('up-police-signature-resizer').metaDescription, /30–50 KB/);
 assert.doesNotMatch(getSeoPageBySlug('up-police-signature-resizer').metaDescription, /5–20 KB/);
 assert.equal(getSeoPageBySlug('cds-photo-signature-resizer').source.checked, '15 December 2026');
+const barc = EXAMS.find(exam => exam.id === 'barc_oces_dgfs_2027');
+const barcPage = getSeoPageBySlug('barc-photo-signature-resizer');
+assert.equal(barcPage.examId, barc.id);
+assert.deepEqual(barc.documents.photo.sizeKB, { min: 20, max: 50 });
+assert.deepEqual(barc.documents.signature.sizeKB, { min: 10, max: 20 });
+assert.equal(barc.documents.photo.dimensionsPx.strict, false);
+assert.equal(barc.documents.signature.dimensionsPx.strict, false);
+assert.equal(barc.documents.photo.dpi, null);
+assert.equal(barc.documents.signature.dpi, null);
+const barcHtml = fs.readFileSync(path.join(root, '.next/server/app/barc-photo-signature-resizer.html'), 'utf8');
+assert.match(barcHtml, /more than 10 KB/);
+assert.match(barcHtml, /OCES_DGFS-2027.pdf/);
 const jee = EXAMS.find(exam => exam.id === 'jee_main_2027');
 const cuet = EXAMS.find(exam => exam.id === 'nta_jee_cuet_net');
 const jeePage = getSeoPageBySlug('jee-main-photo-resizer');
@@ -97,6 +109,9 @@ assert.ok(sitemapUrls.has(site + '/' + cds.slug));
 for (const [query, examId, suffix] of [
   ['CDS signature resizer', 'upsc', '/cds-photo-signature-resizer#exam-doc-signature'],
   ['CDS photo resize', 'upsc', '/cds-photo-signature-resizer#exam-doc-photo'],
+  ['BARC image resize', 'barc_oces_dgfs_2027', '/barc-photo-signature-resizer#exam-doc-photo'],
+  ['BARC OCES 2027 signature resizer', 'barc_oces_dgfs_2027', '/barc-photo-signature-resizer#exam-doc-signature'],
+  ['BARC 2027 photo resizer', 'barc_oces_dgfs_2027', '/barc-photo-signature-resizer#exam-doc-photo'],
   ['JEE Main 2027 signature resizer', 'jee_main_2027', '/jee-main-photo-resizer#exam-doc-signature'],
   ['JEE Main photo resizer', 'jee_main_2027', '/jee-main-photo-resizer#exam-doc-photo'],
   ['CUET UG signature resizer', 'nta_jee_cuet_net', '/cuet-ugc-net-photo-resizer#exam-doc-signature'],
@@ -127,6 +142,13 @@ for (const slug of canonicalExams) {
 }
 assert.ok(home.includes('href="/cds-photo-signature-resizer"'));
 assert.ok(directory.includes('href="/cds-photo-signature-resizer"'));
+for (const slug of ['barc-photo-signature-resizer', 'cds-photo-signature-resizer', 'up-police-signature-resizer', 'jee-main-photo-resizer']) {
+  assert.ok(home.includes('href="/' + slug + '"'));
+  assert.ok(directory.includes('href="/' + slug + '"'));
+}
+assert.ok(home.indexOf('id="featured-exams"') < home.indexOf('aria-label="Tool modes"'));
+assert.ok(home.includes('href="/tools/pdf-compress"'));
+
 // Every sitemap URL must match its own server-rendered canonical. This also
 // catches inherited homepage canonicals on About/Contact/policy pages.
 for (const url of sitemapUrls) {
@@ -138,5 +160,5 @@ for (const url of sitemapUrls) {
   assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/i, url);
 }
 const canonicalExamPages = SEO_PAGES.filter(page => page.kind === 'exam' && getCanonicalSlugForPage(page) === page.slug);
-assert.equal(canonicalExamPages.length, 38, 'avoid duplicate photo/signature doorway pages');
+assert.equal(canonicalExamPages.length, 39, 'avoid duplicate photo/signature doorway pages');
 console.log(`SEO checks passed: ${canonicalExams.size} canonical preset pages + CDS guide, ${sitemapUrls.size} sitemap URLs, real rendered shortcut links, updated search-intent routes.`);
