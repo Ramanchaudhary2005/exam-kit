@@ -26,7 +26,26 @@ export function normalizeCuetPgQuery(query: string): string {
     .replace(/[०-९]/gu, (digit) => String('०१२३४५६७८९'.indexOf(digit)));
 }
 
-const norm = (s: string): string => normalizeCuetPgQuery(normalizeGroupDQuery(s)).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+/** Scope Hindi transliteration to the newly verified recruitment names. */
+export function normalizeNewRecruitmentQuery(query: string): string {
+  let result = query;
+  result = result.replace(/नाबार्ड(?:\s+ग्रेड\s*ए)?/gu, " NABARD Grade A ");
+  result = result.replace(/नेशनल\s*सीड्स\s*कॉर्पोरेशन|राष्ट्रीय\s*बीज\s*निगम|एनएससीएल/gu, " National Seeds Corporation ");
+  result = result.replace(/बैंक\s*ऑफ\s*महाराष्ट्र/gu, " Bank of Maharashtra ");
+  result = result.replace(/आरसीएफ(?:एल)?|राष्ट्रीय\s*केमिकल्स\s*एंड\s*फर्टिलाइजर्स/gu, " RCF Recruitment ");
+  result = result.replace(/आईपीपीबी|इंडिया\s*पोस्ट\s*पेमेंट्स\s*बैंक/gu, " IPPB Cyber Security Experts ");
+  result = result.replace(/एनएचपीसी/gu, " NHPC ");
+  result = result.replace(/(?:यूपी|उत्तर\s*प्रदेश)\s*पुलिस\s*(?:एसआई|SI|एएसआई|ASI)(?:\s*(?:गोपनीय|लिपिक|लेखा))?/gu, " UP Police SI Confidential ");
+  result = result.replace(/(?:इंडियन\s*)?कोस्ट\s*गार्ड(?:\s*(?:असिस्टेंट\s*कमांडेंट|एसी))?|भारतीय\s*तटरक्षक(?:\s*सहायक\s*कमांडेंट)?/gu, " Indian Coast Guard Assistant Commandant ");
+  result = result.replace(/लद्दाख(?:\s*एलएसएसएसएसबी)?|एलएसएसएसएसबी/gu, " Ladakh LSSSSB ");
+  if (result === query && !/\b(?:NABARD|National Seeds Corporation|NSCL|Bank of Maharashtra|BOM|RCF(?:L)?|IPPB|India Post Payments Bank|NHPC|UP Police (?:SI|ASI)|UP (?:SI|ASI)|Indian Coast Guard|Coast Guard AC|ICG AC|ICG Assistant Commandant|CGCAT|Ladakh LSSSSB|LSSSSB)\b/iu.test(result)) return result;
+  return result
+    .replace(/हस्ताक्षर|सिग्नेचर/gu, ' signature ')
+    .replace(/फोटो|फ़ोटो|इमेज|चित्र/gu, ' photo ')
+    .replace(/[०-९]/gu, (digit) => String('०१२३४५६७८९'.indexOf(digit)));
+}
+
+const norm = (s: string): string => normalizeNewRecruitmentQuery(normalizeCuetPgQuery(normalizeGroupDQuery(s))).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const compact = (s: string): string => norm(s).replace(/ /g, '');
 
 type EntryKind = 'id' | 'alias' | 'name' | 'slug' | 'category';
