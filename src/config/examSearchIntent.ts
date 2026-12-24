@@ -7,7 +7,7 @@ import type { DocumentSpec, ExamPreset } from '@/types/contract';
 const EXAM_SEARCH_NAMES: Record<string, string> = {
   upsc: 'UPSC', barc_oces_dgfs_2027: 'BARC OCES/DGFS 2027', ssc: 'SSC', rrb: 'Railway RRB', rrb_group_d: 'RRB Group D / Level 1', india_post_gds: 'India Post GDS',
   banking_ibps_sbi: 'IBPS & SBI', afcat: 'AFCAT', agniveer: 'Army & Navy Agniveer',
-  crpf: 'CRPF', neet_ug: 'NEET UG', jee_main_2027: 'JEE Main 2027', nta_jee_cuet_net: 'CUET & UGC NET',
+  crpf: 'CRPF', neet_ug: 'NEET UG', jee_main_2027: 'JEE Main 2027', cuet_pg_2027: 'CUET PG 2027', nta_jee_cuet_net: 'CUET UG & UGC NET',
   gate: 'GATE 2027', ctet: 'CTET', dsssb: 'DSSSB', up_police: 'UP Police',
   delhi_police: 'Delhi Police', punjab_police: 'Punjab Police',
   bihar_police_csbc: 'Bihar Police Constable', bihar_police_bpssc: 'Bihar Police SI',

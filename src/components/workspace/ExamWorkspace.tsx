@@ -118,7 +118,7 @@ export function ExamWorkspace({
   // Stay inside both KB interpretations for verified individual notices.
   // Leave unrelated exam presets and the displayed official ranges unchanged.
   function noticeProcessingSpec(spec: DocumentSpec): DocumentSpec {
-    if (!['jee_main_2027', 'rrb_group_d'].includes(exam.id) || spec.sizeKB?.max == null) return spec;
+    if (!['jee_main_2027', 'rrb_group_d', 'cuet_pg_2027'].includes(exam.id) || spec.sizeKB?.max == null) return spec;
     return {
       ...spec,
       sizeKB: { ...spec.sizeKB, max: Math.floor(spec.sizeKB.max * 1000 / 1024) },
@@ -126,7 +126,7 @@ export function ExamWorkspace({
   }
 
   function assertNoticeOutput(docKey: string, result: ProcessedFileResult) {
-    if (!['jee_main_2027', 'barc_oces_dgfs_2027', 'rrb_group_d'].includes(exam.id)) return;
+    if (!['jee_main_2027', 'barc_oces_dgfs_2027', 'rrb_group_d', 'cuet_pg_2027'].includes(exam.id)) return;
     const spec = exam.documents[docKey];
     const range = spec.sizeKB;
     if (!range) return;

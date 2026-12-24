@@ -79,7 +79,7 @@ export function CropModal({
     }
     setProcessing(true);
     try {
-      const useConservativeBounds = ['jee_main_2027', 'barc_oces_dgfs_2027', 'rrb_group_d'].includes(examId);
+      const useConservativeBounds = ['jee_main_2027', 'barc_oces_dgfs_2027', 'rrb_group_d', 'cuet_pg_2027'].includes(examId);
       // BARC §5.1.9 requires a signature strictly above 10 KB.
       const processingMinKB = examId === 'barc_oces_dgfs_2027' && docKey === 'signature'
         ? 11 : effectiveMinKB;

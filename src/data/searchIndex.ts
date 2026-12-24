@@ -16,7 +16,17 @@ export function normalizeGroupDQuery(query: string): string {
     .replace(/फोटो|फ़ोटो|इमेज|चित्र/gu, ' photo ');
 }
 
-const norm = (s: string): string => normalizeGroupDQuery(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+/** Transliterate explicit CUET PG queries without changing other exam families. */
+export function normalizeCuetPgQuery(query: string): string {
+  if (!/(?:सी[\s-]*यू[\s-]*ई[\s-]*टी|सीयूईटी)[\s()-]*पी[\s-]*जी|\bCUET[\s()-]*PG\b/iu.test(query)) return query;
+  return query
+    .replace(/(?:सी[\s-]*यू[\s-]*ई[\s-]*टी|सीयूईटी)[\s()-]*पी[\s-]*जी/gu, ' CUET PG ')
+    .replace(/हस्ताक्षर|सिग्नेचर/gu, ' signature ')
+    .replace(/फोटो|फ़ोटो|इमेज|चित्र/gu, ' photo ')
+    .replace(/[०-९]/gu, (digit) => String('०१२३४५६७८९'.indexOf(digit)));
+}
+
+const norm = (s: string): string => normalizeCuetPgQuery(normalizeGroupDQuery(s)).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const compact = (s: string): string => norm(s).replace(/ /g, '');
 
 type EntryKind = 'id' | 'alias' | 'name' | 'slug' | 'category';
