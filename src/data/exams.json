@@ -1320,13 +1320,144 @@
             }
         },
         {
+            "id": "cuet_pg_2027",
+            "slug": "cuet-pg-2027-photo-signature-pdf",
+            "name": "CUET PG 2027",
+            "category": "nta_engineering_teaching",
+            "aliases": [
+                "CUET PG",
+                "CUET PG 2027",
+                "CUET Postgraduate",
+                "CUET PG Entrance Exam",
+                "Common University Entrance Test PG",
+                "CUET PG Entrance 2027"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph (separate upload)",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 200
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 450,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Prepare a recent colour scanned passport photo: JPG/JPEG 10–200 KB, white background, 80% face including ears and no mask. It is separate from the live capture.",
+                        "350×450 px is a suggested tool crop, not a mandatory NTA pixel count or DPI.",
+                        "पासपोर्ट फोटो अलग से तैयार करें: JPG/JPEG 10–200 KB, सफेद बैकग्राउंड, कान सहित 80% चेहरा और बिना मास्क।"
+                    ]
+                },
+                "live_photo": {
+                    "label": "Live Photograph (official NTA form)",
+                    "fileType": "none",
+                    "acceptedFormats": [],
+                    "captureMode": "live_camera",
+                    "required": true,
+                    "sizeKB": null,
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Capture your separate live photo in the NTA application using a camera or webcam. If unavailable, scan the form’s QR code with a phone or tablet.",
+                        "Use proper lighting, white background, and visible face and ears without a mask.",
+                        "लाइव फोटो NTA के आवेदन फॉर्म में लें। कैमरा न हो तो फॉर्म के QR कोड से मोबाइल या टैबलेट इस्तेमाल करें।"
+                    ]
+                },
+                "signature": {
+                    "label": "Candidate Signature (safe target)",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 15,
+                        "max": 25
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 150,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "The 2027 bulletin Step 2 and candidate upload table specify JPG/JPEG 10–50 KB. Its tutorial lists 4–30 KB; the separate scribe-signature slot also lists 4–30 KB. This tool targets 15–25 KB, inside both ranges.",
+                        "Upload a clear scan of your own signature. Suggested crop 350×150 px is not a required NTA pixel count or DPI; follow the live candidate form if it differs.",
+                        "उम्मीदवार के हस्ताक्षर की मुख्य सीमा 10–50 KB है; ट्यूटोरियल में 4–30 KB भी लिखा है। सुरक्षित लक्ष्य 15–25 KB JPG/JPEG रखें और लाइव पोर्टल की सीमा जाँचें।"
+                    ]
+                },
+                "disability_udid_certificate": {
+                    "label": "Disability / UDID Certificate (if applicable)",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 300
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Only where applicable: a legible scanned Disability or UDID certificate PDF 50–300 KB. Follow the official portal.",
+                        "लागू होने पर स्पष्ट दिव्यांगता या UDID प्रमाणपत्र PDF 50–300 KB रखें।"
+                    ]
+                },
+                "writing_limitation_certificate": {
+                    "label": "Certificate of Physical Limitation to Write (if applicable)",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 300
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Only where applicable: a legible PDF 50–300 KB of the certificate regarding physical limitation to write.",
+                        "लागू होने पर लिखने में शारीरिक कठिनाई का प्रमाणपत्र PDF 50–300 KB रखें।"
+                    ]
+                }
+            }
+        },
+        {
             "id": "nta_jee_cuet_net",
             "slug": "nta-jee-main-cuet-ugc-net-photo-signature-pdf",
-            "name": "CUET / UGC NET (NTA)",
+            "name": "CUET UG / UGC NET (NTA)",
             "category": "nta_engineering_teaching",
             "aliases": [
                 "CUET UG",
-                "CUET PG",
                 "UGC NET",
                 "CSIR NET",
                 "NTA"
@@ -1381,11 +1512,11 @@
                     "dpi": null,
                     "specialTool": null,
                     "rules": [
-                        "CUET aur UGC NET ke current portal ka minimum aur maximum check karein; is shared preset ka target 4–50 KB hai."
+                        "CUET UG aur UGC NET ke current portal ke file limits check karein; is shared preset ka target 4–50 KB hai. CUET PG 2027 has a separate exam tool."
                     ]
                 },
                 "class_10_certificate": {
-                    "label": "10th Marksheet / Certificate (CUET Mandatory)",
+                    "label": "Class 10 Marksheet / Certificate (if requested)",
                     "fileType": "pdf",
                     "acceptedFormats": [
                         "application/pdf"
@@ -1402,7 +1533,7 @@
                     "dpi": 150,
                     "specialTool": null,
                     "rules": [
-                        "CUET mein mandatory; strict 50–300 KB unlocked PDF."
+                        "Optional preparation tool: use only if the current CUET UG or UGC NET application specifically requests this document and size range. This is not a universal mandatory upload."
                     ]
                 },
                 "category_pwbd_certificate": {

@@ -1,4 +1,4 @@
-import { EXAMS, getExamById, normalizeGroupDQuery } from '@/data/searchIndex';
+import { EXAMS, getExamById, normalizeGroupDQuery, normalizeCuetPgQuery } from '@/data/searchIndex';
 import type { DocumentSpec, ExamPreset } from '@/types/contract';
 import { getExamSearchHeading, getExamSearchTitle, getExamSearchDescription, isCdsQuery, getDocumentAnchor } from '@/config/examSearchIntent';
 
@@ -332,11 +332,11 @@ export const SEO_PAGES: SeoPageConfig[] = [
     slug: 'all-government-exams',
     kind: 'directory',
     isSitelinkHub: true,
-    h1: 'All 39 Indian Exam Document Presets',
+    h1: 'All 40 Indian Exam Document Presets',
     heroSpecPill: 'Central • Banking • Defence • NTA & Teaching • Police • Patwari & Clerk • State PSC',
-    metaTitle: 'All 39 Exam Photo & Signature Sizes | ExamResizer',
+    metaTitle: 'All 40 Exam Photo & Signature Sizes | ExamResizer',
     metaDescription:
-      'Browse exact photo, signature, thumb impression and PDF upload sizes for all 39 Indian exam presets: UPSC, SSC, RRB, IBPS, AFCAT, NEET, JEE, GATE, BARC, UP Police, BPSC & more.',
+      'Browse exact photo, signature, thumb impression and PDF upload sizes for all 40 Indian exam presets: UPSC, SSC, RRB, IBPS, AFCAT, NEET, JEE, GATE, BARC, UP Police, BPSC & more.',
     rejectionReasons: [
       'Using outdated 2022–2023 blog pixel charts instead of current 2026–2027 OTR and Live Photo portal rules.',
       'Uploading scanned PDFs with owner/user passwords from DigiLocker or e-Aadhaar.',
@@ -345,7 +345,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
     faqs: [
       {
         q: 'How many government exams are included in ExamResizer?',
-        a: 'ExamResizer covers 39 major Central, Banking, Defence, NTA/Teaching, State Police, Patwari/Clerk, and State PSC portals.',
+        a: 'ExamResizer covers 40 major Central, Banking, Defence, NTA/Teaching, State Police, Patwari/Clerk, and State PSC portals.',
       },
       {
         q: 'Are my photos and Aadhaar/marksheet PDFs uploaded to any server?',
@@ -628,20 +628,59 @@ export const SEO_PAGES: SeoPageConfig[] = [
     relatedSlugs: ['neet-jee-photo-resizer', 'cuet-ugc-net-photo-resizer', 'neet-photo-resizer', 'gate-photo-resizer', 'compress-pdf-to-300kb'],
   },
   {
+    slug: 'cuet-pg-photo-signature-resizer',
+    kind: 'exam',
+    examId: 'cuet_pg_2027',
+    primaryExamId: 'cuet_pg_2027',
+    focusDocumentKey: 'photo',
+    h1: 'CUET PG 2027 Photo & Signature Resizer',
+    heroSpecPill: 'Photo 10–200 KB JPG • Live photo required • Signature 15–25 KB safe target • Applicable PDFs 50–300 KB',
+    metaTitle: 'CUET PG 2027 Photo & Signature Resizer | ExamResizer',
+    metaDescription: 'Resize CUET PG 2027 photo 10–200 KB and candidate signature to a safe 15–25 KB JPG. Separate live photo guide and applicable disability PDFs 50–300 KB.',
+    source: {
+      label: 'Official NTA CUET (PG) 2027 Information Bulletin — Step 2 (PDF pages 7–8)',
+      href: 'https://examination.nta.gov.in/uploads/CUET_PG_Information_Bulletin_db3ff863f3.pdf#page=7',
+      checked: '24 December 2026',
+    },
+    intro: 'Prepare CUET PG 2027 application images with this free, private browser image resizer. The 21 December 2026 NTA notice lists the regular submission deadline as 11 January 2027, 11:50 PM IST; check the latest official notice for any extension. The candidate’s recent passport JPG/JPEG (10–200 KB) is separate from live capture on NTA’s application. Candidate signature is 10–50 KB in Step 2 and the candidate table; a later tutorial says 4–30 KB, so this tool uses an overlap target of 15–25 KB. फोटो और हस्ताक्षर अलग से तैयार करें और लाइव फोटो NTA फॉर्म में लें।',
+    usageSteps: [
+      'Prepare a recent colour passport photo on white background, with 80% face visibility including ears and no mask. Use the 10–200 KB photo slot.',
+      'Resize your own signature to the overlap target of 15–25 KB JPG/JPEG and check legibility.',
+      'If applicable, prepare the Disability/UDID or physical limitation to write certificate in its own 50–300 KB PDF slot.',
+      'Capture the separate live photo directly on the NTA form via camera/webcam or the form’s QR mobile option. Check the current portal instructions before submission.',
+    ],
+    limitations: 'Step 2 (PDF page 7) and the candidate upload table (page 84) list 10–50 KB for candidate signatures. The tutorial (page 71) lists 4–30 KB, and the separate scribe-signature field in the table also lists 4–30 KB. The overlap target is intended for the candidate; the live official form takes precedence. The bulletin does not specify an exact mandatory photo/signature pixel size or DPI in Step 2, and it does not list a universal Class 10 PDF upload for CUET PG. This page does not capture or submit NTA’s live photo.',
+    rejectionReasons: [
+      'Replacing the required live photo with a pre-existing uploaded file.',
+      'Unclear or wrongly sized photo, non-white background, or insufficient face visibility.',
+      'Candidate signature outside the current portal’s required range or illegible signature.',
+      'Applicable disability or writing-limitation PDF outside 50–300 KB or unreadable.',
+    ],
+    faqs: [
+      { q: 'What is the CUET PG 2027 photo size?', a: 'The scanned passport JPG/JPEG should be 10–200 KB, colour, white background, 80% face visible including ears, without a mask. A separate live photo is also required on the NTA application form.' },
+      { q: 'Is CUET PG 2027 signature size 10–50 KB or 4–30 KB?', a: 'The main instructions and candidate upload table say 10–50 KB; the tutorial says 4–30 KB. A 15–25 KB JPG/JPEG is inside both ranges. Follow the specific live candidate form if it differs.' },
+      { q: 'Can I use a phone for the CUET PG live photo?', a: 'Yes. The official form can use a webcam or camera; if unavailable, its QR code can be scanned with a mobile or tablet. This resizer only prepares the separate upload.' },
+      { q: 'Is a Class 10 marksheet PDF universally required for CUET PG?', a: 'The 2027 Step 2 upload instructions do not specify a universal Class 10 PDF. They specify applicable Disability/UDID and physical limitation to write certificates at 50–300 KB. Check your own live application for applicable documents.' },
+      { q: 'CUET PG 2027 में फोटो और हस्ताक्षर का आकार क्या है?', a: 'पासपोर्ट फोटो 10–200 KB JPG/JPEG और हस्ताक्षर का सुरक्षित लक्ष्य 15–25 KB JPG/JPEG है। NTA फॉर्म में अलग से लाइव फोटो लें। लागू होने पर दिव्यांगता/UDID या लिखने की कठिनाई का प्रमाणपत्र PDF 50–300 KB रखें।' },
+    ],
+    relatedSlugs: ['cuet-ugc-net-photo-resizer', 'jee-main-photo-resizer', 'neet-photo-resizer', 'gate-photo-resizer', 'all-government-exams', 'compress-pdf-to-300kb'],
+  },
+  {
     slug: 'cuet-ugc-net-photo-resizer',
     kind: 'exam',
     examId: 'nta_jee_cuet_net',
     primaryExamId: 'nta_jee_cuet_net',
     focusDocumentKey: 'photo',
-    h1: 'CUET & UGC NET Photo Resizer (NTA)',
+    h1: 'CUET UG & UGC NET Photo Resizer (NTA)',
     heroSpecPill: 'Photo: 10–200 KB • Sign: 4–50 KB preset • Certificates: 50–300 KB PDF',
-    metaTitle: 'CUET & UGC NET Photo & Signature Resizer (NTA)',
+    metaTitle: 'CUET UG & UGC NET Photo & Signature Resizer (NTA)',
     metaDescription:
-      'Resize CUET UG/PG and UGC NET photos (10–200 KB), signatures (4–50 KB preset) and Category/PwBD PDFs (50–300 KB) cleanly in browser.',
+      'Resize CUET UG and UGC NET photos (10–200 KB), signatures (4–50 KB preset) and Category/PwBD PDFs (50–300 KB) cleanly in browser.',
+    intro: 'This is a shared CUET UG / UGC NET preparation tool, not the verified CUET PG 2027 preset. Check each exam’s current official requirements: Class 10 PDFs and other optional supporting files are not universally mandatory.',
     rejectionReasons: [
       'Spectacles causing flash glare over the eyes in NTA photo screening.',
-      'Signature outside the size limit for your specific CUET or UGC NET application.',
-      'Class 10th or EWS/OBC-NCL PDF exceeding 300 KB or falling under 50 KB.',
+      'Signature outside the size limit for your specific CUET UG or UGC NET application.',
+      'Preparing an optional certificate not requested by your current exam or using the wrong file-size limit.',
     ],
     faqs: [
       {
@@ -649,8 +688,8 @@ export const SEO_PAGES: SeoPageConfig[] = [
         a: 'Only if you use glasses regularly and there is zero flash glare hiding your eyes. Removing glasses during capture is safest.',
       },
       {
-        q: 'What suggested crop is used for CUET photos?',
-        a: '350×450 px (3.5×4.5 cm ratio) between 10 KB and 200 KB on a plain white background.',
+        q: 'What suggested crop is used for CUET UG photos?',
+        a: 'This shared tool suggests a 350×450 px crop and 10–200 KB; confirm your specific CUET UG or UGC NET notice.',
       },
       {
         q: 'What signature range does this shared preset use?',
@@ -658,6 +697,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
       },
     ],
     relatedSlugs: [
+      'cuet-pg-photo-signature-resizer',
       'neet-jee-photo-resizer',
       'jee-main-photo-resizer',
       'neet-photo-resizer',
@@ -1277,7 +1317,7 @@ for (const exam of EXAMS) {
   const slug = PRIMARY_EXAM_SLUG_MAP.get(exam.id);
   const page = SEO_PAGES.find((candidate) => candidate.slug === slug);
   if (!page) throw new Error(`Missing canonical SEO page for ${exam.id}`);
-  if (!['jee_main_2027', 'barc_oces_dgfs_2027', 'rrb_group_d'].includes(exam.id)) {
+  if (!['jee_main_2027', 'barc_oces_dgfs_2027', 'rrb_group_d', 'cuet_pg_2027'].includes(exam.id)) {
     page.h1 = getExamSearchHeading(exam);
     page.metaTitle = getExamSearchTitle(exam);
     page.metaDescription = getExamSearchDescription(exam);
@@ -1337,7 +1377,7 @@ export function getExamSearchHref(examId: string, query: string): string {
   const href = isCds ? '/cds-photo-signature-resizer' : getCanonicalPathForExam(examId);
   const exam = getExamById(examId);
   if (!exam) return href;
-  const intentQuery = examId === 'rrb_group_d' ? normalizeGroupDQuery(query) : query;
+  const intentQuery = examId === 'rrb_group_d' ? normalizeGroupDQuery(query) : examId === 'cuet_pg_2027' ? normalizeCuetPgQuery(query) : query;
   const signature = /\b(sign|signature)\b/i.test(intentQuery);
   const photo = /\b(photo|photograph|image|postcard)\b/i.test(intentQuery);
   if (signature && photo) return href;

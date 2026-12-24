@@ -1,4 +1,4 @@
-// Run after npm run build. Verifies 39 canonical presets, the CDS guide,
+// Run after npm run build. Verifies 40 canonical presets, the CDS guide,
 // rendered metadata, indexable sitemap URLs and actual jump targets.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -26,7 +26,7 @@ const sitemap = fs.readFileSync(path.join(root, '.next/server/app/sitemap.xml.bo
 const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]));
 const site = 'https://examresizer.online';
 
-assert.equal(EXAMS.length, 39);
+assert.equal(EXAMS.length, 40);
 const canonicalExams = new Set();
 for (const exam of EXAMS) {
   const slug = getPrimaryRootSlugForExam(exam.id);
@@ -61,6 +61,31 @@ for (const exam of EXAMS) {
 assert.match(getSeoPageBySlug('up-police-signature-resizer').metaDescription, /30–50 KB/);
 assert.doesNotMatch(getSeoPageBySlug('up-police-signature-resizer').metaDescription, /5–20 KB/);
 assert.equal(getSeoPageBySlug('cds-photo-signature-resizer').source.checked, '15 December 2026');
+const pg = EXAMS.find(exam => exam.id === 'cuet_pg_2027');
+const pgPage = getSeoPageBySlug('cuet-pg-photo-signature-resizer');
+assert.equal(pgPage.examId, pg.id);
+assert.deepEqual(pg.documents.photo.sizeKB, { min: 10, max: 200 });
+assert.deepEqual(pg.documents.signature.sizeKB, { min: 15, max: 25 });
+assert.equal(pg.documents.live_photo.captureMode, 'live_camera');
+assert.equal(pg.documents.live_photo.required, true);
+assert.equal(pg.documents.photo.dpi, null);
+assert.equal(pg.documents.signature.dpi, null);
+assert.equal(pg.documents.class_10_certificate, undefined);
+for (const key of ['disability_udid_certificate', 'writing_limitation_certificate']) {
+  assert.equal(pg.documents[key].required, false);
+  assert.deepEqual(pg.documents[key].sizeKB, { min: 50, max: 300 });
+}
+const pgHtml = fs.readFileSync(path.join(root, '.next/server/app/cuet-pg-photo-signature-resizer.html'), 'utf8');
+assert.match(pgHtml, /id="exam-doc-live_photo"/);
+assert.match(pgHtml, /15–25 KB/);
+assert.match(pgHtml, /10–50 KB/);
+assert.match(pgHtml, /4–30 KB/);
+assert.match(pgHtml, /फोटो/);
+assert.doesNotMatch(pgHtml, /id="exam-doc-class_10_certificate"/);
+assert.match(pgHtml, /CUET_PG_Information_Bulletin_db3ff863f3.pdf/);
+const sharedHtml = fs.readFileSync(path.join(root, '.next/server/app/cuet-ugc-net-photo-resizer.html'), 'utf8');
+assert.doesNotMatch(sharedHtml, /CUET Mandatory/);
+assert.ok(sharedHtml.includes('/cuet-pg-photo-signature-resizer'));
 const groupD = EXAMS.find(exam => exam.id === 'rrb_group_d');
 const sharedRrb = EXAMS.find(exam => exam.id === 'rrb');
 assert.equal(getSeoPageBySlug('rrb-group-d-photo-signature-resizer').examId, groupD.id);
@@ -130,6 +155,13 @@ assert.ok(sitemapUrls.has(site + '/' + cds.slug));
 for (const [query, examId, suffix] of [
   ['CDS signature resizer', 'upsc', '/cds-photo-signature-resizer#exam-doc-signature'],
   ['CDS photo resize', 'upsc', '/cds-photo-signature-resizer#exam-doc-photo'],
+  ['CUET PG 2027 photo resizer', 'cuet_pg_2027', '/cuet-pg-photo-signature-resizer#exam-doc-photo'],
+  ['CUET PG image resize', 'cuet_pg_2027', '/cuet-pg-photo-signature-resizer#exam-doc-photo'],
+  ['CUET PG signature resizer', 'cuet_pg_2027', '/cuet-pg-photo-signature-resizer#exam-doc-signature'],
+  ['सीयूईटी पीजी हस्ताक्षर रीसाइज़र', 'cuet_pg_2027', '/cuet-pg-photo-signature-resizer#exam-doc-signature'],
+  ['CUET PG २०२७ फोटो रीसाइज़र', 'cuet_pg_2027', '/cuet-pg-photo-signature-resizer#exam-doc-photo'],
+  ['CUET UG signature resizer', 'nta_jee_cuet_net', '/cuet-ugc-net-photo-resizer#exam-doc-signature'],
+  ['UGC NET photo resizer', 'nta_jee_cuet_net', '/cuet-ugc-net-photo-resizer#exam-doc-photo'],
   ['RRB Group D image resize', 'rrb_group_d', '/rrb-group-d-photo-signature-resizer#exam-doc-photo'],
   ['Railway Group D signature resizer', 'rrb_group_d', '/rrb-group-d-photo-signature-resizer#exam-doc-signature'],
   ['रेलवे ग्रुप डी हस्ताक्षर रीसाइज़र', 'rrb_group_d', '/rrb-group-d-photo-signature-resizer#exam-doc-signature'],
@@ -171,7 +203,7 @@ for (const slug of canonicalExams) {
 }
 assert.ok(home.includes('href="/cds-photo-signature-resizer"'));
 assert.ok(directory.includes('href="/cds-photo-signature-resizer"'));
-for (const slug of ['barc-photo-signature-resizer', 'cds-photo-signature-resizer', 'up-police-signature-resizer', 'jee-main-photo-resizer', 'rrb-group-d-photo-signature-resizer']) {
+for (const slug of ['barc-photo-signature-resizer', 'cds-photo-signature-resizer', 'up-police-signature-resizer', 'jee-main-photo-resizer', 'rrb-group-d-photo-signature-resizer', 'cuet-pg-photo-signature-resizer']) {
   assert.ok(home.includes('href="/' + slug + '"'));
   assert.ok(directory.includes('href="/' + slug + '"'));
 }
@@ -189,5 +221,5 @@ for (const url of sitemapUrls) {
   assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/i, url);
 }
 const canonicalExamPages = SEO_PAGES.filter(page => page.kind === 'exam' && getCanonicalSlugForPage(page) === page.slug);
-assert.equal(canonicalExamPages.length, 40, 'avoid duplicate photo/signature doorway pages');
+assert.equal(canonicalExamPages.length, 41, 'avoid duplicate photo/signature doorway pages');
 console.log(`SEO checks passed: ${canonicalExams.size} canonical preset pages + CDS guide, ${sitemapUrls.size} sitemap URLs, real rendered shortcut links, updated search-intent routes.`);
