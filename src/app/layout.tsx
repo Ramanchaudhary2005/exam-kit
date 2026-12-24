@@ -90,6 +90,7 @@ export default function RootLayout({
   const analyticsSafePaths = [
     '/',
     '/about',
+    '/reviews',
     '/contact-us',
     '/privacy-policy',
     '/terms-and-conditions',

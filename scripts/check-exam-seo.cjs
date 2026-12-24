@@ -310,7 +310,15 @@ assert.ok(home.includes('href="/tools/pdf-compress"'));
 // catches inherited homepage canonicals on About/Contact/policy pages.
 for (const url of sitemapUrls) {
   const pathname = new URL(url).pathname.replace(/^\//, '');
-  const html = fs.readFileSync(path.join(root, '.next/server/app', (pathname || 'index') + '.html'), 'utf8');
+  const htmlPath = path.join(root, '.next/server/app', (pathname || 'index') + '.html');
+  // Reviews are dynamic so real ratings can be served without rebuilding.
+  if (pathname === 'reviews' && !process.env.REVIEW_TEST_BASE_URL) {
+    console.log('Review canonical is checked separately against the running app.');
+    continue;
+  }
+  const html = pathname === 'reviews'
+    ? require('node:child_process').execFileSync('curl', ['-fsS', process.env.REVIEW_TEST_BASE_URL + '/reviews'], { encoding: 'utf8' })
+    : fs.readFileSync(htmlPath, 'utf8');
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   assert.ok(canonical, url);
   assert.equal(canonical.replace(/\/$/, ''), url.replace(/\/$/, ''), url);

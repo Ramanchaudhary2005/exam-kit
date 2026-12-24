@@ -10,6 +10,7 @@ const SITELINK_HUBS = [
   { href: '/banking-exam-resizer', label: 'Banking Exam Resizer' },
   { href: '/all-government-exams', label: 'All Government Exams' },
   { href: '/tools/image-resizer', label: 'Image Resizer' },
+  { href: '/reviews', label: 'User Reviews' },
   { href: '/about', label: 'About Us' },
   { href: '/contact-us', label: 'Contact Us' },
   { href: '/privacy-policy', label: 'Privacy Policy' },
@@ -40,7 +41,7 @@ export function Footer() {
           <span className="inline-flex items-center gap-1.5">
             <Lock className="w-3.5 h-3.5 text-[#1A73E8] shrink-0" />
             <span>
-              ExamResizer — 100% Private in Browser. Cross-check the latest official exam notification before final upload.
+              ExamResizer — Files processed privately in your browser. Cross-check the latest official exam notification before final upload.
             </span>
           </span>
         </div>

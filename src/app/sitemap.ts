@@ -12,6 +12,7 @@ const TOOL_PATHS = [
 
 const POLICY_PATHS = [
   '/about',
+  '/reviews',
   '/contact-us',
   '/privacy-policy',
   '/terms-and-conditions',

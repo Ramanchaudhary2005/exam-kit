@@ -1,3 +1,4 @@
+import { ReviewsPanel } from '@/components/reviews/ReviewsPanel';
 import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
 import { ExamSearchBar } from '@/components/home/ExamSearchBar';
@@ -135,6 +136,7 @@ export default function HomePage() {
           <ToolModeTabs />
           <Link href="/compress-image-to-20kb" className="inline-block mt-3 text-xs text-[#1A73E8] hover:underline">Compress image to 20 KB</Link>
         </section>
+        <ReviewsPanel />
       </div>
     </div>
     </>

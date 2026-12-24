@@ -1,3 +1,4 @@
+import { ReviewForm } from '@/components/reviews/ReviewForm';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -177,6 +178,7 @@ export default async function SeoLandingPage({ params }: PageProps) {
 
       {/* Below-the-Fold SEO: Spec Table, Rejection Reasons, FAQ Accordion & Related Links */}
       <SeoBelowFold page={page} exams={examsForTable} />
+      {page.kind !== 'directory' && <section id="review-form" className="mx-auto w-full max-w-3xl px-4 sm:px-6 pb-8 scroll-mt-24"><div className="rounded-xl border border-gray-200 p-4"><ReviewForm /><Link href="/reviews" className="inline-block mt-3 text-sm text-blue-700 underline">Read user reviews</Link></div></section>}
     </div>
   );
 }

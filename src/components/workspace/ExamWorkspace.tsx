@@ -344,6 +344,8 @@ export function ExamWorkspace({
     });
   }
 
+  const [downloaded, setDownloaded] = useState(false);
+
   async function handleDownloadZip() {
     if (readyResults.length === 0) return;
     setZipping(true);
@@ -357,6 +359,7 @@ export function ExamWorkspace({
       a.click();
       a.remove();
       trackEvent('file_downloaded', { tool_name: 'exam-workspace', exam_id: exam.id });
+      setDownloaded(true);
       setTimeout(() => URL.revokeObjectURL(zipRes.url), 1000);
     } catch (err) {
       setToastWarning(err instanceof Error ? err.message : 'ZIP export failed.');
@@ -386,7 +389,7 @@ export function ExamWorkspace({
           setKbVariants((prev) => ({ ...prev, [docKey]: variant }))
         }
         onFileSelected={(file) => void handleFileSelected(docKey, file)}
-        onDownload={() => trackEvent('file_downloaded', { tool_name: 'exam-workspace', exam_id: exam.id })}
+        onDownload={() => { trackEvent('file_downloaded', { tool_name: 'exam-workspace', exam_id: exam.id }); setDownloaded(true); }}
         onTrySampleSignature={() => void handleTrySampleSignature(docKey)}
         onRetryWithPassword={(pwd) => {
           const f = sourceFiles[docKey];
@@ -450,6 +453,8 @@ export function ExamWorkspace({
           {renderCard(focusedEntry[0], true)}
         </div>
       )}
+
+      {downloaded && <div className="max-w-3xl w-full mx-auto px-4 sm:px-6 pt-3"><a href="#review-form" className="block text-sm border border-blue-200 rounded-xl bg-blue-50 p-3 text-blue-800 text-center font-medium">How was your download? Leave an optional review ★</a></div>}
 
       {/* Remaining Document Slots */}
       {remainingEntries.length > 0 && (

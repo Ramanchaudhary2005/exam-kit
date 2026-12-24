@@ -12,7 +12,7 @@ export default function PrivacyPolicyPage() {
       <header className="space-y-3">
         <p className="text-sm font-medium text-[#1A73E8]">Your information</p>
         <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1F2937]">Privacy Policy</h1>
-        <p className="text-sm text-[#6B7280]">Last updated: December 9, 2026</p>
+        <p className="text-sm text-[#6B7280]">Last updated: December 25, 2026</p>
       </header>
 
       <div className="space-y-7 leading-7 text-[#4B5563]">
@@ -33,6 +33,11 @@ export default function PrivacyPolicyPage() {
           </p>
         </section>
 
+        <section className="space-y-2">
+          <h2 className="text-xl font-semibold text-[#1F2937]">Optional public user reviews</h2>
+          <p>When you submit a review, your rating, optional nickname and comment, tool name, and submission date are stored in our Supabase database and displayed publicly. Do not include contact information, identifiers or sensitive information. We may hide spam, abuse or personal information irrespective of rating. You can request removal through our contact email.</p>
+          <p>To reduce repeated submissions, the server uses a keyed, day-specific hash of the network address; it does not save the raw address in the review database. Expired rate-limit entries are removed on subsequent submissions. Files, filenames and document contents are never included with reviews.</p>
+        </section>
         <section className="space-y-2">
           <h2 className="text-xl font-semibold text-[#1F2937]">Website delivery and technical data</h2>
           <p>

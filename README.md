@@ -131,3 +131,6 @@ npm run start
 - `npm run typecheck` — Run `tsc --noEmit`
 - `npm run build` — Build production bundle and pre-render all 57 static routes (`/`, `/[slug]`, `/exam/[slug]`, `/tools/*`, `/sitemap.xml`, `/robots.txt`, `/icon.svg`)
 - `npm run lint` — Run Next.js ESLint checks
+
+### Public reviews
+Reviews use a separate Supabase Postgres database. Apply `supabase/reviews.sql`, then set server-only `REVIEWS_SUPABASE_URL` and `REVIEWS_SUPABASE_KEY` (a secret API key) on the production deployment. Never use a NEXT_PUBLIC_ prefix. Preview builds without credentials must not accept submissions. The public reviews page displays real ratings only; rich-result markup is absent before the first rating. The API limits submissions per daily pseudonymous network hash. In the Supabase Table Editor, set `visible=false` for spam, abuse or personal data regardless of rating; do not remove reviews simply for being negative. For a requested deletion, identify the corresponding review, then remove it. The document processing engine does not transmit selected files or filenames with reviews. No review count is seeded.
