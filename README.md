@@ -8,7 +8,7 @@ All image cropping, JPEG binary-search KB fitting, JFIF DPI header patching, HEI
 
 ## Key Features
 
-- **40 Indian Exam Presets** (`src/data/exams.json`, schema `v2.0.0`) across 7 categories:
+- **49 Indian Exam Presets** (`src/data/exams.json`, schema `v2.0.0`) across 7 categories:
   - **Central:** UPSC (CSE, NDA, CDS, CAPF), SSC (CGL, CHSL, MTS, GD, CPO, Steno), Railway RRB, India Post GDS
   - **Banking:** IBPS / SBI / RBI / LIC / NIACL
   - **Defence:** AFCAT (01/2027), Army/Navy Agniveer, CRPF
@@ -55,7 +55,7 @@ exam-kit/
 │   ├── types/
 │   │   └── contract.ts              # Shared locked TypeScript contract
 │   ├── data/
-│   │   ├── exams.json               # 40 exam presets + pdfGlobalRules (v2.0.0)
+│   │   ├── exams.json               # 49 exam presets + pdfGlobalRules (v2.0.0)
 │   │   └── searchIndex.ts           # Fuzzy search, alias resolver & category grouping
 │   ├── engine/
 │   │   ├── index.ts                 # Barrel export for all engine functions

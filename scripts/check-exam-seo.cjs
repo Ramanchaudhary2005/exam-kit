@@ -1,4 +1,4 @@
-// Run after npm run build. Verifies 40 canonical presets, the CDS guide,
+// Run after npm run build. Verifies 49 canonical presets, the CDS guide,
 // rendered metadata, indexable sitemap URLs and actual jump targets.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -26,7 +26,7 @@ const sitemap = fs.readFileSync(path.join(root, '.next/server/app/sitemap.xml.bo
 const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]));
 const site = 'https://examresizer.online';
 
-assert.equal(EXAMS.length, 40);
+assert.equal(EXAMS.length, 49);
 const canonicalExams = new Set();
 for (const exam of EXAMS) {
   const slug = getPrimaryRootSlugForExam(exam.id);
@@ -61,6 +61,15 @@ for (const exam of EXAMS) {
 assert.match(getSeoPageBySlug('up-police-signature-resizer').metaDescription, /30–50 KB/);
 assert.doesNotMatch(getSeoPageBySlug('up-police-signature-resizer').metaDescription, /5–20 KB/);
 assert.equal(getSeoPageBySlug('cds-photo-signature-resizer').source.checked, '15 December 2026');
+
+// Verify new recruitment slots and respective canonical sources, not shared banking assumptions.
+for (const [id, expected] of [["nabard_grade_a", {"photo": {"min": 20, "max": 50}, "live_photo": null, "signature": {"min": 10, "max": 20}, "left_thumb": {"min": 20, "max": 50}, "handwritten_declaration": {"min": 50, "max": 100}}], ["nscl_recruitment", {"photo": {"min": 20, "max": 50}, "live_photo": null, "signature": {"min": 10, "max": 20}, "left_thumb": {"min": 20, "max": 50}, "handwritten_declaration": {"min": 50, "max": 100}, "supporting_documents_pdf": {"max": 500}}], ["bank_of_maharashtra_go", {"photo": {"min": 20, "max": 50}, "live_photo": null, "signature": {"min": 10, "max": 20}, "left_thumb": {"min": 20, "max": 50}, "handwritten_declaration": {"min": 50, "max": 100}}], ["rcf_recruitment", {"photo": {"min": 20, "max": 50}, "live_photo": null, "signature": {"min": 10, "max": 20}, "left_thumb": {"min": 20, "max": 50}, "handwritten_declaration": {"min": 50, "max": 100}, "supporting_documents_pdf": {"max": 500}}], ["ippb_cyber_security", {"photo": {"min": 20, "max": 50}, "live_photo": null, "signature": {"min": 10, "max": 20}, "left_thumb": {"min": 20, "max": 50}, "handwritten_declaration": {"min": 50, "max": 100}, "supporting_documents_pdf": {"max": 500}}], ["nhpc_recruitment", {"photo": {"max": 49}, "signature": {"max": 24}, "certificates_pdf": {"min": 100, "max": 400}}], ["up_police_si_asi", {"photo": null, "signature": {"min": 30, "max": 50}}], ["icg_ac_2028", {"photo": {"min": 100, "max": 200}, "live_photo": null, "signature": {"min": 80, "max": 150}}], ["ladakh_lssssb", {"photo": {"min": 5, "max": 1000}, "signature": {"min": 3, "max": 1000}}]]) {
+  const exam = EXAMS.find(e => e.id === id);
+  for (const [key, range] of Object.entries(expected)) assert.deepEqual(exam.documents[key].sizeKB, range);
+  const page = getSeoPageBySlug(getPrimaryRootSlugForExam(id));
+  assert.equal(page.source.checked, '24 December 2026');
+  if (exam.documents.live_photo) assert.equal(exam.documents.live_photo.captureMode, 'live_camera');
+}
 const pg = EXAMS.find(exam => exam.id === 'cuet_pg_2027');
 const pgPage = getSeoPageBySlug('cuet-pg-photo-signature-resizer');
 assert.equal(pgPage.examId, pg.id);
@@ -153,6 +162,93 @@ assert.ok(cdsHtml.indexOf('id="exam-doc-signature"') < cdsHtml.indexOf('id="exam
 assert.ok(sitemapUrls.has(site + '/' + cds.slug));
 
 for (const [query, examId, suffix] of [
+  ["नाबार्ड ग्रेड ए हस्ताक्षर रीसाइज़र", "nabard_grade_a", "/nabard-grade-a-photo-signature-resizer#exam-doc-signature"],
+  ["राष्ट्रीय बीज निगम हस्ताक्षर रीसाइज़र", "nscl_recruitment", "/national-seeds-corporation-photo-signature-resizer#exam-doc-signature"],
+  ["बैंक ऑफ महाराष्ट्र हस्ताक्षर रीसाइज़र", "bank_of_maharashtra_go", "/bank-of-maharashtra-photo-signature-resizer#exam-doc-signature"],
+  ["आरसीएफ हस्ताक्षर रीसाइज़र", "rcf_recruitment", "/rcf-photo-signature-resizer#exam-doc-signature"],
+  ["आईपीपीबी हस्ताक्षर रीसाइज़र", "ippb_cyber_security", "/ippb-photo-signature-resizer#exam-doc-signature"],
+  ["एनएचपीसी हस्ताक्षर रीसाइज़र", "nhpc_recruitment", "/nhpc-photo-signature-resizer#exam-doc-signature"],
+  ["यूपी पुलिस एएसआई लिपिक हस्ताक्षर रीसाइज़र", "up_police_si_asi", "/up-police-si-asi-signature-resizer#exam-doc-signature"],
+  ["इंडियन कोस्ट गार्ड असिस्टेंट कमांडेंट हस्ताक्षर रीसाइज़र", "icg_ac_2028", "/coast-guard-ac-photo-signature-resizer#exam-doc-signature"],
+  ["लद्दाख हस्ताक्षर रीसाइज़र", "ladakh_lssssb", "/ladakh-lssssb-photo-signature-resizer#exam-doc-signature"],
+
+  ["NABARD Grade A signature resizer", "nabard_grade_a", "/nabard-grade-a-photo-signature-resizer#exam-doc-signature"],
+  ["NABARD Grade A image resize", "nabard_grade_a", "/nabard-grade-a-photo-signature-resizer#exam-doc-photo"],
+  ["NABARD image resize", "nabard_grade_a", "/nabard-grade-a-photo-signature-resizer#exam-doc-photo"],
+  ["NABARD Grade A 2026 image resize", "nabard_grade_a", "/nabard-grade-a-photo-signature-resizer#exam-doc-photo"],
+  ["NABARD Assistant Manager image resize", "nabard_grade_a", "/nabard-grade-a-photo-signature-resizer#exam-doc-photo"],
+  ["NABARD Grade A 2027 image resize", "nabard_grade_a", "/nabard-grade-a-photo-signature-resizer#exam-doc-photo"],
+  ["National Seeds Corporation signature resizer", "nscl_recruitment", "/national-seeds-corporation-photo-signature-resizer#exam-doc-signature"],
+  ["National Seeds Corporation image resize", "nscl_recruitment", "/national-seeds-corporation-photo-signature-resizer#exam-doc-photo"],
+  ["NSCL image resize", "nscl_recruitment", "/national-seeds-corporation-photo-signature-resizer#exam-doc-photo"],
+  ["NSC Recruitment image resize", "nscl_recruitment", "/national-seeds-corporation-photo-signature-resizer#exam-doc-photo"],
+  ["National Seeds Corporation Recruitment 2026 image resize", "nscl_recruitment", "/national-seeds-corporation-photo-signature-resizer#exam-doc-photo"],
+  ["NSCL Recruitment 2026 image resize", "nscl_recruitment", "/national-seeds-corporation-photo-signature-resizer#exam-doc-photo"],
+  ["NSC 2026 image resize", "nscl_recruitment", "/national-seeds-corporation-photo-signature-resizer#exam-doc-photo"],
+  ["RECTT/2/NSC/2026 image resize", "nscl_recruitment", "/national-seeds-corporation-photo-signature-resizer#exam-doc-photo"],
+  ["Bank of Maharashtra signature resizer", "bank_of_maharashtra_go", "/bank-of-maharashtra-photo-signature-resizer#exam-doc-signature"],
+  ["Bank of Maharashtra image resize", "bank_of_maharashtra_go", "/bank-of-maharashtra-photo-signature-resizer#exam-doc-photo"],
+  ["Bank of Maharashtra Generalist Officer image resize", "bank_of_maharashtra_go", "/bank-of-maharashtra-photo-signature-resizer#exam-doc-photo"],
+  ["Bank of Maharashtra Scale II image resize", "bank_of_maharashtra_go", "/bank-of-maharashtra-photo-signature-resizer#exam-doc-photo"],
+  ["BOM Generalist Officer image resize", "bank_of_maharashtra_go", "/bank-of-maharashtra-photo-signature-resizer#exam-doc-photo"],
+  ["BOM Scale II image resize", "bank_of_maharashtra_go", "/bank-of-maharashtra-photo-signature-resizer#exam-doc-photo"],
+  ["Bank of Maharashtra Recruitment 2026 image resize", "bank_of_maharashtra_go", "/bank-of-maharashtra-photo-signature-resizer#exam-doc-photo"],
+  ["RCF Recruitment signature resizer", "rcf_recruitment", "/rcf-photo-signature-resizer#exam-doc-signature"],
+  ["RCF Recruitment image resize", "rcf_recruitment", "/rcf-photo-signature-resizer#exam-doc-photo"],
+  ["RCF image resize", "rcf_recruitment", "/rcf-photo-signature-resizer#exam-doc-photo"],
+  ["RCFL image resize", "rcf_recruitment", "/rcf-photo-signature-resizer#exam-doc-photo"],
+  ["RCF Operator Chemical Trainee image resize", "rcf_recruitment", "/rcf-photo-signature-resizer#exam-doc-photo"],
+  ["RCFL Operator image resize", "rcf_recruitment", "/rcf-photo-signature-resizer#exam-doc-photo"],
+  ["Rashtriya Chemicals and Fertilizers image resize", "rcf_recruitment", "/rcf-photo-signature-resizer#exam-doc-photo"],
+  ["RCF Various Posts image resize", "rcf_recruitment", "/rcf-photo-signature-resizer#exam-doc-photo"],
+  ["RCF Recruitment 2026 image resize", "rcf_recruitment", "/rcf-photo-signature-resizer#exam-doc-photo"],
+  ["IPPB Cyber Security Experts signature resizer", "ippb_cyber_security", "/ippb-photo-signature-resizer#exam-doc-signature"],
+  ["IPPB Cyber Security Experts image resize", "ippb_cyber_security", "/ippb-photo-signature-resizer#exam-doc-photo"],
+  ["IPPB image resize", "ippb_cyber_security", "/ippb-photo-signature-resizer#exam-doc-photo"],
+  ["India Post Payments Bank image resize", "ippb_cyber_security", "/ippb-photo-signature-resizer#exam-doc-photo"],
+  ["IPPB Recruitment image resize", "ippb_cyber_security", "/ippb-photo-signature-resizer#exam-doc-photo"],
+  ["IPPB Cyber Security image resize", "ippb_cyber_security", "/ippb-photo-signature-resizer#exam-doc-photo"],
+  ["IPPB Recruitment 2026 image resize", "ippb_cyber_security", "/ippb-photo-signature-resizer#exam-doc-photo"],
+  ["NHPC signature resizer", "nhpc_recruitment", "/nhpc-photo-signature-resizer#exam-doc-signature"],
+  ["NHPC image resize", "nhpc_recruitment", "/nhpc-photo-signature-resizer#exam-doc-photo"],
+  ["NHPC Recruitment image resize", "nhpc_recruitment", "/nhpc-photo-signature-resizer#exam-doc-photo"],
+  ["NHPC 2026 image resize", "nhpc_recruitment", "/nhpc-photo-signature-resizer#exam-doc-photo"],
+  ["NHPC Trainee Engineer image resize", "nhpc_recruitment", "/nhpc-photo-signature-resizer#exam-doc-photo"],
+  ["NHPC Trainee Officer image resize", "nhpc_recruitment", "/nhpc-photo-signature-resizer#exam-doc-photo"],
+  ["NHPC GATE image resize", "nhpc_recruitment", "/nhpc-photo-signature-resizer#exam-doc-photo"],
+  ["NHPC Recruitment 2027 image resize", "nhpc_recruitment", "/nhpc-photo-signature-resizer#exam-doc-photo"],
+  ["UP Police SI Confidential signature resizer", "up_police_si_asi", "/up-police-si-asi-signature-resizer#exam-doc-signature"],
+  ["UP Police SI Confidential image resize", "up_police_si_asi", "/up-police-si-asi-signature-resizer#exam-doc-photo"],
+  ["UP Police SI image resize", "up_police_si_asi", "/up-police-si-asi-signature-resizer#exam-doc-photo"],
+  ["UP SI image resize", "up_police_si_asi", "/up-police-si-asi-signature-resizer#exam-doc-photo"],
+  ["UP Police ASI image resize", "up_police_si_asi", "/up-police-si-asi-signature-resizer#exam-doc-photo"],
+  ["UP Police ASI Clerk image resize", "up_police_si_asi", "/up-police-si-asi-signature-resizer#exam-doc-photo"],
+  ["UP Police ASI Accounts image resize", "up_police_si_asi", "/up-police-si-asi-signature-resizer#exam-doc-photo"],
+  ["UP Police Confidential SI image resize", "up_police_si_asi", "/up-police-si-asi-signature-resizer#exam-doc-photo"],
+  ["UP Police SI ASI image resize", "up_police_si_asi", "/up-police-si-asi-signature-resizer#exam-doc-photo"],
+  ["UP SI Confidential image resize", "up_police_si_asi", "/up-police-si-asi-signature-resizer#exam-doc-photo"],
+  ["UP ASI Clerk image resize", "up_police_si_asi", "/up-police-si-asi-signature-resizer#exam-doc-photo"],
+  ["UP ASI Accounts image resize", "up_police_si_asi", "/up-police-si-asi-signature-resizer#exam-doc-photo"],
+  ["UP Police SI 2026 image resize", "up_police_si_asi", "/up-police-si-asi-signature-resizer#exam-doc-photo"],
+  ["UP Police ASI 2026 image resize", "up_police_si_asi", "/up-police-si-asi-signature-resizer#exam-doc-photo"],
+  ["Indian Coast Guard Assistant Commandant signature resizer", "icg_ac_2028", "/coast-guard-ac-photo-signature-resizer#exam-doc-signature"],
+  ["Indian Coast Guard Assistant Commandant image resize", "icg_ac_2028", "/coast-guard-ac-photo-signature-resizer#exam-doc-photo"],
+  ["Coast Guard AC image resize", "icg_ac_2028", "/coast-guard-ac-photo-signature-resizer#exam-doc-photo"],
+  ["ICG AC image resize", "icg_ac_2028", "/coast-guard-ac-photo-signature-resizer#exam-doc-photo"],
+  ["ICG Assistant Commandant image resize", "icg_ac_2028", "/coast-guard-ac-photo-signature-resizer#exam-doc-photo"],
+  ["Coast Guard Assistant Commandant 2028 image resize", "icg_ac_2028", "/coast-guard-ac-photo-signature-resizer#exam-doc-photo"],
+  ["ICG AC 2028 image resize", "icg_ac_2028", "/coast-guard-ac-photo-signature-resizer#exam-doc-photo"],
+  ["CGCAT 2028 image resize", "icg_ac_2028", "/coast-guard-ac-photo-signature-resizer#exam-doc-photo"],
+  ["Indian Coast Guard AC image resize", "icg_ac_2028", "/coast-guard-ac-photo-signature-resizer#exam-doc-photo"],
+  ["Ladakh LSSSSB signature resizer", "ladakh_lssssb", "/ladakh-lssssb-photo-signature-resizer#exam-doc-signature"],
+  ["Ladakh LSSSSB image resize", "ladakh_lssssb", "/ladakh-lssssb-photo-signature-resizer#exam-doc-photo"],
+  ["LSSSSB image resize", "ladakh_lssssb", "/ladakh-lssssb-photo-signature-resizer#exam-doc-photo"],
+  ["Ladakh Graduate Recruitment image resize", "ladakh_lssssb", "/ladakh-lssssb-photo-signature-resizer#exam-doc-photo"],
+  ["Ladakh LSSSSB Graduate image resize", "ladakh_lssssb", "/ladakh-lssssb-photo-signature-resizer#exam-doc-photo"],
+  ["LSSSSB 2026 image resize", "ladakh_lssssb", "/ladakh-lssssb-photo-signature-resizer#exam-doc-photo"],
+  ["LSSSSB 2026 01 image resize", "ladakh_lssssb", "/ladakh-lssssb-photo-signature-resizer#exam-doc-photo"],
+  ["Ladakh Subordinate Services Staff Selection Board image resize", "ladakh_lssssb", "/ladakh-lssssb-photo-signature-resizer#exam-doc-photo"],
+
   ['CDS signature resizer', 'upsc', '/cds-photo-signature-resizer#exam-doc-signature'],
   ['CDS photo resize', 'upsc', '/cds-photo-signature-resizer#exam-doc-photo'],
   ['CUET PG 2027 photo resizer', 'cuet_pg_2027', '/cuet-pg-photo-signature-resizer#exam-doc-photo'],
@@ -221,5 +317,5 @@ for (const url of sitemapUrls) {
   assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/i, url);
 }
 const canonicalExamPages = SEO_PAGES.filter(page => page.kind === 'exam' && getCanonicalSlugForPage(page) === page.slug);
-assert.equal(canonicalExamPages.length, 41, 'avoid duplicate photo/signature doorway pages');
+assert.equal(canonicalExamPages.length, 50, 'avoid duplicate photo/signature doorway pages');
 console.log(`SEO checks passed: ${canonicalExams.size} canonical preset pages + CDS guide, ${sitemapUrls.size} sitemap URLs, real rendered shortcut links, updated search-intent routes.`);

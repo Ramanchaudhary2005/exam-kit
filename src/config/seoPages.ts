@@ -1,4 +1,4 @@
-import { EXAMS, getExamById, normalizeGroupDQuery, normalizeCuetPgQuery } from '@/data/searchIndex';
+import { EXAMS, getExamById, normalizeGroupDQuery, normalizeCuetPgQuery, normalizeNewRecruitmentQuery } from '@/data/searchIndex';
 import type { DocumentSpec, ExamPreset } from '@/types/contract';
 import { getExamSearchHeading, getExamSearchTitle, getExamSearchDescription, isCdsQuery, getDocumentAnchor } from '@/config/examSearchIntent';
 
@@ -49,6 +49,449 @@ export interface SeoPageConfig {
 }
 
 export const SEO_PAGES: SeoPageConfig[] = [
+  {
+    "slug": "nabard-grade-a-photo-signature-resizer",
+    "kind": "exam",
+    "examId": "nabard_grade_a",
+    "primaryExamId": "nabard_grade_a",
+    "focusDocumentKey": "photo",
+    "h1": "NABARD Grade A 2026 Photo & Signature Resizer",
+    "heroSpecPill": "Photo 20–50 KB • Signature 10–20 KB • Thumb 20–50 KB • Declaration 50–100 KB • Live photo guide",
+    "metaTitle": "NABARD Grade A 2026 Photo & Signature Resizer | ExamResizer",
+    "metaDescription": "Resize NABARD Grade A 2026 photo 20–50 KB, signature 10–20 KB, thumb 20–50 KB and handwritten declaration 50–100 KB JPG. Separate live photo guide.",
+    "source": {
+      "label": "NABARD Assistant Manager Grade A (RDBS / Rajbhasha / Protocol and Security) official scanning & upload guidelines (pp. 1–2)",
+      "href": "https://ibpsreg.ibps.in/nabrdamdec26/uploads/loadpdf.php?file=k7m5p+fQ15e2u83lxcrSzs7JnJt9sc%2FKYaao1bWrpok%3D&t=1LHArOLA2di0yczXwNDa083LmNWypw%3D%3D#page=1",
+      "checked": "24 December 2026"
+    },
+    "intro": "NABARD Assistant Manager Grade A (RDBS / Rajbhasha / Protocol and Security): the published application window is 23 December 2026 to 11 January 2027; verify the active form for any change. Use the Grade A notice for your chosen discipline and its declaration; this is not a generic IBPS PO or Clerk form. This private browser tool prepares the four scanned JPG files separately. फोटो, हस्ताक्षर, अंगूठे का निशान और घोषणा-पत्र अलग-अलग तैयार करें।",
+    "usageSteps": [
+      "Prepare your recent scanned photograph (20–50 KB) and own black-ink signature (10–20 KB) in their separate JPG slots.",
+      "Resize your left thumb impression to 20–50 KB and your own recruitment-specific handwritten declaration to 50–100 KB.",
+      "Capture the separate live photo in the official form using its webcam or mobile QR option."
+    ],
+    "limitations": "The listed pixels are preferred, not mandatory exact pixel values; the source directs a minimum 200 DPI scan. Use the actual declaration text and document list for your selected recruitment. This tool does not submit an application or capture the official live photo.",
+    "rejectionReasons": [
+      "Confusing the existing scanned photograph with the separately captured live photo.",
+      "Uploading blurred or swapped document images or files outside the correct size range.",
+      "Using somebody else’s signature/thumb impression or writing the declaration entirely in capitals."
+    ],
+    "faqs": [
+      {
+        "q": "What are the NABARD Grade A 2026 photo and signature sizes?",
+        "a": "JPG/JPEG photo 20–50 KB (200×230 preferred), signature 10–20 KB (140×60 preferred). Capture another live photograph in the official form."
+      },
+      {
+        "q": "What are the NABARD Grade A 2026 thumb impression and declaration limits?",
+        "a": "Left thumb JPG/JPEG 20–50 KB, preferred 240×240 px at 200 DPI. Handwritten declaration JPG/JPEG 50–100 KB, preferred 800×400 px at 200 DPI."
+      },
+      {
+        "q": "Is there an additional PDF upload?",
+        "a": "This checked scanning preset covers the four images and live photo. Check your selected recruitment notice for any other document requirements."
+      },
+      {
+        "q": "NABARD Grade A 2026 में फोटो और हस्ताक्षर का आकार क्या है?",
+        "a": "फोटो 20–50 KB, हस्ताक्षर 10–20 KB, अंगूठे का निशान 20–50 KB और घोषणा-पत्र 50–100 KB JPG/JPEG। लाइव फोटो आधिकारिक फॉर्म में लें।"
+      }
+    ],
+    "relatedSlugs": [
+      "banking-exam-resizer",
+      "all-government-exams",
+      "barc-photo-signature-resizer"
+    ]
+  },
+  {
+    "slug": "national-seeds-corporation-photo-signature-resizer",
+    "kind": "exam",
+    "examId": "nscl_recruitment",
+    "primaryExamId": "nscl_recruitment",
+    "focusDocumentKey": "photo",
+    "h1": "National Seeds Corporation 2026 Photo & Signature Resizer",
+    "heroSpecPill": "Photo 20–50 KB • Signature 10–20 KB • Thumb 20–50 KB • Declaration 50–100 KB • Live photo guide • PDF ≤500 KB",
+    "metaTitle": "National Seeds Corporation 2026 Photo & Signature Resizer | ExamResizer",
+    "metaDescription": "Resize National Seeds Corporation 2026 photo 20–50 KB, signature 10–20 KB, thumb 20–50 KB and handwritten declaration 50–100 KB JPG. Separate live photo guide.",
+    "source": {
+      "label": "NSC various posts, advertisement RECTT/2/NSC/2026 official scanning & upload guidelines (pp. 1–2)",
+      "href": "https://ibpsreg.ibps.in/nseclnove26/uploads/loadpdf.php?file=k7m5p+fQ15e2zdDWzdfU4M6YoJS+pdGTpaeV6Kqlcg%3D%3D&t=1LHArOLA2di0yczXwNDa083LmNWypw%3D%3D#page=1",
+      "checked": "24 December 2026"
+    },
+    "intro": "NSC various posts, advertisement RECTT/2/NSC/2026: the published application window is 9 December 2026 to 8 January 2027; verify the active form for any change. Prepare the post-specific certificates together within each requested tab; do not combine every category of document into a single upload. This private browser tool prepares the four scanned JPG files separately. फोटो, हस्ताक्षर, अंगूठे का निशान और घोषणा-पत्र अलग-अलग तैयार करें।",
+    "usageSteps": [
+      "Prepare your recent scanned photograph (20–50 KB) and own black-ink signature (10–20 KB) in their separate JPG slots.",
+      "Resize your left thumb impression to 20–50 KB and your own recruitment-specific handwritten declaration to 50–100 KB.",
+      "Capture the separate live photo in the official form using its webcam or mobile QR option.",
+      "Compress the applicable supporting documents to readable PDFs of at most 500 KB per tab."
+    ],
+    "limitations": "The listed pixels are preferred, not mandatory exact pixel values; the source directs a minimum 200 DPI scan. Use the actual declaration text and document list for your selected recruitment. This tool does not submit an application or capture the official live photo.",
+    "rejectionReasons": [
+      "Confusing the existing scanned photograph with the separately captured live photo.",
+      "Uploading blurred or swapped document images or files outside the correct size range.",
+      "Using somebody else’s signature/thumb impression or writing the declaration entirely in capitals."
+    ],
+    "faqs": [
+      {
+        "q": "What are the National Seeds Corporation 2026 photo and signature sizes?",
+        "a": "JPG/JPEG photo 20–50 KB (200×230 preferred), signature 10–20 KB (140×60 preferred). Capture another live photograph in the official form."
+      },
+      {
+        "q": "What are the National Seeds Corporation 2026 thumb impression and declaration limits?",
+        "a": "Left thumb JPG/JPEG 20–50 KB, preferred 240×240 px at 200 DPI. Handwritten declaration JPG/JPEG 50–100 KB, preferred 800×400 px at 200 DPI."
+      },
+      {
+        "q": "Is there an additional PDF upload?",
+        "a": "For applicable documents, prepare one readable PDF per requested upload tab, max 500 KB each."
+      },
+      {
+        "q": "National Seeds Corporation 2026 में फोटो और हस्ताक्षर का आकार क्या है?",
+        "a": "फोटो 20–50 KB, हस्ताक्षर 10–20 KB, अंगूठे का निशान 20–50 KB और घोषणा-पत्र 50–100 KB JPG/JPEG। लाइव फोटो आधिकारिक फॉर्म में लें।"
+      }
+    ],
+    "relatedSlugs": [
+      "banking-exam-resizer",
+      "all-government-exams",
+      "barc-photo-signature-resizer"
+    ]
+  },
+  {
+    "slug": "bank-of-maharashtra-photo-signature-resizer",
+    "kind": "exam",
+    "examId": "bank_of_maharashtra_go",
+    "primaryExamId": "bank_of_maharashtra_go",
+    "focusDocumentKey": "photo",
+    "h1": "Bank of Maharashtra Generalist Officer 2026–27 Photo & Signature Resizer",
+    "heroSpecPill": "Photo 20–50 KB • Signature 10–20 KB • Thumb 20–50 KB • Declaration 50–100 KB • Live photo guide",
+    "metaTitle": "Bank of Maharashtra Generalist Officer 2026–27 Photo & Signature Resizer | ExamResizer",
+    "metaDescription": "Resize Bank of Maharashtra Generalist Officer 2026–27 photo 20–50 KB, signature 10–20 KB, thumb 20–50 KB and handwritten declaration 50–100 KB JPG. Separate live photo guide.",
+    "source": {
+      "label": "Bank of Maharashtra Generalist Officer Scale II, Project 2026–27 official scanning & upload guidelines (pp. 1–2)",
+      "href": "https://ibpsreg.ibps.in/bomgeooct26/uploads/loadpdf.php?file=k7m5p+fQ15eqydjaxtjUzd2YoJS+pdGTpaeV6Kqlcg%3D%3D&t=1LHArOLA2di0yczXwNDa083LmNWypw%3D%3D#page=1",
+      "checked": "24 December 2026"
+    },
+    "intro": "Bank of Maharashtra Generalist Officer Scale II, Project 2026–27: the published application window is 16 to 31 December 2026; verify the active form for any change. Use the Generalist Officer Scale II application, not an unrelated PO, Clerk or Specialist Officer recruitment. This private browser tool prepares the four scanned JPG files separately. फोटो, हस्ताक्षर, अंगूठे का निशान और घोषणा-पत्र अलग-अलग तैयार करें।",
+    "usageSteps": [
+      "Prepare your recent scanned photograph (20–50 KB) and own black-ink signature (10–20 KB) in their separate JPG slots.",
+      "Resize your left thumb impression to 20–50 KB and your own recruitment-specific handwritten declaration to 50–100 KB.",
+      "Capture the separate live photo in the official form using its webcam or mobile QR option."
+    ],
+    "limitations": "The listed pixels are preferred, not mandatory exact pixel values; the source directs a minimum 200 DPI scan. Use the actual declaration text and document list for your selected recruitment. This tool does not submit an application or capture the official live photo.",
+    "rejectionReasons": [
+      "Confusing the existing scanned photograph with the separately captured live photo.",
+      "Uploading blurred or swapped document images or files outside the correct size range.",
+      "Using somebody else’s signature/thumb impression or writing the declaration entirely in capitals."
+    ],
+    "faqs": [
+      {
+        "q": "What are the Bank of Maharashtra Generalist Officer 2026–27 photo and signature sizes?",
+        "a": "JPG/JPEG photo 20–50 KB (200×230 preferred), signature 10–20 KB (140×60 preferred). Capture another live photograph in the official form."
+      },
+      {
+        "q": "What are the Bank of Maharashtra Generalist Officer 2026–27 thumb impression and declaration limits?",
+        "a": "Left thumb JPG/JPEG 20–50 KB, preferred 240×240 px at 200 DPI. Handwritten declaration JPG/JPEG 50–100 KB, preferred 800×400 px at 200 DPI."
+      },
+      {
+        "q": "Is there an additional PDF upload?",
+        "a": "This checked scanning preset covers the four images and live photo. Check your selected recruitment notice for any other document requirements."
+      },
+      {
+        "q": "Bank of Maharashtra Generalist Officer 2026–27 में फोटो और हस्ताक्षर का आकार क्या है?",
+        "a": "फोटो 20–50 KB, हस्ताक्षर 10–20 KB, अंगूठे का निशान 20–50 KB और घोषणा-पत्र 50–100 KB JPG/JPEG। लाइव फोटो आधिकारिक फॉर्म में लें।"
+      }
+    ],
+    "relatedSlugs": [
+      "banking-exam-resizer",
+      "all-government-exams",
+      "barc-photo-signature-resizer"
+    ]
+  },
+  {
+    "slug": "rcf-photo-signature-resizer",
+    "kind": "exam",
+    "examId": "rcf_recruitment",
+    "primaryExamId": "rcf_recruitment",
+    "focusDocumentKey": "photo",
+    "h1": "RCF Recruitment 2026–27 Photo & Signature Resizer",
+    "heroSpecPill": "Photo 20–50 KB • Signature 10–20 KB • Thumb 20–50 KB • Declaration 50–100 KB • Live photo guide • PDF ≤500 KB",
+    "metaTitle": "RCF Recruitment 2026–27 Photo & Signature Resizer | ExamResizer",
+    "metaDescription": "Resize RCF Recruitment 2026–27 photo 20–50 KB, signature 10–20 KB, thumb 20–50 KB and handwritten declaration 50–100 KB JPG. Separate live photo guide.",
+    "source": {
+      "label": "RCF Operator (Chemical) Trainee and Various Posts official scanning & upload guidelines (pp. 1–2)",
+      "href": "https://ibpsreg.ibps.in/rcflocedec26/uploads/loadpdf.php?file=k7m5p+fQ15e6vdHf0MzKzs7JnJt9sc%2FKYaao1bWrpok%3D&t=1LHArOLA2di0yczXwNDa083LmNWypw%3D%3D#page=1",
+      "checked": "24 December 2026"
+    },
+    "intro": "RCF Operator (Chemical) Trainee and Various Posts: the published application window is Operator: 23 December 2026 to 6 January 2027, 5 PM IST; Various Posts: 19 December 2026 to 2 January 2027, 5 PM IST; verify the active form for any change. The two recruitment portals use the same verified image rules. Prepare the declaration and educational/experience files for the specific post. This private browser tool prepares the four scanned JPG files separately. फोटो, हस्ताक्षर, अंगूठे का निशान और घोषणा-पत्र अलग-अलग तैयार करें।",
+    "usageSteps": [
+      "Prepare your recent scanned photograph (20–50 KB) and own black-ink signature (10–20 KB) in their separate JPG slots.",
+      "Resize your left thumb impression to 20–50 KB and your own recruitment-specific handwritten declaration to 50–100 KB.",
+      "Capture the separate live photo in the official form using its webcam or mobile QR option.",
+      "Compress the applicable supporting documents to readable PDFs of at most 500 KB per tab."
+    ],
+    "limitations": "The listed pixels are preferred, not mandatory exact pixel values; the source directs a minimum 200 DPI scan. Use the actual declaration text and document list for your selected recruitment. This tool does not submit an application or capture the official live photo. The second recruitment has its own application and scanning guidelines: https://ibpsreg.ibps.in/rcflvapdec26/.",
+    "rejectionReasons": [
+      "Confusing the existing scanned photograph with the separately captured live photo.",
+      "Uploading blurred or swapped document images or files outside the correct size range.",
+      "Using somebody else’s signature/thumb impression or writing the declaration entirely in capitals."
+    ],
+    "faqs": [
+      {
+        "q": "What are the RCF Recruitment 2026–27 photo and signature sizes?",
+        "a": "JPG/JPEG photo 20–50 KB (200×230 preferred), signature 10–20 KB (140×60 preferred). Capture another live photograph in the official form."
+      },
+      {
+        "q": "What are the RCF Recruitment 2026–27 thumb impression and declaration limits?",
+        "a": "Left thumb JPG/JPEG 20–50 KB, preferred 240×240 px at 200 DPI. Handwritten declaration JPG/JPEG 50–100 KB, preferred 800×400 px at 200 DPI."
+      },
+      {
+        "q": "Is there an additional PDF upload?",
+        "a": "For applicable documents, prepare one readable PDF per requested upload tab, max 500 KB each."
+      },
+      {
+        "q": "RCF Recruitment 2026–27 में फोटो और हस्ताक्षर का आकार क्या है?",
+        "a": "फोटो 20–50 KB, हस्ताक्षर 10–20 KB, अंगूठे का निशान 20–50 KB और घोषणा-पत्र 50–100 KB JPG/JPEG। लाइव फोटो आधिकारिक फॉर्म में लें।"
+      }
+    ],
+    "relatedSlugs": [
+      "banking-exam-resizer",
+      "all-government-exams",
+      "barc-photo-signature-resizer"
+    ]
+  },
+  {
+    "slug": "ippb-photo-signature-resizer",
+    "kind": "exam",
+    "examId": "ippb_cyber_security",
+    "primaryExamId": "ippb_cyber_security",
+    "focusDocumentKey": "photo",
+    "h1": "IPPB Cyber Security Experts 2026 Photo & Signature Resizer",
+    "heroSpecPill": "Photo 20–50 KB • Signature 10–20 KB • Thumb 20–50 KB • Declaration 50–100 KB • Live photo guide • PDF ≤500 KB",
+    "metaTitle": "IPPB Cyber Security Experts 2026 Photo & Signature Resizer | ExamResizer",
+    "metaDescription": "Resize IPPB Cyber Security Experts 2026 photo 20–50 KB, signature 10–20 KB, thumb 20–50 KB and handwritten declaration 50–100 KB JPG. Separate live photo guide.",
+    "source": {
+      "label": "India Post Payments Bank Cyber Security Experts (contract recruitment) official scanning & upload guidelines (pp. 1–2)",
+      "href": "https://ibpsreg.ibps.in/ippbcsenov26/uploads/loadpdf.php?file=k7m5p+fQ15exytvVxNzK2NjcnJt9sc%2FKYaao1bWrpok%3D&t=1LHArOLA2di0yczXwNDa083LmNWypw%3D%3D#page=1",
+      "checked": "24 December 2026"
+    },
+    "intro": "India Post Payments Bank Cyber Security Experts (contract recruitment): the published application window is 5 to 25 December 2026, 11:59 PM IST; verify the active form for any change. This is the cyber-security specialist contract recruitment, not India Post GDS or the separate IPPB deputation process. This private browser tool prepares the four scanned JPG files separately. फोटो, हस्ताक्षर, अंगूठे का निशान और घोषणा-पत्र अलग-अलग तैयार करें।",
+    "usageSteps": [
+      "Prepare your recent scanned photograph (20–50 KB) and own black-ink signature (10–20 KB) in their separate JPG slots.",
+      "Resize your left thumb impression to 20–50 KB and your own recruitment-specific handwritten declaration to 50–100 KB.",
+      "Capture the separate live photo in the official form using its webcam or mobile QR option.",
+      "Compress the applicable supporting documents to readable PDFs of at most 500 KB per tab."
+    ],
+    "limitations": "The listed pixels are preferred, not mandatory exact pixel values; the source directs a minimum 200 DPI scan. Use the actual declaration text and document list for your selected recruitment. This tool does not submit an application or capture the official live photo.",
+    "rejectionReasons": [
+      "Confusing the existing scanned photograph with the separately captured live photo.",
+      "Uploading blurred or swapped document images or files outside the correct size range.",
+      "Using somebody else’s signature/thumb impression or writing the declaration entirely in capitals."
+    ],
+    "faqs": [
+      {
+        "q": "What are the IPPB Cyber Security Experts 2026 photo and signature sizes?",
+        "a": "JPG/JPEG photo 20–50 KB (200×230 preferred), signature 10–20 KB (140×60 preferred). Capture another live photograph in the official form."
+      },
+      {
+        "q": "What are the IPPB Cyber Security Experts 2026 thumb impression and declaration limits?",
+        "a": "Left thumb JPG/JPEG 20–50 KB, preferred 240×240 px at 200 DPI. Handwritten declaration JPG/JPEG 50–100 KB, preferred 800×400 px at 200 DPI."
+      },
+      {
+        "q": "Is there an additional PDF upload?",
+        "a": "For applicable documents, prepare one readable PDF per requested upload tab, max 500 KB each."
+      },
+      {
+        "q": "IPPB Cyber Security Experts 2026 में फोटो और हस्ताक्षर का आकार क्या है?",
+        "a": "फोटो 20–50 KB, हस्ताक्षर 10–20 KB, अंगूठे का निशान 20–50 KB और घोषणा-पत्र 50–100 KB JPG/JPEG। लाइव फोटो आधिकारिक फॉर्म में लें।"
+      }
+    ],
+    "relatedSlugs": [
+      "banking-exam-resizer",
+      "all-government-exams",
+      "barc-photo-signature-resizer"
+    ]
+  },
+  {
+    "slug": "nhpc-photo-signature-resizer",
+    "kind": "exam",
+    "examId": "nhpc_recruitment",
+    "primaryExamId": "nhpc_recruitment",
+    "focusDocumentKey": "photo",
+    "h1": "NHPC Recruitment 2026 Photo & Signature Resizer",
+    "heroSpecPill": "Photo <50 KB JPEG • Signature 25 KB limit • Individual certificates 100–400 KB PDF",
+    "metaTitle": "NHPC Recruitment 2026 Photo & Signature Resizer | ExamResizer",
+    "metaDescription": "Resize NHPC 2026 recruitment photo below 50 KB JPEG, signature under 25 KB conservative target and individual certificate PDFs 100–400 KB.",
+    "source": {
+      "label": "NHPC Advertisement NH/Talent Acquisition/07/2026 — How to Apply 6–7",
+      "href": "https://www.nhpcindia.com/assests/pzi_public/job/details_1795520940_9576.pdf#page=2",
+      "checked": "24 December 2026"
+    },
+    "intro": "NHPC recruitment advertisements 07/2026, 08/2026 and 09/2026 share these document upload limits. The published registration window is 27 November 2026 at 10 AM to 26 December 2026 at 5 PM IST; check the official NHPC Careers page for updates. फोटो, हस्ताक्षर और प्रत्येक प्रमाणपत्र की अलग PDF तैयार करें।",
+    "usageSteps": [
+      "Resize the colour passport JPEG to below 50 KB.",
+      "Prepare a readable signature JPEG under 25 KB.",
+      "Prepare each requested certificate separately at 100–400 KB PDF; review your specific advertisement and eligibility."
+    ],
+    "limitations": "The advertisements do not specify exact mandatory pixel dimensions or DPI for these files. The signature tool uses a conservative 24 KB maximum for the notice’s 25 KB size. Exact supporting certificates vary by post.",
+    "rejectionReasons": [
+      "JPEG photo at or over 50 KB.",
+      "Unreadable signature or oversized file.",
+      "Unreadable certificate or a PDF outside 100–400 KB."
+    ],
+    "faqs": [
+      {
+        "q": "What photo and signature size does NHPC recruitment require?",
+        "a": "Colour passport JPEG below 50 KB and signature JPEG at the 25 KB limit. This tool targets under 25 KB."
+      },
+      {
+        "q": "Does NHPC require PDFs to be separate?",
+        "a": "Yes, the cited notice specifies separate readable certificate files of 100–400 KB each."
+      },
+      {
+        "q": "NHPC में फोटो और हस्ताक्षर का आकार क्या है?",
+        "a": "फोटो 50 KB से कम JPEG, हस्ताक्षर 25 KB सीमा में JPEG और प्रमाणपत्र की अलग-अलग PDF 100–400 KB रखें।"
+      }
+    ],
+    "relatedSlugs": [
+      "gate-photo-resizer",
+      "barc-photo-signature-resizer",
+      "all-government-exams"
+    ]
+  },
+  {
+    "slug": "up-police-si-asi-signature-resizer",
+    "kind": "exam",
+    "examId": "up_police_si_asi",
+    "primaryExamId": "up_police_si_asi",
+    "focusDocumentKey": "signature",
+    "h1": "UP Police SI / ASI 2026 Signature Resizer & Live Photo Guide",
+    "heroSpecPill": "Signature 30–50 KB JPG • 140×60 px • Live photo guide",
+    "metaTitle": "UP Police SI / ASI 2026 Photo & Signature Resizer | ExamResizer",
+    "metaDescription": "UP Police SI Confidential, ASI Clerk and ASI Accounts 2026 signature resizer, 30–50 KB JPG, 140×60 pixels, with official real-time photo guidance.",
+    "source": {
+      "label": "UPPRPB advertisement 01/2026 — sections 7.7–7.10 (pp. 19–21)",
+      "href": "https://uppbpb.gov.in/FilesUploaded/Notice/vig_17122026468041f3-100b-42af-b723-4af0beba2241.pdf#page=20",
+      "checked": "24 December 2026"
+    },
+    "intro": "UP Police Sub-Inspector (Confidential), Assistant Sub-Inspector (Clerk) and Assistant Sub-Inspector (Accounts), advertisement 01/2026. Published application window 18 December 2026 to 17 January 2027; 20 January is only fee reconciliation. This is separate from Constable. लाइव फोटो आधिकारिक फॉर्म में लें, हस्ताक्षर JPG/JPEG 30–50 KB तैयार करें।",
+    "usageSteps": [
+      "Sign inside the 50×20 mm box and prepare your own JPG/JPEG in the signature slot.",
+      "Capture the real-time photo in the UPPRPB application.",
+      "Attach certificates through DigiLocker where available; scan missing certificates and follow the live portal for file limits."
+    ],
+    "limitations": "The notice does not state a PDF size or format for the scanned DigiLocker fallback. No unverified certificate size preset is imposed. The official photo capture cannot be replaced with an uploaded static file.",
+    "rejectionReasons": [
+      "Signature outside 30–50 KB, wrong format or wrong dimensions.",
+      "Signature in block letters or somebody else’s signature.",
+      "Blurred photo, glare, or wearing a uniform in the live picture."
+    ],
+    "faqs": [
+      {
+        "q": "What signature size applies to UP Police SI Confidential and ASI Clerk/Accounts?",
+        "a": "JPG/JPEG 30–50 KB, 50×20 mm box or 140×60 px; black ink, white paper, running signature."
+      },
+      {
+        "q": "Do candidates upload a pre-existing passport photo?",
+        "a": "No, the application takes a real-time photo. Follow the official photo capture requirements."
+      },
+      {
+        "q": "यूपी पुलिस SI/ASI के हस्ताक्षर का आकार क्या है?",
+        "a": "हस्ताक्षर JPG/JPEG 30–50 KB, 140×60 पिक्सेल या 50×20 mm बॉक्स; लाइव फोटो आधिकारिक फॉर्म में लें।"
+      }
+    ],
+    "relatedSlugs": [
+      "up-police-signature-resizer",
+      "all-government-exams"
+    ]
+  },
+  {
+    "slug": "coast-guard-ac-photo-signature-resizer",
+    "kind": "exam",
+    "examId": "icg_ac_2028",
+    "primaryExamId": "icg_ac_2028",
+    "focusDocumentKey": "photo",
+    "h1": "Indian Coast Guard Assistant Commandant 2028 Photo & Signature Resizer",
+    "heroSpecPill": "Stage I • Photo 100–200 KB JPG • Signature 80–150 KB JPG • Separate live capture",
+    "metaTitle": "Indian Coast Guard Assistant Commandant 2028 Photo & Signature Resizer | ExamResizer",
+    "metaDescription": "Indian Coast Guard AC 2028 Stage I photo resizer 100–200 KB and signature resizer 80–150 KB JPG with official live photo guidance.",
+    "source": {
+      "label": "Indian Coast Guard issuer notice in Employment News 12–18 December 2026 (mirror), §8.6 p.38",
+      "href": "https://tigovtjobs.com/wp-content/uploads/2026/12/Indian-Coast-Guard-Assistant-Commandant-Notification-2026-indgovtjobs.pdf#page=3",
+      "checked": "24 December 2026"
+    },
+    "intro": "Prepare Indian Coast Guard Assistant Commandant 2028 Stage I scanned images using the published Employment News notice. It specifies a separate uploaded photo, live image matching during registration, and scanned signature. Verify the current dates and application instructions on joinindiancoastguard.cdac.in; revised dates have not been independently confirmed. फोटो और हस्ताक्षर अलग से तैयार करें, लाइव फोटो पंजीकरण में लें।",
+    "usageSteps": [
+      "Resize the latest passport JPG/JPEG to 100–200 KB.",
+      "Prepare your readable scanned signature in JPG/JPEG 80–150 KB.",
+      "Capture the separate live photo during registration; check the official portal for later-stage documents."
+    ],
+    "limitations": "The publicly available source is a scan of the issuer notice printed in Employment News; verify with the recruitment portal. No exact pixel size or DPI is stated for Stage I, and this preset is not for Navik/Yantrik or later-stage documents. No unverified date is presented.",
+    "rejectionReasons": [
+      "Confusing the separate photo upload and live image matching.",
+      "Photo or signature outside the stated Stage I size range, or wrong file format.",
+      "Using a non-current photo or unreadable signature."
+    ],
+    "faqs": [
+      {
+        "q": "What are the ICG Assistant Commandant 2028 Stage I photo and signature limits?",
+        "a": "Photo 100–200 KB JPG/JPEG and signature 80–150 KB JPG/JPEG. Separate live image capture is required during registration."
+      },
+      {
+        "q": "Are certificates required in this tool for Stage I?",
+        "a": "The cited §8.6 distinguishes initial Stage I images from later Stage II supporting documents. Follow the separate later-stage notice if shortlisted."
+      },
+      {
+        "q": "कोस्ट गार्ड असिस्टेंट कमांडेंट 2028 में फोटो और हस्ताक्षर का आकार क्या है?",
+        "a": "फोटो 100–200 KB, हस्ताक्षर 80–150 KB JPG/JPEG। रजिस्ट्रेशन में अलग लाइव फोटो लें।"
+      }
+    ],
+    "relatedSlugs": [
+      "cds-photo-signature-resizer",
+      "all-government-exams"
+    ]
+  },
+  {
+    "slug": "ladakh-lssssb-photo-signature-resizer",
+    "kind": "exam",
+    "examId": "ladakh_lssssb",
+    "primaryExamId": "ladakh_lssssb",
+    "focusDocumentKey": "photo",
+    "h1": "Ladakh LSSSSB Graduate Recruitment 2026 Photo & Signature Resizer",
+    "heroSpecPill": "Photo 5 KB–1 MB • Signature 3 KB–1 MB • JPG output",
+    "metaTitle": "Ladakh LSSSSB Graduate Recruitment 2026 Photo & Signature Resizer | ExamResizer",
+    "metaDescription": "Ladakh LSSSSB 2026 graduate recruitment photo resizer 5 KB–1 MB and signature 3 KB–1 MB, compliant JPG output with passport crop guide.",
+    "source": {
+      "label": "LSSSSB/2026/01 Graduate & Above Level notice — section 24(xi), p.14",
+      "href": "https://cdn.s3waas.gov.in/s3291597a100aadd814d197af4f4bab3a7/uploads/2026/12/17976642488653.pdf#page=14",
+      "checked": "24 December 2026"
+    },
+    "intro": "Ladakh Subordinate Services Staff Selection Board Graduate & Above Level, advertisement LSSSSB/2026/01. Published application window 22 December 2026 (10 AM) to 22 January 2027 (6 PM IST), fee by 23 January 2027 (6 PM). The scanned photographs and signatures may be JPG/JPEG or PNG; this tool produces JPG within the range. फोटो और हस्ताक्षर के सही आकार में JPG तैयार करें।",
+    "usageSteps": [
+      "Select a recent scanned passport style photo, full face approximately 60–70%, no cap or spectacles.",
+      "Download the photo JPG 5 KB–1 MB and signature JPG 3 KB–1 MB.",
+      "Review both images for clarity and submit through the official LSSSSB form."
+    ],
+    "limitations": "The notice permits JPG/JPEG/PNG; output here is JPG. About 3.5×4.5 cm is the photo guidance, not a mandatory exact pixel size or DPI. The tool uses a conservative 1,000 KB maximum to stay within 1 MB.",
+    "rejectionReasons": [
+      "Old, miniature, blurred or side-facing portrait.",
+      "Photo with cap or spectacles, or illegible signature.",
+      "Files outside the required size range."
+    ],
+    "faqs": [
+      {
+        "q": "What is the Ladakh LSSSSB photo size?",
+        "a": "Scanned JPG/JPEG/PNG 5 KB–1 MB, passport photo about 3.5×4.5 cm, full face 60–70%."
+      },
+      {
+        "q": "What is the LSSSSB signature upload size?",
+        "a": "Scanned signature JPG/JPEG/PNG 3 KB–1 MB; the notice does not specify a pixel or DPI requirement."
+      },
+      {
+        "q": "लद्दाख LSSSSB के फोटो और हस्ताक्षर का आकार क्या है?",
+        "a": "फोटो 5 KB–1 MB, हस्ताक्षर 3 KB–1 MB। JPG/JPEG/PNG स्वीकार है, इस टूल से JPG तैयार होती है।"
+      }
+    ],
+    "relatedSlugs": [
+      "all-government-exams",
+      "up-police-signature-resizer"
+    ]
+  },
   // ---- 6 CORE SITELINK HUB PAGES ----
   {
     slug: 'ssc-photo-signature-resizer',
@@ -332,11 +775,11 @@ export const SEO_PAGES: SeoPageConfig[] = [
     slug: 'all-government-exams',
     kind: 'directory',
     isSitelinkHub: true,
-    h1: 'All 40 Indian Exam Document Presets',
+    h1: 'All 49 Indian Exam Document Presets',
     heroSpecPill: 'Central • Banking • Defence • NTA & Teaching • Police • Patwari & Clerk • State PSC',
-    metaTitle: 'All 40 Exam Photo & Signature Sizes | ExamResizer',
+    metaTitle: 'All 49 Exam Photo & Signature Sizes | ExamResizer',
     metaDescription:
-      'Browse exact photo, signature, thumb impression and PDF upload sizes for all 40 Indian exam presets: UPSC, SSC, RRB, IBPS, AFCAT, NEET, JEE, GATE, BARC, UP Police, BPSC & more.',
+      'Browse exact photo, signature, thumb impression and PDF upload sizes for all 49 Indian exam presets: UPSC, SSC, RRB, IBPS, AFCAT, NEET, JEE, GATE, BARC, UP Police, BPSC & more.',
     rejectionReasons: [
       'Using outdated 2022–2023 blog pixel charts instead of current 2026–2027 OTR and Live Photo portal rules.',
       'Uploading scanned PDFs with owner/user passwords from DigiLocker or e-Aadhaar.',
@@ -345,7 +788,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
     faqs: [
       {
         q: 'How many government exams are included in ExamResizer?',
-        a: 'ExamResizer covers 40 major Central, Banking, Defence, NTA/Teaching, State Police, Patwari/Clerk, and State PSC portals.',
+        a: 'ExamResizer covers 49 major Central, Banking, Defence, NTA/Teaching, State Police, Patwari/Clerk, and State PSC portals.',
       },
       {
         q: 'Are my photos and Aadhaar/marksheet PDFs uploaded to any server?',
@@ -1317,7 +1760,7 @@ for (const exam of EXAMS) {
   const slug = PRIMARY_EXAM_SLUG_MAP.get(exam.id);
   const page = SEO_PAGES.find((candidate) => candidate.slug === slug);
   if (!page) throw new Error(`Missing canonical SEO page for ${exam.id}`);
-  if (!['jee_main_2027', 'barc_oces_dgfs_2027', 'rrb_group_d', 'cuet_pg_2027'].includes(exam.id)) {
+  if (!['jee_main_2027', 'barc_oces_dgfs_2027', 'rrb_group_d', 'cuet_pg_2027', 'nabard_grade_a', 'nscl_recruitment', 'bank_of_maharashtra_go', 'rcf_recruitment', 'ippb_cyber_security', 'nhpc_recruitment', 'up_police_si_asi', 'icg_ac_2028', 'ladakh_lssssb'].includes(exam.id)) {
     page.h1 = getExamSearchHeading(exam);
     page.metaTitle = getExamSearchTitle(exam);
     page.metaDescription = getExamSearchDescription(exam);
@@ -1377,7 +1820,7 @@ export function getExamSearchHref(examId: string, query: string): string {
   const href = isCds ? '/cds-photo-signature-resizer' : getCanonicalPathForExam(examId);
   const exam = getExamById(examId);
   if (!exam) return href;
-  const intentQuery = examId === 'rrb_group_d' ? normalizeGroupDQuery(query) : examId === 'cuet_pg_2027' ? normalizeCuetPgQuery(query) : query;
+  const intentQuery = examId === 'rrb_group_d' ? normalizeGroupDQuery(query) : examId === 'cuet_pg_2027' ? normalizeCuetPgQuery(query) : normalizeNewRecruitmentQuery(query);
   const signature = /\b(sign|signature)\b/i.test(intentQuery);
   const photo = /\b(photo|photograph|image|postcard)\b/i.test(intentQuery);
   if (signature && photo) return href;

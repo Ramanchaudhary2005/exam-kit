@@ -1832,8 +1832,7 @@
                 "UP Police Constable",
                 "UP Police Constable 2026",
                 "UPP Constable 2026",
-                "UPPRPB 2026",
-                "UP SI"
+                "UPPRPB 2026"
             ],
             "documents": {
                 "photo": {
@@ -3471,6 +3470,1067 @@
                     "dpi": null,
                     "specialTool": null,
                     "rules": []
+                }
+            }
+        },
+        {
+            "id": "nabard_grade_a",
+            "slug": "nabard-grade-a-photo-signature-documents",
+            "name": "NABARD Grade A 2026",
+            "category": "banking",
+            "aliases": [
+                "NABARD Grade A",
+                "NABARD",
+                "NABARD Grade A 2026",
+                "NABARD Assistant Manager",
+                "NABARD Grade A 2027"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph (separate upload)",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 200,
+                        "height": 230,
+                        "strict": false
+                    },
+                    "physicalSize": "3.5×4.5 cm passport photo",
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "Use a recent colour passport photo, light or white background, clear face and eyes. JPG/JPEG 20–50 KB; 200×230 pixels preferred. Scan at minimum 200 DPI as directed.",
+                        "अलग पासपोर्ट फोटो JPG/JPEG 20–50 KB, पसंदीदा आकार 200×230 पिक्सेल।"
+                    ]
+                },
+                "live_photo": {
+                    "label": "Live Photograph (official form)",
+                    "fileType": "none",
+                    "acceptedFormats": [],
+                    "captureMode": "live_camera",
+                    "required": true,
+                    "sizeKB": null,
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "The scanned photo is not a substitute for the separate live capture. Use the application’s camera or mobile QR option.",
+                        "अलग लाइव फोटो आधिकारिक आवेदन में कैमरा या QR कोड से लें।"
+                    ]
+                },
+                "signature": {
+                    "label": "Candidate Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 20
+                    },
+                    "dimensionsPx": {
+                        "width": 140,
+                        "height": 60,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "Use your own running signature with black ink on white paper. No all-capital signature. JPG/JPEG 10–20 KB; 140×60 pixels preferred.",
+                        "काली स्याही, सफेद कागज पर अपने हस्ताक्षर JPG/JPEG 10–20 KB।"
+                    ]
+                },
+                "left_thumb": {
+                    "label": "Left Thumb Impression",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 240,
+                        "height": 240,
+                        "strict": false
+                    },
+                    "physicalSize": "3×3 cm",
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "Use your own clear left thumb impression in black or blue ink on white paper. Follow the official substitution instruction if applicable. Preferred 240×240 pixels at 200 DPI; JPG/JPEG 20–50 KB.",
+                        "बाएं अंगूठे का स्पष्ट निशान 20–50 KB JPG/JPEG, 240×240 पिक्सेल पसंदीदा।"
+                    ]
+                },
+                "handwritten_declaration": {
+                    "label": "Handwritten Declaration",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 100
+                    },
+                    "dimensionsPx": {
+                        "width": 800,
+                        "height": 400,
+                        "strict": false
+                    },
+                    "physicalSize": "10×5 cm",
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "Copy the exact declaration text for this recruitment from its notice, in your own handwriting in English with black ink on white paper, not all capitals. Preferred 800×400 pixels at 200 DPI; JPG/JPEG 50–100 KB.",
+                        "अपने नोटिस के सही घोषणा-पत्र को अपने हाथ से अंग्रेजी में लिखें; JPG/JPEG 50–100 KB।"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "nscl_recruitment",
+            "slug": "national-seeds-corporation-photo-signature-documents",
+            "name": "National Seeds Corporation 2026",
+            "category": "central",
+            "aliases": [
+                "National Seeds Corporation",
+                "NSCL",
+                "NSC Recruitment",
+                "National Seeds Corporation Recruitment 2026",
+                "NSCL Recruitment 2026",
+                "NSC 2026",
+                "RECTT/2/NSC/2026"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph (separate upload)",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 200,
+                        "height": 230,
+                        "strict": false
+                    },
+                    "physicalSize": "3.5×4.5 cm passport photo",
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "Use a recent colour passport photo, light or white background, clear face and eyes. JPG/JPEG 20–50 KB; 200×230 pixels preferred. Scan at minimum 200 DPI as directed.",
+                        "अलग पासपोर्ट फोटो JPG/JPEG 20–50 KB, पसंदीदा आकार 200×230 पिक्सेल।"
+                    ]
+                },
+                "live_photo": {
+                    "label": "Live Photograph (official form)",
+                    "fileType": "none",
+                    "acceptedFormats": [],
+                    "captureMode": "live_camera",
+                    "required": true,
+                    "sizeKB": null,
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "The scanned photo is not a substitute for the separate live capture. Use the application’s camera or mobile QR option.",
+                        "अलग लाइव फोटो आधिकारिक आवेदन में कैमरा या QR कोड से लें।"
+                    ]
+                },
+                "signature": {
+                    "label": "Candidate Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 20
+                    },
+                    "dimensionsPx": {
+                        "width": 140,
+                        "height": 60,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "Use your own running signature with black ink on white paper. No all-capital signature. JPG/JPEG 10–20 KB; 140×60 pixels preferred.",
+                        "काली स्याही, सफेद कागज पर अपने हस्ताक्षर JPG/JPEG 10–20 KB।"
+                    ]
+                },
+                "left_thumb": {
+                    "label": "Left Thumb Impression",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 240,
+                        "height": 240,
+                        "strict": false
+                    },
+                    "physicalSize": "3×3 cm",
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "Use your own clear left thumb impression in black or blue ink on white paper. Follow the official substitution instruction if applicable. Preferred 240×240 pixels at 200 DPI; JPG/JPEG 20–50 KB.",
+                        "बाएं अंगूठे का स्पष्ट निशान 20–50 KB JPG/JPEG, 240×240 पिक्सेल पसंदीदा।"
+                    ]
+                },
+                "handwritten_declaration": {
+                    "label": "Handwritten Declaration",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 100
+                    },
+                    "dimensionsPx": {
+                        "width": 800,
+                        "height": 400,
+                        "strict": false
+                    },
+                    "physicalSize": "10×5 cm",
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "Copy the exact declaration text for this recruitment from its notice, in your own handwriting in English with black ink on white paper, not all capitals. Preferred 800×400 pixels at 200 DPI; JPG/JPEG 50–100 KB.",
+                        "अपने नोटिस के सही घोषणा-पत्र को अपने हाथ से अंग्रेजी में लिखें; JPG/JPEG 50–100 KB।"
+                    ]
+                },
+                "supporting_documents_pdf": {
+                    "label": "Supporting Documents (per requested tab)",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "max": 500
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Follow the document list for your chosen post. Prepare one readable PDF per applicable upload tab, combining pages for that tab only. Maximum 500 KB per PDF.",
+                        "लागू टैब के लिए स्पष्ट PDF 500 KB तक रखें।"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "bank_of_maharashtra_go",
+            "slug": "bank-of-maharashtra-photo-signature-documents",
+            "name": "Bank of Maharashtra Generalist Officer 2026–27",
+            "category": "banking",
+            "aliases": [
+                "Bank of Maharashtra",
+                "Bank of Maharashtra Generalist Officer",
+                "Bank of Maharashtra Scale II",
+                "BOM Generalist Officer",
+                "BOM Scale II",
+                "Bank of Maharashtra Recruitment 2026"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph (separate upload)",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 200,
+                        "height": 230,
+                        "strict": false
+                    },
+                    "physicalSize": "3.5×4.5 cm passport photo",
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "Use a recent colour passport photo, light or white background, clear face and eyes. JPG/JPEG 20–50 KB; 200×230 pixels preferred. Scan at minimum 200 DPI as directed.",
+                        "अलग पासपोर्ट फोटो JPG/JPEG 20–50 KB, पसंदीदा आकार 200×230 पिक्सेल।"
+                    ]
+                },
+                "live_photo": {
+                    "label": "Live Photograph (official form)",
+                    "fileType": "none",
+                    "acceptedFormats": [],
+                    "captureMode": "live_camera",
+                    "required": true,
+                    "sizeKB": null,
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "The scanned photo is not a substitute for the separate live capture. Use the application’s camera or mobile QR option.",
+                        "अलग लाइव फोटो आधिकारिक आवेदन में कैमरा या QR कोड से लें।"
+                    ]
+                },
+                "signature": {
+                    "label": "Candidate Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 20
+                    },
+                    "dimensionsPx": {
+                        "width": 140,
+                        "height": 60,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "Use your own running signature with black ink on white paper. No all-capital signature. JPG/JPEG 10–20 KB; 140×60 pixels preferred.",
+                        "काली स्याही, सफेद कागज पर अपने हस्ताक्षर JPG/JPEG 10–20 KB।"
+                    ]
+                },
+                "left_thumb": {
+                    "label": "Left Thumb Impression",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 240,
+                        "height": 240,
+                        "strict": false
+                    },
+                    "physicalSize": "3×3 cm",
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "Use your own clear left thumb impression in black or blue ink on white paper. Follow the official substitution instruction if applicable. Preferred 240×240 pixels at 200 DPI; JPG/JPEG 20–50 KB.",
+                        "बाएं अंगूठे का स्पष्ट निशान 20–50 KB JPG/JPEG, 240×240 पिक्सेल पसंदीदा।"
+                    ]
+                },
+                "handwritten_declaration": {
+                    "label": "Handwritten Declaration",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 100
+                    },
+                    "dimensionsPx": {
+                        "width": 800,
+                        "height": 400,
+                        "strict": false
+                    },
+                    "physicalSize": "10×5 cm",
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "Copy the exact declaration text for this recruitment from its notice, in your own handwriting in English with black ink on white paper, not all capitals. Preferred 800×400 pixels at 200 DPI; JPG/JPEG 50–100 KB.",
+                        "अपने नोटिस के सही घोषणा-पत्र को अपने हाथ से अंग्रेजी में लिखें; JPG/JPEG 50–100 KB।"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "rcf_recruitment",
+            "slug": "rcf-photo-signature-documents",
+            "name": "RCF Recruitment 2026–27",
+            "category": "central",
+            "aliases": [
+                "RCF Recruitment",
+                "RCF",
+                "RCFL",
+                "RCF Operator Chemical Trainee",
+                "RCFL Operator",
+                "Rashtriya Chemicals and Fertilizers",
+                "RCF Various Posts",
+                "RCF Recruitment 2026"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph (separate upload)",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 200,
+                        "height": 230,
+                        "strict": false
+                    },
+                    "physicalSize": "3.5×4.5 cm passport photo",
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "Use a recent colour passport photo, light or white background, clear face and eyes. JPG/JPEG 20–50 KB; 200×230 pixels preferred. Scan at minimum 200 DPI as directed.",
+                        "अलग पासपोर्ट फोटो JPG/JPEG 20–50 KB, पसंदीदा आकार 200×230 पिक्सेल।"
+                    ]
+                },
+                "live_photo": {
+                    "label": "Live Photograph (official form)",
+                    "fileType": "none",
+                    "acceptedFormats": [],
+                    "captureMode": "live_camera",
+                    "required": true,
+                    "sizeKB": null,
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "The scanned photo is not a substitute for the separate live capture. Use the application’s camera or mobile QR option.",
+                        "अलग लाइव फोटो आधिकारिक आवेदन में कैमरा या QR कोड से लें।"
+                    ]
+                },
+                "signature": {
+                    "label": "Candidate Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 20
+                    },
+                    "dimensionsPx": {
+                        "width": 140,
+                        "height": 60,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "Use your own running signature with black ink on white paper. No all-capital signature. JPG/JPEG 10–20 KB; 140×60 pixels preferred.",
+                        "काली स्याही, सफेद कागज पर अपने हस्ताक्षर JPG/JPEG 10–20 KB।"
+                    ]
+                },
+                "left_thumb": {
+                    "label": "Left Thumb Impression",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 240,
+                        "height": 240,
+                        "strict": false
+                    },
+                    "physicalSize": "3×3 cm",
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "Use your own clear left thumb impression in black or blue ink on white paper. Follow the official substitution instruction if applicable. Preferred 240×240 pixels at 200 DPI; JPG/JPEG 20–50 KB.",
+                        "बाएं अंगूठे का स्पष्ट निशान 20–50 KB JPG/JPEG, 240×240 पिक्सेल पसंदीदा।"
+                    ]
+                },
+                "handwritten_declaration": {
+                    "label": "Handwritten Declaration",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 100
+                    },
+                    "dimensionsPx": {
+                        "width": 800,
+                        "height": 400,
+                        "strict": false
+                    },
+                    "physicalSize": "10×5 cm",
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "Copy the exact declaration text for this recruitment from its notice, in your own handwriting in English with black ink on white paper, not all capitals. Preferred 800×400 pixels at 200 DPI; JPG/JPEG 50–100 KB.",
+                        "अपने नोटिस के सही घोषणा-पत्र को अपने हाथ से अंग्रेजी में लिखें; JPG/JPEG 50–100 KB।"
+                    ]
+                },
+                "supporting_documents_pdf": {
+                    "label": "Supporting Documents (per requested tab)",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "max": 500
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Follow the document list for your chosen post. Prepare one readable PDF per applicable upload tab, combining pages for that tab only. Maximum 500 KB per PDF.",
+                        "लागू टैब के लिए स्पष्ट PDF 500 KB तक रखें।"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "ippb_cyber_security",
+            "slug": "ippb-photo-signature-documents",
+            "name": "IPPB Cyber Security Experts 2026",
+            "category": "banking",
+            "aliases": [
+                "IPPB Cyber Security Experts",
+                "IPPB",
+                "India Post Payments Bank",
+                "IPPB Recruitment",
+                "IPPB Cyber Security",
+                "IPPB Recruitment 2026"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph (separate upload)",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 200,
+                        "height": 230,
+                        "strict": false
+                    },
+                    "physicalSize": "3.5×4.5 cm passport photo",
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "Use a recent colour passport photo, light or white background, clear face and eyes. JPG/JPEG 20–50 KB; 200×230 pixels preferred. Scan at minimum 200 DPI as directed.",
+                        "अलग पासपोर्ट फोटो JPG/JPEG 20–50 KB, पसंदीदा आकार 200×230 पिक्सेल।"
+                    ]
+                },
+                "live_photo": {
+                    "label": "Live Photograph (official form)",
+                    "fileType": "none",
+                    "acceptedFormats": [],
+                    "captureMode": "live_camera",
+                    "required": true,
+                    "sizeKB": null,
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "The scanned photo is not a substitute for the separate live capture. Use the application’s camera or mobile QR option.",
+                        "अलग लाइव फोटो आधिकारिक आवेदन में कैमरा या QR कोड से लें।"
+                    ]
+                },
+                "signature": {
+                    "label": "Candidate Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 20
+                    },
+                    "dimensionsPx": {
+                        "width": 140,
+                        "height": 60,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "Use your own running signature with black ink on white paper. No all-capital signature. JPG/JPEG 10–20 KB; 140×60 pixels preferred.",
+                        "काली स्याही, सफेद कागज पर अपने हस्ताक्षर JPG/JPEG 10–20 KB।"
+                    ]
+                },
+                "left_thumb": {
+                    "label": "Left Thumb Impression",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 240,
+                        "height": 240,
+                        "strict": false
+                    },
+                    "physicalSize": "3×3 cm",
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "Use your own clear left thumb impression in black or blue ink on white paper. Follow the official substitution instruction if applicable. Preferred 240×240 pixels at 200 DPI; JPG/JPEG 20–50 KB.",
+                        "बाएं अंगूठे का स्पष्ट निशान 20–50 KB JPG/JPEG, 240×240 पिक्सेल पसंदीदा।"
+                    ]
+                },
+                "handwritten_declaration": {
+                    "label": "Handwritten Declaration",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 100
+                    },
+                    "dimensionsPx": {
+                        "width": 800,
+                        "height": 400,
+                        "strict": false
+                    },
+                    "physicalSize": "10×5 cm",
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "Copy the exact declaration text for this recruitment from its notice, in your own handwriting in English with black ink on white paper, not all capitals. Preferred 800×400 pixels at 200 DPI; JPG/JPEG 50–100 KB.",
+                        "अपने नोटिस के सही घोषणा-पत्र को अपने हाथ से अंग्रेजी में लिखें; JPG/JPEG 50–100 KB।"
+                    ]
+                },
+                "supporting_documents_pdf": {
+                    "label": "Supporting Documents (per requested tab)",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "max": 500
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Follow the document list for your chosen post. Prepare one readable PDF per applicable upload tab, combining pages for that tab only. Maximum 500 KB per PDF.",
+                        "लागू टैब के लिए स्पष्ट PDF 500 KB तक रखें।"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "nhpc_recruitment",
+            "slug": "nhpc-photo-signature-documents",
+            "name": "NHPC Recruitment 2026",
+            "category": "central",
+            "aliases": [
+                "NHPC",
+                "NHPC Recruitment",
+                "NHPC 2026",
+                "NHPC Trainee Engineer",
+                "NHPC Trainee Officer",
+                "NHPC GATE",
+                "NHPC Recruitment 2027"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "max": 49
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 450,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Prepare a colour JPEG passport photo strictly below 50 KB. The suggested crop is not an official pixel rule.",
+                        "रंगीन पासपोर्ट फोटो JPEG 50 KB से कम रखें।"
+                    ]
+                },
+                "signature": {
+                    "label": "Candidate Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "max": 24
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 150,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "The notice lists a JPEG signature of 25 KB; target under 25 KB conservatively. The suggested crop is not a mandatory pixel size.",
+                        "हस्ताक्षर JPEG 25 KB सीमा में रखें।"
+                    ]
+                },
+                "certificates_pdf": {
+                    "label": "Individual Certificate PDF",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "min": 100,
+                        "max": 400
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Use a separate clear PDF for each certificate requested under your advertisement. 100–400 KB each. Do not merge unrelated certificates.",
+                        "मांगे गए हर प्रमाणपत्र की अलग स्पष्ट PDF 100–400 KB रखें।"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "up_police_si_asi",
+            "slug": "up-police-si-asi-signature-documents",
+            "name": "UP Police SI / ASI 2026",
+            "category": "police",
+            "aliases": [
+                "UP Police SI Confidential",
+                "UP Police SI",
+                "UP SI",
+                "UP Police ASI",
+                "UP Police ASI Clerk",
+                "UP Police ASI Accounts",
+                "UP Police Confidential SI",
+                "UP Police SI ASI",
+                "UP SI Confidential",
+                "UP ASI Clerk",
+                "UP ASI Accounts",
+                "UP Police SI 2026",
+                "UP Police ASI 2026"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Real-Time Photograph (official UPPRPB form)",
+                    "fileType": "none",
+                    "acceptedFormats": [],
+                    "captureMode": "live_camera",
+                    "required": true,
+                    "sizeKB": null,
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Take a fresh real-time photograph in the official application. No uniform, no obscured eyes, blur or excessive glare.",
+                        "यूपी पुलिस के आधिकारिक आवेदन में रियल टाइम फोटो लें।"
+                    ]
+                },
+                "signature": {
+                    "label": "Candidate Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 30,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 140,
+                        "height": 60,
+                        "strict": true
+                    },
+                    "physicalSize": "50×20 mm signature box",
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Sign in joined handwriting with black ink on white paper in a 50×20 mm box. Upload JPG/JPEG 30–50 KB; notice permits 50×20 mm or 140×60 pixels. This tool uses 140×60 px.",
+                        "सफेद कागज पर काली स्याही से 50×20 mm बॉक्स में अपने हस्ताक्षर करें। JPG/JPEG 30–50 KB, 140×60 पिक्सेल।"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "icg_ac_2028",
+            "slug": "coast-guard-ac-photo-signature-documents",
+            "name": "Indian Coast Guard Assistant Commandant 2028",
+            "category": "defence",
+            "aliases": [
+                "Indian Coast Guard Assistant Commandant",
+                "Coast Guard AC",
+                "ICG AC",
+                "ICG Assistant Commandant",
+                "Coast Guard Assistant Commandant 2028",
+                "ICG AC 2028",
+                "CGCAT 2028",
+                "Indian Coast Guard AC"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Scanned Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 100,
+                        "max": 200
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 450,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Use a recent colour passport photograph on white background, light-coloured clothing, no spectacles or headwear except Sikh headwear. JPG/JPEG 100–200 KB.",
+                        "स्कैन की गई रंगीन फोटो 100–200 KB JPG/JPEG रखें।"
+                    ]
+                },
+                "live_photo": {
+                    "label": "Live Photograph (official ICG registration)",
+                    "fileType": "none",
+                    "acceptedFormats": [],
+                    "captureMode": "live_camera",
+                    "required": true,
+                    "sizeKB": null,
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Capture a separate live image during registration; the official form matches it against the uploaded photo.",
+                        "अलग लाइव फोटो आधिकारिक रजिस्ट्रेशन में लें।"
+                    ]
+                },
+                "signature": {
+                    "label": "Candidate Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 80,
+                        "max": 150
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 150,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Upload the candidate’s readable scanned signature in JPG/JPEG 80–150 KB.",
+                        "अपने हस्ताक्षर 80–150 KB JPG/JPEG में रखें।"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "ladakh_lssssb",
+            "slug": "ladakh-lssssb-photo-signature-documents",
+            "name": "Ladakh LSSSSB Graduate Recruitment 2026",
+            "category": "state_patwari_clerk",
+            "aliases": [
+                "Ladakh LSSSSB",
+                "LSSSSB",
+                "Ladakh Graduate Recruitment",
+                "Ladakh LSSSSB Graduate",
+                "LSSSSB 2026",
+                "LSSSSB 2026 01",
+                "Ladakh Subordinate Services Staff Selection Board"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 5,
+                        "max": 1000
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 450,
+                        "strict": false
+                    },
+                    "physicalSize": "about 3.5×4.5 cm",
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Scanned recent colour passport photo (no more than three months old from notice publication), about 3.5×4.5 cm, full face occupying about 60–70%, without cap or spectacles. JPG/JPEG/PNG accepted, 5 KB–1 MB. This tool outputs JPG.",
+                        "फोटो 5 KB–1 MB, लगभग 3.5×4.5 cm, पूरा चेहरा 60–70%।"
+                    ]
+                },
+                "signature": {
+                    "label": "Candidate Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 3,
+                        "max": 1000
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 150,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Readable scanned signature JPG/JPEG/PNG, 3 KB–1 MB. This tool outputs a valid JPG and suggested (not mandatory) crop.",
+                        "स्पष्ट हस्ताक्षर 3 KB–1 MB, JPG/JPEG/PNG।"
+                    ]
                 }
             }
         }
