@@ -4533,6 +4533,363 @@
                     ]
                 }
             }
+        },
+        {
+            "id": "crpf_paramedical",
+            "slug": "crpf-paramedical-photo-signature-resizer-documents",
+            "name": "CRPF Paramedical Staff 2027",
+            "category": "defence",
+            "aliases": [
+                "CRPF Paramedical Staff",
+                "CRPF Paramedical",
+                "CRPF Paramedical 2027",
+                "CRPF Para Medical",
+                "CRPF Paramedical Recruitment"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Dated Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 100
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 450,
+                        "strict": true
+                    },
+                    "physicalSize": "35×45 mm",
+                    "pageSize": null,
+                    "dpi": 254,
+                    "specialTool": null,
+                    "rules": [
+                        "Recent colour passport photo, no more than three months old; 35×45 mm, clear date of capture printed on photo, both eyes and ears visible. No cap or spectacles. JPG/JPEG 50–100 KB.",
+                        "फोटो पर वास्तविक खिंचवाने की तारीख स्पष्ट दें; तीन महीने से पुरानी फोटो न लगाएं।"
+                    ],
+                    "actualCaptureDateRequired": true
+                },
+                "signature": {
+                    "label": "Candidate Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 100
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 150,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Own clear signature in black ink on white paper. JPG/JPEG 50–100 KB. Sign in running handwriting; not block capitals.",
+                        "सफेद कागज पर काली स्याही से अपने हस्ताक्षर JPG/JPEG 50–100 KB रखें।"
+                    ]
+                },
+                "certificate": {
+                    "label": "Individual Applicable Certificate (PDF or JPG)",
+                    "fileType": "image_or_pdf",
+                    "acceptedFormats": [
+                        "image/jpeg",
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "min": 100,
+                        "max": 500
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "For applicable certificate slots, official notice allows JPG/JPEG/PNG/PDF 100–500 KB. Prepare each requested file separately. This tool outputs JPG or PDF.",
+                        "प्रत्येक लागू प्रमाणपत्र 100–500 KB में अलग तैयार करें।"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "eastern_railway_apprentice",
+            "slug": "eastern-railway-apprentice-photo-signature-resizer-documents",
+            "name": "Eastern Railway Act Apprentice 2026–27",
+            "category": "central",
+            "aliases": [
+                "Eastern Railway Apprentice",
+                "Eastern Railway Act Apprentice",
+                "RRC ER Apprentice",
+                "Eastern Railway Apprentice 2026",
+                "RRC Eastern Railway Apprentice"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 138,
+                        "height": 138,
+                        "strict": true
+                    },
+                    "physicalSize": "3.5×3.5 cm",
+                    "pageSize": null,
+                    "dpi": 100,
+                    "specialTool": null,
+                    "rules": [
+                        "Recent colour photograph (no more than three months old), white or light background, 3.5×3.5 cm scanned at 100 DPI; JPG/JPEG 20–50 KB.",
+                        "3.5×3.5 cm फोटो, 100 DPI, JPG/JPEG 20–50 KB।"
+                    ]
+                },
+                "signature": {
+                    "label": "Candidate Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 40
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 150,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": 100,
+                    "specialTool": null,
+                    "rules": [
+                        "Own clear signature in black ink on white paper. JPG/JPEG 10–40 KB. Scan at 100 DPI; crop only the signature area. No fixed pixel dimensions prescribed.",
+                        "सफेद कागज पर काली स्याही से अपने हस्ताक्षर JPG/JPEG 10–40 KB रखें।"
+                    ]
+                },
+                "left_thumb": {
+                    "label": "Left Thumb Impression",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 40
+                    },
+                    "dimensionsPx": {
+                        "width": 240,
+                        "height": 240,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": 100,
+                    "specialTool": null,
+                    "rules": [
+                        "Clear left thumb impression in black or blue ink, scan at 100 DPI and crop only impression. JPG/JPEG 10–40 KB.",
+                        "बाएं अंगूठे का निशान 100 DPI, JPG/JPEG 10–40 KB।"
+                    ]
+                },
+                "certificates_pdf": {
+                    "label": "Individual Supporting Document PDF",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "min": 100,
+                        "max": 300
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "One readable PDF per applicable document requested by the official form, 100–300 KB. Do not merge unrelated certificates.",
+                        "हर मांगे गए दस्तावेज की अलग स्पष्ट PDF 100–300 KB रखें।"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "tgpsc_technical",
+            "slug": "tgpsc-technical-photo-signature-resizer-documents",
+            "name": "TGPSC Technical Recruitment 2026",
+            "category": "state_psc",
+            "aliases": [
+                "TGPSC Technical",
+                "TGPSC Technical Recruitment",
+                "TGPSC 08 G MS 2026",
+                "Telangana PSC Technical",
+                "TGPSC Technical 2026"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Scanned Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 100,
+                        "max": 200
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 450,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Recent photograph, no more than three months before last date of submission. JPG/PNG 100–200 KB; tool outputs JPG.",
+                        "फोटो 100–200 KB JPG/PNG, आवेदन की अंतिम तारीख से तीन महीने से अधिक पुरानी नहीं।"
+                    ]
+                },
+                "signature": {
+                    "label": "Candidate Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 30
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 150,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Own clear signature in black ink on white paper. JPG/JPEG 20–30 KB. JPG/PNG allowed; tool outputs JPG.",
+                        "सफेद कागज पर काली स्याही से अपने हस्ताक्षर JPG/JPEG 20–30 KB रखें।"
+                    ]
+                },
+                "live_photo": {
+                    "label": "Separate Live Photograph (official form)",
+                    "fileType": "none",
+                    "acceptedFormats": [],
+                    "captureMode": "live_camera",
+                    "required": true,
+                    "sizeKB": null,
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Complete the live photo capture in the official application separately; an uploaded photograph is not a substitute.",
+                        "अलग लाइव फोटो आधिकारिक फॉर्म में लें।"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "kea_agriculture",
+            "slug": "kea-agriculture-photo-signature-resizer-documents",
+            "name": "KEA Agriculture Officer / Assistant Agriculture Officer 2026",
+            "category": "state_psc",
+            "aliases": [
+                "KEA Agriculture",
+                "KEA Agriculture Officer",
+                "KEA Assistant Agriculture Officer",
+                "KEA AO AAO",
+                "KEA Agriculture 2026"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Recent Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 200
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 450,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Recent colour photo on white background, JPEG 50–200 KB. No fixed pixel dimensions verified.",
+                        "सफेद बैकग्राउंड पर हाल की फोटो JPEG 50–200 KB।"
+                    ]
+                },
+                "signature": {
+                    "label": "Candidate Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 70
+                    },
+                    "dimensionsPx": {
+                        "width": 350,
+                        "height": 150,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Own clear signature in black ink on white paper. JPG/JPEG 50–70 KB. JPEG 50–70 KB; no fixed pixel dimensions verified.",
+                        "सफेद कागज पर काली स्याही से अपने हस्ताक्षर JPG/JPEG 50–70 KB रखें।"
+                    ]
+                }
+            }
         }
     ]
 }

@@ -45,6 +45,13 @@ export function CropModal({
   const [aspect, setAspect] = useState<number | null>(defaultAspect);
   const [croppedPixels, setCroppedPixels] = useState<CropArea | null>(null);
   const [processing, setProcessing] = useState(false);
+  const [captureDate, setCaptureDate] = useState('');
+  const [alreadyPrinted, setAlreadyPrinted] = useState(false);
+  const [dateError, setDateError] = useState('');
+  const today = new Date();
+  const dateText = (value: Date) => `${value.getFullYear()}-${String(value.getMonth()+1).padStart(2,'0')}-${String(value.getDate()).padStart(2,'0')}`;
+  const old = new Date(today.getFullYear(), today.getMonth() - 3, 1);
+  old.setDate(Math.min(today.getDate(), new Date(old.getFullYear(), old.getMonth() + 1, 0).getDate()));
 
   useEffect(() => {
     if (open) {
@@ -53,6 +60,9 @@ export function CropModal({
       setRotation(0);
       setAspect(dims ? dims.width / dims.height : 350 / 450);
       setCroppedPixels(null);
+      setCaptureDate('');
+      setAlreadyPrinted(false);
+      setDateError('');
     }
   }, [open, dims, imageUrl]);
 
@@ -77,9 +87,14 @@ export function CropModal({
       onClose();
       return;
     }
+    if (spec.actualCaptureDateRequired && (!/^\d{4}-\d{2}-\d{2}$/.test(captureDate) || captureDate > dateText(today) || captureDate < dateText(old))) {
+      setDateError('Enter the actual capture date within the last three months. वास्तविक फोटो की तारीख दें।');
+      return;
+    }
+    setDateError('');
     setProcessing(true);
     try {
-      const useConservativeBounds = ['jee_main_2027', 'barc_oces_dgfs_2027', 'rrb_group_d', 'cuet_pg_2027', 'nabard_grade_a', 'nscl_recruitment', 'bank_of_maharashtra_go', 'rcf_recruitment', 'ippb_cyber_security', 'nhpc_recruitment', 'up_police_si_asi', 'icg_ac_2028', 'ladakh_lssssb'].includes(examId);
+      const useConservativeBounds = ['jee_main_2027', 'barc_oces_dgfs_2027', 'rrb_group_d', 'cuet_pg_2027', 'nabard_grade_a', 'nscl_recruitment', 'bank_of_maharashtra_go', 'rcf_recruitment', 'ippb_cyber_security', 'nhpc_recruitment', 'up_police_si_asi', 'icg_ac_2028', 'ladakh_lssssb', 'crpf_paramedical', 'eastern_railway_apprentice', 'tgpsc_technical', 'kea_agriculture'].includes(examId);
       // BARC §5.1.9 requires a signature strictly above 10 KB.
       const processingMinKB = examId === 'barc_oces_dgfs_2027' && docKey === 'signature'
         ? 11 : effectiveMinKB;
@@ -88,6 +103,7 @@ export function CropModal({
         : effectiveMaxKB;
       const result = await processDocumentImage(file, spec, {
         crop: croppedPixels ?? undefined,
+        ...(spec.actualCaptureDateRequired && !alreadyPrinted ? { actualCaptureDate: captureDate } : {}),
         fileName: `${examId}_${docKey}`,
         ...(processingMinKB != null ? { minKB: processingMinKB } : {}),
         ...(processingMaxKB != null ? { maxKB: processingMaxKB } : {}),
@@ -145,7 +161,7 @@ export function CropModal({
         </div>
 
         {/* Cropper Stage */}
-        <div className="relative w-full h-72 sm:h-96 bg-[#111827]">
+        <div className={`relative w-full bg-[#111827] ${spec.actualCaptureDateRequired ? 'h-52 sm:h-72 shrink-0' : 'h-72 sm:h-96'}`}>
           <Cropper
             image={imageUrl}
             crop={crop}
@@ -160,7 +176,7 @@ export function CropModal({
         </div>
 
         {/* Controls */}
-        <div className="px-4 sm:px-5 py-4 border-t border-[#E5E7EB] space-y-3 bg-white">
+        <div className="px-4 sm:px-5 py-4 border-t border-[#E5E7EB] space-y-3 bg-white overflow-y-auto">
           <div className="flex items-center gap-3">
             <ZoomOut className="w-4 h-4 text-[#6B7280] shrink-0" />
             <input
@@ -204,6 +220,16 @@ export function CropModal({
             </div>
           )}
 
+          {spec.actualCaptureDateRequired && (
+            <div className="rounded-lg border border-[#E5E7EB] p-3 space-y-2 text-xs">
+              <label className="block font-medium">Actual photo capture date / फोटो खिंचवाने की वास्तविक तारीख
+                <input type="date" min={dateText(old)} max={dateText(today)} value={captureDate} onChange={e => { setCaptureDate(e.target.value); setDateError(''); }} className="block mt-1 w-full border rounded-md p-2" required />
+              </label>
+              <label className="flex items-center gap-2"><input type="checkbox" checked={alreadyPrinted} onChange={e => setAlreadyPrinted(e.target.checked)} /> Actual date is already printed on the photo; retain it.</label>
+              <p>Only enter the date the photo was actually taken. Check that the date and face are visible after cropping; we cannot verify when the photo was taken.</p>
+              {dateError && <p role="alert" className="text-red-700">{dateError}</p>}
+            </div>
+          )}
           <div className="flex items-center justify-end gap-2 pt-1">
             <button
               type="button"
