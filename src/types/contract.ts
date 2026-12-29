@@ -63,6 +63,8 @@ export interface DocumentSpec {
   pageSize: PageSize;
   dpi: number | null;
   specialTool: SpecialTool | null;
+  /** Require the user to confirm the actual date the photograph was taken. */
+  actualCaptureDateRequired?: boolean;
   rules: string[];
 }
 
@@ -132,6 +134,8 @@ export interface ImageProcessOptions {
   /** Fixed JPEG quality used when no KB range is given. Default 0.92. */
   quality?: number;
   crop?: CropArea;
+  /** User-confirmed capture date, rendered as a small legible strip. */
+  actualCaptureDate?: string;
   /** Default #FFFFFF. */
   backgroundColor?: string;
 }

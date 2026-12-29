@@ -137,6 +137,16 @@ export async function processImage(file: Blob, opts: ImageProcessOptions = {}): 
     const ctx = get2d(canvas);
     paintBackground(ctx, W, H, opts.backgroundColor ?? WHITE);
     drawContain(ctx, img.source, sx, sy, sw, sh, 0, 0, W, H);
+    if (opts.actualCaptureDate) {
+      const strip = Math.max(22, Math.round(H * 0.065));
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, H - strip, W, strip);
+      ctx.fillStyle = '#000000';
+      ctx.font = `bold ${Math.round(strip * 0.64)}px Arial, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(opts.actualCaptureDate.split('-').reverse().join('-'), W / 2, H - strip / 2, W - 12);
+    }
 
     const name = opts.fileName ?? (file as File).name ?? 'image';
     return await finalizeCanvas(canvas, { ...opts, fileName: name }, warnings);

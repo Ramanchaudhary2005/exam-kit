@@ -1,4 +1,4 @@
-// Run after npm run build. Verifies 49 canonical presets, the CDS guide,
+// Run after npm run build. Verifies 53 canonical presets, the CDS guide,
 // rendered metadata, indexable sitemap URLs and actual jump targets.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -26,7 +26,7 @@ const sitemap = fs.readFileSync(path.join(root, '.next/server/app/sitemap.xml.bo
 const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]));
 const site = 'https://examresizer.online';
 
-assert.equal(EXAMS.length, 49);
+assert.equal(EXAMS.length, 53);
 const canonicalExams = new Set();
 for (const exam of EXAMS) {
   const slug = getPrimaryRootSlugForExam(exam.id);
@@ -70,6 +70,22 @@ for (const [id, expected] of [["nabard_grade_a", {"photo": {"min": 20, "max": 50
   assert.equal(page.source.checked, '24 December 2026');
   if (exam.documents.live_photo) assert.equal(exam.documents.live_photo.captureMode, 'live_camera');
 }
+// Independently checked December 29 recruitment-specific ranges.
+for (const [id, expected] of Object.entries({"crpf_paramedical": {"photo": {"min": 50, "max": 100}, "signature": {"min": 50, "max": 100}, "certificate": {"min": 100, "max": 500}}, "eastern_railway_apprentice": {"photo": {"min": 20, "max": 50}, "signature": {"min": 10, "max": 40}, "left_thumb": {"min": 10, "max": 40}, "certificates_pdf": {"min": 100, "max": 300}}, "tgpsc_technical": {"photo": {"min": 100, "max": 200}, "signature": {"min": 20, "max": 30}, "live_photo": null}, "kea_agriculture": {"photo": {"min": 50, "max": 200}, "signature": {"min": 50, "max": 70}}})) {
+  const exam = EXAMS.find(e => e.id === id);
+  for (const [key, range] of Object.entries(expected)) assert.deepEqual(exam.documents[key].sizeKB, range);
+  const page = getSeoPageBySlug(getPrimaryRootSlugForExam(id));
+  assert.equal(page.source.checked, '29 December 2026');
+}
+assert.equal(EXAMS.find(e => e.id === 'crpf_paramedical').documents.photo.actualCaptureDateRequired, true);
+assert.equal(EXAMS.find(e => e.id === 'eastern_railway_apprentice').documents.photo.dpi, 100);
+assert.equal(EXAMS.find(e => e.id === 'tgpsc_technical').documents.live_photo.captureMode, 'live_camera');
+for (const [query, id] of [
+  ['सीआरपीएफ पैरामेडिकल फोटो', 'crpf_paramedical'],
+  ['पूर्वी रेलवे अप्रेंटिस हस्ताक्षर', 'eastern_railway_apprentice'],
+  ['टीजीपीएससी टेक्निकल फोटो', 'tgpsc_technical'],
+  ['केईए कृषि अधिकारी सिग्नेचर', 'kea_agriculture'],
+]) assert.equal(searchExams(query, 1)[0]?.exam.id, id, query);
 const pg = EXAMS.find(exam => exam.id === 'cuet_pg_2027');
 const pgPage = getSeoPageBySlug('cuet-pg-photo-signature-resizer');
 assert.equal(pgPage.examId, pg.id);
@@ -325,5 +341,5 @@ for (const url of sitemapUrls) {
   assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/i, url);
 }
 const canonicalExamPages = SEO_PAGES.filter(page => page.kind === 'exam' && getCanonicalSlugForPage(page) === page.slug);
-assert.equal(canonicalExamPages.length, 50, 'avoid duplicate photo/signature doorway pages');
+assert.equal(canonicalExamPages.length, 54, 'avoid duplicate photo/signature doorway pages');
 console.log(`SEO checks passed: ${canonicalExams.size} canonical preset pages + CDS guide, ${sitemapUrls.size} sitemap URLs, real rendered shortcut links, updated search-intent routes.`);

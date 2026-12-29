@@ -1,5 +1,9 @@
 /** Featured cycle-specific pages; keep URLs stable and labels descriptive. */
 export const FEATURED_EXAM_LINKS = [
+  {"href": "/crpf-paramedical-photo-signature-resizer", "label": "CRPF Paramedical Staff 2027 Photo & Signature Resizer", "detail": "Photo 50–100 KB with capture date • Signature 50–100 KB • Certificates 100–500 KB"},
+  {"href": "/eastern-railway-apprentice-photo-signature-resizer", "label": "Eastern Railway Act Apprentice 2026–27 Photo & Signature Resizer", "detail": "Photo 20–50 KB • Signature & left thumb 10–40 KB • PDF 100–300 KB"},
+  {"href": "/tgpsc-technical-photo-signature-resizer", "label": "TGPSC Technical Recruitment 2026 Photo & Signature Resizer", "detail": "Photo 100–200 KB • Signature 20–30 KB • Separate live photo guide"},
+  {"href": "/kea-agriculture-photo-signature-resizer", "label": "KEA Agriculture Officer / Assistant Agriculture Officer 2026 Photo & Signature Resizer", "detail": "Photo 50–200 KB • Signature 50–70 KB"},
   { href: '/barc-photo-signature-resizer', label: 'BARC OCES/DGFS 2027 Photo & Signature Resizer', detail: 'Photo 20–50 KB · Signature >10–20 KB' },
   { href: '/cds-photo-signature-resizer', label: 'CDS I 2027 Photo & Signature Resizer', detail: '3-signature sheet and live photo guidance' },
   { href: '/up-police-signature-resizer', label: 'UP Police Constable Photo & Signature Resizer', detail: 'Signature 30–50 KB · Live photo guidance' },

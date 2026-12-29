@@ -29,6 +29,10 @@ export function normalizeCuetPgQuery(query: string): string {
 /** Scope Hindi transliteration to the newly verified recruitment names. */
 export function normalizeNewRecruitmentQuery(query: string): string {
   let result = query;
+  result = result.replace(/(?:सीआरपीएफ|सी\s*आर\s*पी\s*एफ)\s*(?:पैरा\s*मेडिकल|पैरामेडिकल)/gu, " CRPF Paramedical ");
+  result = result.replace(/(?:ईस्टर्न\s*रेलवे|पूर्वी\s*रेलवे)\s*(?:अप्रेंटिस|अप्रेन्टिस|अपरेंटिस)/gu, " Eastern Railway Apprentice ");
+  result = result.replace(/(?:टीजीपीएससी|तेलंगाना\s*पीएससी)\s*(?:टेक्निकल|तकनीकी)/gu, " TGPSC Technical ");
+  result = result.replace(/(?:केईए|के\s*ई\s*ए)\s*(?:कृषि\s*अधिकारी|एग्रीकल्चर)/gu, " KEA Agriculture ");
   result = result.replace(/नाबार्ड(?:\s+ग्रेड\s*ए)?/gu, " NABARD Grade A ");
   result = result.replace(/नेशनल\s*सीड्स\s*कॉर्पोरेशन|राष्ट्रीय\s*बीज\s*निगम|एनएससीएल/gu, " National Seeds Corporation ");
   result = result.replace(/बैंक\s*ऑफ\s*महाराष्ट्र/gu, " Bank of Maharashtra ");
@@ -38,7 +42,7 @@ export function normalizeNewRecruitmentQuery(query: string): string {
   result = result.replace(/(?:यूपी|उत्तर\s*प्रदेश)\s*पुलिस\s*(?:एसआई|SI|एएसआई|ASI)(?:\s*(?:गोपनीय|लिपिक|लेखा))?/gu, " UP Police SI Confidential ");
   result = result.replace(/(?:इंडियन\s*)?कोस्ट\s*गार्ड(?:\s*(?:असिस्टेंट\s*कमांडेंट|एसी))?|भारतीय\s*तटरक्षक(?:\s*सहायक\s*कमांडेंट)?/gu, " Indian Coast Guard Assistant Commandant ");
   result = result.replace(/लद्दाख(?:\s*एलएसएसएसएसबी)?|एलएसएसएसएसबी/gu, " Ladakh LSSSSB ");
-  if (result === query && !/\b(?:NABARD|National Seeds Corporation|NSCL|Bank of Maharashtra|BOM|RCF(?:L)?|IPPB|India Post Payments Bank|NHPC|UP Police (?:SI|ASI)|UP (?:SI|ASI)|Indian Coast Guard|Coast Guard AC|ICG AC|ICG Assistant Commandant|CGCAT|Ladakh LSSSSB|LSSSSB)\b/iu.test(result)) return result;
+  if (result === query && !/\b(?:NABARD|National Seeds Corporation|NSCL|Bank of Maharashtra|BOM|RCF(?:L)?|IPPB|India Post Payments Bank|NHPC|UP Police (?:SI|ASI)|UP (?:SI|ASI)|Indian Coast Guard|Coast Guard AC|ICG AC|ICG Assistant Commandant|CGCAT|Ladakh LSSSSB|LSSSSB|CRPF Paramedical|Eastern Railway Apprentice|TGPSC Technical|KEA Agriculture)\b/iu.test(result)) return result;
   return result
     .replace(/हस्ताक्षर|सिग्नेचर/gu, ' signature ')
     .replace(/फोटो|फ़ोटो|इमेज|चित्र/gu, ' photo ')

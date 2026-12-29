@@ -27,6 +27,7 @@ export interface SeoPageConfig {
   documentKeys?: string[];
   searchName?: string;
   source?: { label: string; href: string; checked: string };
+  additionalSources?: { label: string; href: string }[];
   /** Target examId in src/data/exams.json */
   examId?: string;
   /** For dual_exam toggles (e.g., NEET + JEE) */
@@ -49,6 +50,184 @@ export interface SeoPageConfig {
 }
 
 export const SEO_PAGES: SeoPageConfig[] = [
+  {
+    "slug": "crpf-paramedical-photo-signature-resizer",
+    "kind": "exam",
+    "examId": "crpf_paramedical",
+    "primaryExamId": "crpf_paramedical",
+    "focusDocumentKey": "photo",
+    "h1": "CRPF Paramedical Staff 2027 Photo & Signature Resizer",
+    "heroSpecPill": "Photo 50–100 KB with capture date • Signature 50–100 KB • Certificates 100–500 KB",
+    "metaTitle": "CRPF Paramedical Staff 2027 Photo & Signature Resizer | ExamResizer",
+    "metaDescription": "CRPF Paramedical Staff 2027: Photo 50–100 KB with capture date • Signature 50–100 KB • Certificates 100–500 KB. Resize documents privately in your browser using the official requirements.",
+    "source": {
+      "label": "CRPF Paramedical Staff recruitment notice 340122026-630, item 11 and Annexure I",
+      "href": "https://rect.crpf.gov.in/Upload/Recruitment/NOTICE_FOR_RECRUITMENT_OF_PARA_MEDICAL_STAFF_IN_CRPF_340122026-630.pdf",
+      "checked": "29 December 2026"
+    },
+    "intro": "502 vacancies; published application dates 1–30 January 2027. Use the cycle-specific date-stamped photograph rather than the generic CRPF preset. फोटो और हस्ताक्षर 50–100 KB, और लागू प्रमाणपत्र 100–500 KB।",
+    "usageSteps": [
+      "Use a recent original photo; enter its actual capture date (not today’s date unless taken today).",
+      "Keep the date and face clearly visible in the downloaded 35×45 mm photo.",
+      "Prepare your own signature and applicable certificate files separately."
+    ],
+    "limitations": "350×450 px at 254 DPI represents 35×45 mm; the notice specifies physical size rather than fixed pixels. Recheck the actual date and legibility before uploading. The tool cannot establish when a photo was taken.",
+    "rejectionReasons": [
+      "Missing or false capture date, expired photo, hidden face or obscured date.",
+      "Wrong format or files outside the specified range."
+    ],
+    "faqs": [
+      {
+        "q": "What size is the CRPF Paramedical photo and signature?",
+        "a": "Both JPG/JPEG 50–100 KB. Photo 35×45 mm with actual capture date."
+      },
+      {
+        "q": "What if the photo already shows its date?",
+        "a": "Enter the genuine capture date, choose to preserve the existing printed date and ensure cropping does not hide it."
+      },
+      {
+        "q": "CRPF पैरामेडिकल फोटो और सिग्नेचर का साइज क्या है?",
+        "a": "फोटो 35×45 mm, 50–100 KB और वास्तविक तारीख स्पष्ट हो। हस्ताक्षर 50–100 KB JPG/JPEG; प्रमाणपत्र 100–500 KB।"
+      }
+    ],
+    "relatedSlugs": [
+      "crpf-image-resizer",
+      "all-government-exams",
+      "eastern-railway-apprentice-photo-signature-resizer"
+    ]
+  },
+  {
+    "slug": "eastern-railway-apprentice-photo-signature-resizer",
+    "kind": "exam",
+    "examId": "eastern_railway_apprentice",
+    "primaryExamId": "eastern_railway_apprentice",
+    "focusDocumentKey": "photo",
+    "h1": "Eastern Railway Act Apprentice 2026–27 Photo & Signature Resizer",
+    "heroSpecPill": "Photo 20–50 KB • Signature & left thumb 10–40 KB • PDF 100–300 KB",
+    "metaTitle": "Eastern Railway Act Apprentice 2026–27 Photo & Signature Resizer | ExamResizer",
+    "metaDescription": "Eastern Railway Act Apprentice 2026–27: Photo 20–50 KB • Signature & left thumb 10–40 KB • PDF 100–300 KB. Resize documents privately in your browser using the official requirements.",
+    "source": {
+      "label": "Eastern Railway Act Apprentice 2026–27 official upload guidelines",
+      "href": "https://rrcrecruit.co.in/ActAprt2627Lv01/guidelines.aspx",
+      "checked": "29 December 2026"
+    },
+    "intro": "Applications 22 December 2026 (10:00) to 21 January 2027 (18:00), as published. Prepare each upload separately. रेलवे अप्रेंटिस फोटो, हस्ताक्षर, बाएं अंगूठे का निशान और दस्तावेजों की PDF अलग तैयार करें।",
+    "usageSteps": [
+      "Crop a recent square photograph to approximately 138×138 px at 100 DPI.",
+      "Crop just the signature and thumb impression, each at 100 DPI.",
+      "Create separate PDFs for documents requested by the official form."
+    ],
+    "limitations": "Only the photo has a published physical dimension; signature and thumb dimensions shown are suggested crop sizes.",
+    "additionalSources": [{"label": "Eastern Railway official recruitment notification", "href": "https://rrcer.org/Notification%20of%20Act%20Apprentices%202026-27_Final.pdf"}],
+    "rejectionReasons": [
+      "Wrong thumb, blurred signature or mixed up upload slots.",
+      "Incorrect photo shape, DPI or KB range."
+    ],
+    "faqs": [
+      {
+        "q": "What size is the Eastern Railway Apprentice photo?",
+        "a": "3.5×3.5 cm, 100 DPI, JPG/JPEG 20–50 KB (about 138×138 px)."
+      },
+      {
+        "q": "What size are the signature, thumb and PDF?",
+        "a": "Signature and left thumb each 10–40 KB JPEG at 100 DPI; requested PDFs 100–300 KB."
+      },
+      {
+        "q": "ईस्टर्न रेलवे अप्रेंटिस फोटो और हस्ताक्षर का साइज?",
+        "a": "फोटो 20–50 KB, हस्ताक्षर और बाएं अंगूठे का निशान 10–40 KB, 100 DPI; PDF 100–300 KB।"
+      }
+    ],
+    "relatedSlugs": [
+      "rrb-ntpc-image-resizer",
+      "rrb-group-d-photo-signature-resizer",
+      "all-government-exams"
+    ]
+  },
+  {
+    "slug": "tgpsc-technical-photo-signature-resizer",
+    "kind": "exam",
+    "examId": "tgpsc_technical",
+    "primaryExamId": "tgpsc_technical",
+    "focusDocumentKey": "photo",
+    "h1": "TGPSC Technical Recruitment 2026 Photo & Signature Resizer",
+    "heroSpecPill": "Photo 100–200 KB • Signature 20–30 KB • Separate live photo guide",
+    "metaTitle": "TGPSC Technical Recruitment 2026 Photo & Signature Resizer | ExamResizer",
+    "metaDescription": "TGPSC Technical Recruitment 2026: Photo 100–200 KB • Signature 20–30 KB • Separate live photo guide. Resize documents privately in your browser using the official requirements.",
+    "source": {
+      "label": "TGPSC notification 08/G/MS/2026, §7.1 Step II and Annexure VI p.45",
+      "href": "https://websitenew.tgpsc.gov.in/preview/UFJFU1NOT1RFL05PVElGTi0wOEdNUzIwMjYtMjExMjIwMjYyMDI2MTIyMTIwMDEzOS5wZGZhY2Nlc3N0aW1lPTIwMjctMDYtMzA=r95v17a0y2d8i13v",
+      "checked": "29 December 2026"
+    },
+    "intro": "235 technical posts; published window 23 December 2026 to 20 January 2027, 17:00. TGPSC OTR and live photo must be completed in the official portal. फोटो और हस्ताक्षर तैयार करने के बाद अलग लाइव फोटो आधिकारिक फॉर्म में दें।",
+    "usageSteps": [
+      "Upload a recent photo and your own signature to their separate local slots.",
+      "Download JPGs in the indicated size range.",
+      "Use the official application for OTR and separate live capture."
+    ],
+    "limitations": "No fixed pixel sizes or certificate PDF size verified. Suggested crop sizes are not official requirements. Follow the portal for all other documents.",
+    "rejectionReasons": [
+      "Treating the prepared photograph as a substitute for the separate live photograph.",
+      "Uploading files outside the official KB range."
+    ],
+    "faqs": [
+      {
+        "q": "What are the TGPSC Technical photo and signature sizes?",
+        "a": "Photo 100–200 KB and signature 20–30 KB, JPG/PNG; this tool outputs JPG."
+      },
+      {
+        "q": "Is live photo required?",
+        "a": "Yes, the application specifies separate live capture in Step II."
+      },
+      {
+        "q": "टीजीपीएससी टेक्निकल फोटो और हस्ताक्षर का साइज?",
+        "a": "फोटो 100–200 KB, हस्ताक्षर 20–30 KB; अलग लाइव फोटो आधिकारिक फॉर्म में लें।"
+      }
+    ],
+    "relatedSlugs": [
+      "all-government-exams",
+      "kea-agriculture-photo-signature-resizer"
+    ]
+  },
+  {
+    "slug": "kea-agriculture-photo-signature-resizer",
+    "kind": "exam",
+    "examId": "kea_agriculture",
+    "primaryExamId": "kea_agriculture",
+    "focusDocumentKey": "photo",
+    "h1": "KEA Agriculture Officer / Assistant Agriculture Officer 2026 Photo & Signature Resizer",
+    "heroSpecPill": "Photo 50–200 KB • Signature 50–70 KB",
+    "metaTitle": "KEA Agriculture Officer / Assistant Agriculture Officer 2026 Photo & Signature Resizer | ExamResizer",
+    "metaDescription": "KEA Agriculture Officer / Assistant Agriculture Officer 2026: Photo 50–200 KB • Signature 50–70 KB. Resize documents privately in your browser using the official requirements.",
+    "source": {
+      "label": "KEA Agriculture Officer / Assistant Agriculture Officer RPC notice, p.13 (§§22–23)",
+      "href": "https://cetonline.karnataka.gov.in/keawebentry456/agrirpc2026/RPCNotificatioAOAAO17122026kannada.pdf#page=13",
+      "checked": "29 December 2026"
+    },
+    "intro": "Common upload rules for RPC (1,082 posts) and Kalyana Karnataka (304 posts). Published application closes 31 December 2026; fee deadline 1 January 2027. Check the active portal for any extension. फोटो JPEG 50–200 KB, हस्ताक्षर JPEG 50–70 KB।",
+    "usageSteps": [
+      "Prepare a recent white-background JPEG photograph and your own black-ink signature on white paper.",
+      "Download each file separately and verify its clarity."
+    ],
+    "limitations": "No fixed pixels verified; shown pixel sizes are suggestions. The application status is based on the published dates, not a guarantee of current availability.",
+    "additionalSources": [{"label": "KEA Kalyana Karnataka official notice, p.13", "href": "https://cetonline.karnataka.gov.in/keawebentry456/agrikk2026/KKNotificatioAOAAO17122026kannada.pdf#page=13"}],
+    "rejectionReasons": [
+      "Wrong file format, unclear photograph or signature outside KB range."
+    ],
+    "faqs": [
+      {
+        "q": "What are the KEA Agriculture upload sizes?",
+        "a": "Photo JPEG 50–200 KB; signature JPEG 50–70 KB. Same checked limits for RPC and KK."
+      },
+      {
+        "q": "KEA कृषि अधिकारी फोटो और हस्ताक्षर का साइज़ क्या है?",
+        "a": "फोटो 50–200 KB JPEG, हस्ताक्षर 50–70 KB JPEG। सफेद पृष्ठभूमि और काली स्याही का हस्ताक्षर रखें।"
+      }
+    ],
+    "relatedSlugs": [
+      "all-government-exams",
+      "tgpsc-technical-photo-signature-resizer"
+    ]
+  },
   {
     "slug": "nabard-grade-a-photo-signature-resizer",
     "kind": "exam",
@@ -1760,7 +1939,7 @@ for (const exam of EXAMS) {
   const slug = PRIMARY_EXAM_SLUG_MAP.get(exam.id);
   const page = SEO_PAGES.find((candidate) => candidate.slug === slug);
   if (!page) throw new Error(`Missing canonical SEO page for ${exam.id}`);
-  if (!['jee_main_2027', 'barc_oces_dgfs_2027', 'rrb_group_d', 'cuet_pg_2027', 'nabard_grade_a', 'nscl_recruitment', 'bank_of_maharashtra_go', 'rcf_recruitment', 'ippb_cyber_security', 'nhpc_recruitment', 'up_police_si_asi', 'icg_ac_2028', 'ladakh_lssssb'].includes(exam.id)) {
+  if (!['jee_main_2027', 'barc_oces_dgfs_2027', 'rrb_group_d', 'cuet_pg_2027', 'nabard_grade_a', 'nscl_recruitment', 'bank_of_maharashtra_go', 'rcf_recruitment', 'ippb_cyber_security', 'nhpc_recruitment', 'up_police_si_asi', 'icg_ac_2028', 'ladakh_lssssb', 'crpf_paramedical', 'eastern_railway_apprentice', 'tgpsc_technical', 'kea_agriculture'].includes(exam.id)) {
     page.h1 = getExamSearchHeading(exam);
     page.metaTitle = getExamSearchTitle(exam);
     page.metaDescription = getExamSearchDescription(exam);
