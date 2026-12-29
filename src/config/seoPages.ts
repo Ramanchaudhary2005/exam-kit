@@ -27,6 +27,7 @@ export interface SeoPageConfig {
   documentKeys?: string[];
   searchName?: string;
   source?: { label: string; href: string; checked: string };
+  additionalSources?: { label: string; href: string }[];
   /** Target examId in src/data/exams.json */
   examId?: string;
   /** For dual_exam toggles (e.g., NEET + JEE) */
@@ -116,7 +117,8 @@ export const SEO_PAGES: SeoPageConfig[] = [
       "Crop just the signature and thumb impression, each at 100 DPI.",
       "Create separate PDFs for documents requested by the official form."
     ],
-    "limitations": "Only the photo has a published physical dimension; signature and thumb dimensions shown are suggested crop sizes. Official notification: https://rrcer.org/Notification%20of%20Act%20Apprentices%202026-27_Final.pdf.",
+    "limitations": "Only the photo has a published physical dimension; signature and thumb dimensions shown are suggested crop sizes.",
+    "additionalSources": [{"label": "Eastern Railway official recruitment notification", "href": "https://rrcer.org/Notification%20of%20Act%20Apprentices%202026-27_Final.pdf"}],
     "rejectionReasons": [
       "Wrong thumb, blurred signature or mixed up upload slots.",
       "Incorrect photo shape, DPI or KB range."
@@ -206,7 +208,8 @@ export const SEO_PAGES: SeoPageConfig[] = [
       "Prepare a recent white-background JPEG photograph and your own black-ink signature on white paper.",
       "Download each file separately and verify its clarity."
     ],
-    "limitations": "No fixed pixels verified; shown pixel sizes are suggestions. KK notice: https://cetonline.karnataka.gov.in/keawebentry456/agrikk2026/KKNotificatioAOAAO17122026kannada.pdf#page=13. The application status is based on the published dates, not a guarantee of current availability.",
+    "limitations": "No fixed pixels verified; shown pixel sizes are suggestions. The application status is based on the published dates, not a guarantee of current availability.",
+    "additionalSources": [{"label": "KEA Kalyana Karnataka official notice, p.13", "href": "https://cetonline.karnataka.gov.in/keawebentry456/agrikk2026/KKNotificatioAOAAO17122026kannada.pdf#page=13"}],
     "rejectionReasons": [
       "Wrong file format, unclear photograph or signature outside KB range."
     ],

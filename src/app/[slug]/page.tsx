@@ -116,6 +116,7 @@ export default async function SeoLandingPage({ params }: PageProps) {
         <aside className="max-w-3xl w-full mx-auto px-4 sm:px-6 pt-3">
           <div className="rounded-xl border border-[#BFDBFE] bg-[#F0F7FF] px-4 py-3 text-xs text-[#1E3A8A] leading-relaxed">
             <a className="font-semibold underline" href={page.source.href} target="_blank" rel="noopener noreferrer">{page.source.label}</a>
+            {page.additionalSources?.map(source => <a key={source.href} className="block font-semibold underline mt-1" href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a>)}
             <span className="block">Notice checked {page.source.checked}. Follow the live portal instructions for exact file sizes; the tool displays existing exam presets.</span>
           </div>
         </aside>
