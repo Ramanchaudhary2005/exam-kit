@@ -4890,6 +4890,299 @@
                     ]
                 }
             }
+        },
+        {
+            "id": "uiic_assistant",
+            "slug": "uiic-assistant-photo-signature-resizer-documents",
+            "name": "UIIC Assistant 2026–27",
+            "category": "banking",
+            "aliases": [
+                "UIIC Assistant",
+                "UIIC Assistant 2026",
+                "UIIC Assistant 2027",
+                "United India Insurance Assistant",
+                "UIIC"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Scanned Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 200,
+                        "height": 230,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Recent colour passport photo, JPEG 20–50 KB; 200×230 px preferred. Light background. Separate live capture is required.",
+                        "फोटो JPEG 20–50 KB, 200×230 px बेहतर; अलग लाइव फोटो भी लें।"
+                    ]
+                },
+                "live_photo": {
+                    "label": "Live Photograph (official application)",
+                    "fileType": "none",
+                    "acceptedFormats": [],
+                    "captureMode": "live_camera",
+                    "required": true,
+                    "sizeKB": null,
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Take the live photograph directly in the official application; a saved photo is not a substitute.",
+                        "लाइव फोटो आधिकारिक फॉर्म में ही लें।"
+                    ]
+                },
+                "signature": {
+                    "label": "Candidate Signature (check portal size)",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": null,
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Sign in black ink on white paper; not in capital letters. The current official guide does not state numeric size or dimensions. This is a JPG preparation tool, not a verified size preset; use the adjustable Image Resizer after checking the live form.",
+                        "काली स्याही से सफेद कागज पर हस्ताक्षर करें। साइज की पुष्टि फॉर्म में करें; कोई निश्चित KB सीमा उपलब्ध नहीं है।"
+                    ]
+                },
+                "left_thumb": {
+                    "label": "Left Thumb Impression",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 240,
+                        "height": 240,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "JPEG 20–50 KB, preferred 240×240 px at 200 DPI; left thumb impression in black or blue ink on white paper.",
+                        "बाएं अंगूठे का निशान JPEG 20–50 KB; 240×240 px, 200 DPI बेहतर।"
+                    ]
+                },
+                "handwritten_declaration": {
+                    "label": "Handwritten Declaration",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 100
+                    },
+                    "dimensionsPx": {
+                        "width": 800,
+                        "height": 400,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "JPEG 50–100 KB, preferred 800×400 px at 200 DPI. Write the official declaration in your own handwriting in English, not capital letters; black ink on white paper.",
+                        "अपने हाथ से अंग्रेजी में घोषणा लिखें; JPEG 50–100 KB, 800×400 px, 200 DPI बेहतर।"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "madras_high_court",
+            "slug": "madras-high-court-photo-signature-resizer-documents",
+            "name": "Madras High Court Recruitment 2026–27",
+            "category": "state_patwari_clerk",
+            "aliases": [
+                "Madras High Court",
+                "MHC Recruitment",
+                "Madras High Court 212 2026",
+                "Madras High Court Typist",
+                "Madras High Court Junior Transcriptor"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Recent Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 200,
+                        "height": 230,
+                        "strict": true
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "JPG 20–50 KB, width 200 × height 230 px. Professionally taken colour photo not more than three months old; no selfie or mobile-camera photo.",
+                        "JPG फोटो 20–50 KB, 200×230 px; तीन महीने से ज्यादा पुरानी या सेल्फी नहीं।"
+                    ]
+                },
+                "signature": {
+                    "label": "Candidate Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "max": 19
+                    },
+                    "dimensionsPx": {
+                        "width": 140,
+                        "height": 60,
+                        "strict": true
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "JPG strictly below 20 KB, 140×60 px. Tool safely targets no more than 19 KB; no official minimum stated.",
+                        "हस्ताक्षर JPG 140×60 px और 20 KB से कम; सुरक्षित लक्ष्य 19 KB तक।"
+                    ]
+                },
+                "certificates_pdf": {
+                    "label": "Individual Grayscale Certificate PDF",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "max": 199
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Each applicable certificate/document separately in grayscale PDF, strictly below 200 KB. Tool targets no more than 199 KB; verify legibility.",
+                        "हर लागू प्रमाणपत्र अलग ग्रेस्केल PDF, 200 KB से कम। पढ़ने योग्य होना चाहिए।"
+                    ],
+                    "grayscale": true
+                }
+            }
+        },
+        {
+            "id": "jkssb_si",
+            "slug": "jkssb-si-signature-resizer-documents",
+            "name": "JKSSB Sub-Inspector / SI Telecom 2026–27",
+            "category": "police",
+            "aliases": [
+                "JKSSB SI",
+                "JKSSB Sub Inspector",
+                "JKSSB SI Telecom",
+                "JKSSB 14 2026",
+                "JK Police SI",
+                "Jammu Kashmir Sub Inspector"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Live Photograph (official application)",
+                    "fileType": "none",
+                    "acceptedFormats": [],
+                    "captureMode": "live_camera",
+                    "required": true,
+                    "sizeKB": null,
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Take the live photograph directly in the official application; a saved photo is not a substitute.",
+                        "लाइव फोटो आधिकारिक फॉर्म में ही लें।"
+                    ]
+                },
+                "signature": {
+                    "label": "Candidate Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 20
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Signature 10–20 KB under notice 14/2026. No fixed pixel dimensions or format stated; this tool outputs JPG. Check the live portal before submitting.",
+                        "हस्ताक्षर 10–20 KB; पिक्सेल और फॉर्मेट पोर्टल में जांचें।"
+                    ]
+                },
+                "certificates_pdf": {
+                    "label": "Individual Category / Qualification / Experience PDF",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "max": 200
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Upload each applicable category or self-attested qualification/experience certificate requested by the official form as a PDF not exceeding 200 KB. Check any smaller slot-specific limits when the portal opens.",
+                        "प्रत्येक लागू प्रमाणपत्र अलग PDF 200 KB तक; पोर्टल की विशेष सीमा जांचें।"
+                    ]
+                }
+            }
         }
     ]
 }
