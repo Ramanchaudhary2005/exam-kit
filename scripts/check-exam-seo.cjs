@@ -1,4 +1,4 @@
-// Run after npm run build. Verifies 53 canonical presets, the CDS guide,
+// Run after npm run build. Verifies 56 canonical presets, the CDS guide,
 // rendered metadata, indexable sitemap URLs and actual jump targets.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -26,7 +26,7 @@ const sitemap = fs.readFileSync(path.join(root, '.next/server/app/sitemap.xml.bo
 const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]));
 const site = 'https://examresizer.online';
 
-assert.equal(EXAMS.length, 53);
+assert.equal(EXAMS.length, 56);
 const canonicalExams = new Set();
 for (const exam of EXAMS) {
   const slug = getPrimaryRootSlugForExam(exam.id);
@@ -298,6 +298,28 @@ for (const [query, examId, suffix] of [
   assert.equal(getExamSearchHref(examId, query), suffix);
 }
 
+// December 30: independent cycle-specific rules, no invented signature sizes.
+const uiic = EXAMS.find(e => e.id === 'uiic_assistant');
+assert.equal(uiic.documents.signature.sizeKB, null);
+assert.equal(uiic.documents.signature.dimensionsPx, null);
+assert.equal(uiic.documents.live_photo.captureMode, 'live_camera');
+assert.deepEqual(uiic.documents.left_thumb.sizeKB, { min: 20, max: 50 });
+assert.deepEqual(uiic.documents.handwritten_declaration.sizeKB, { min: 50, max: 100 });
+const mhc = EXAMS.find(e => e.id === 'madras_high_court');
+assert.deepEqual(mhc.documents.photo.dimensionsPx, { width: 200, height: 230, strict: true });
+assert.deepEqual(mhc.documents.signature.dimensionsPx, { width: 140, height: 60, strict: true });
+assert.equal(mhc.documents.signature.sizeKB.max, 19);
+assert.equal(mhc.documents.certificates_pdf.sizeKB.max, 199);
+assert.equal(mhc.documents.certificates_pdf.grayscale, true);
+const jk = EXAMS.find(e => e.id === 'jkssb_si');
+assert.equal(jk.documents.photo.fileType, 'none');
+assert.deepEqual(jk.documents.signature.sizeKB, { min: 10, max: 20 });
+assert.equal(jk.documents.signature.dimensionsPx, null);
+assert.equal(jk.documents.certificates_pdf.sizeKB.max, 200);
+for (const [query, id] of [['यूआईआईसी असिस्टेंट हस्ताक्षर','uiic_assistant'], ['मद्रास हाई कोर्ट फोटो','madras_high_court'], ['जेकेएसएसबी एसआई सिग्नेचर','jkssb_si']]) {
+  assert.equal(searchExams(query, 1)[0]?.exam.id, id);
+  assert.ok(getExamSearchHref(id, query).startsWith('/' + getPrimaryRootSlugForExam(id) + '#exam-doc-'));
+}
 // Check both search intents for each primary, existing exam alias. The
 // destination remains a single page with different anchors per document.
 for (const exam of EXAMS) {
@@ -341,5 +363,5 @@ for (const url of sitemapUrls) {
   assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/i, url);
 }
 const canonicalExamPages = SEO_PAGES.filter(page => page.kind === 'exam' && getCanonicalSlugForPage(page) === page.slug);
-assert.equal(canonicalExamPages.length, 54, 'avoid duplicate photo/signature doorway pages');
+assert.equal(canonicalExamPages.length, 57, 'avoid duplicate photo/signature doorway pages');
 console.log(`SEO checks passed: ${canonicalExams.size} canonical preset pages + CDS guide, ${sitemapUrls.size} sitemap URLs, real rendered shortcut links, updated search-intent routes.`);

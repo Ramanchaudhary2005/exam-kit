@@ -51,6 +51,156 @@ export interface SeoPageConfig {
 
 export const SEO_PAGES: SeoPageConfig[] = [
   {
+    "slug": "uiic-assistant-photo-signature-resizer",
+    "kind": "exam",
+    "examId": "uiic_assistant",
+    "primaryExamId": "uiic_assistant",
+    "focusDocumentKey": "photo",
+    "h1": "UIIC Assistant 2026–27 Photo & Signature Resizer",
+    "heroSpecPill": "Photo 20–50 KB • Thumb 20–50 KB • Declaration 50–100 KB • Signature size: check portal",
+    "metaTitle": "UIIC Assistant 2026–27 Photo & Signature Resizer | ExamResizer",
+    "metaDescription": "Photo 20–50 KB • Thumb 20–50 KB • Declaration 50–100 KB • Signature size: check portal. Prepare documents privately in your browser for UIIC Assistant 2026–27.",
+    "source": {
+      "label": "UIIC Assistant official IBPS scanning and upload guide",
+      "href": "https://ibpsreg.ibps.in/uiiclajul26/uploads/loadpdf.php?file=k7m5p+fQ15e9w9TWzcrP39WYoJS+pdGTpaeV6Kqlcg%3D%3D&t=1LHArOLA2di0yczXwNDa083LmNWypw%3D%3D",
+      "checked": "30 December 2026"
+    },
+    "additionalSources": [
+      {
+        "label": "Official UIIC Assistant application portal",
+        "href": "https://ibpsreg.ibps.in/uiiclajul26/"
+      }
+    ],
+    "intro": "Application window 26 December 2026–14 January 2027. Prepare the scanned photograph, thumb impression and handwritten declaration, then complete the separate live photo. यूआईआईसी असिस्टेंट फोटो, हस्ताक्षर, अंगूठा और घोषणा के लिए गाइड।",
+    "usageSteps": [
+      "Crop the photo and thumb impression to the preferred dimensions.",
+      "Write and scan the declaration yourself.",
+      "Check the actual signature upload field and use the adjustable Image Resizer for its size."
+    ],
+    "limitations": "The current official scanning guide omits numerical signature requirements. No guessed signature KB or pixel preset is applied. Preferred image dimensions are not mandatory. The live photo must be taken in the application.",
+    "rejectionReasons": [
+      "Unreadable signature, capital-letter signature or declaration, incorrect file size.",
+      "Missing separate live photo."
+    ],
+    "faqs": [
+      {
+        "q": "What size is the UIIC Assistant photo?",
+        "a": "JPEG 20–50 KB, preferably 200×230 px. A separate live photo is also required."
+      },
+      {
+        "q": "What is the UIIC Assistant signature size?",
+        "a": "The current official guide does not specify a numerical limit; check the active form. Use the Image Resizer with the confirmed limit."
+      },
+      {
+        "q": "UIIC असिस्टेंट अंगूठा और घोषणा का साइज क्या है?",
+        "a": "अंगूठा JPEG 20–50 KB और घोषणा 50–100 KB; हस्ताक्षर का साइज पोर्टल से जांचें।"
+      }
+    ],
+    "relatedSlugs": [
+      "banking-exam-resizer",
+      "all-government-exams",
+      "image-compressor"
+    ]
+  },
+  {
+    "slug": "madras-high-court-photo-signature-resizer",
+    "kind": "exam",
+    "examId": "madras_high_court",
+    "primaryExamId": "madras_high_court",
+    "focusDocumentKey": "photo",
+    "h1": "Madras High Court 2026–27 Photo & Signature Resizer",
+    "heroSpecPill": "Photo 20–50 KB (200×230) • Signature <20 KB (140×60) • Grayscale PDF <200 KB",
+    "metaTitle": "Madras High Court 2026–27 Photo & Signature Resizer | ExamResizer",
+    "metaDescription": "Photo 20–50 KB (200×230) • Signature <20 KB (140×60) • Grayscale PDF <200 KB. Prepare documents privately in your browser for Madras High Court Recruitment 2026–27.",
+    "source": {
+      "label": "Madras High Court notification 212/2026 (issuer)",
+      "href": "https://www.mhc.tn.gov.in/recruitment/docs/NOTIFICATION%20for%20Junior%20Transcriptor%2C%20Bearer%2C%20Transport%20Assistant%20-2026.pdf",
+      "checked": "30 December 2026"
+    },
+    "additionalSources": [
+      {
+        "label": "Madras High Court Common Instructions, pp. 6–8 (mirrored issuer document)",
+        "href": "https://assets.verandarace.com/Blog/Madras-High-Court-Recruitment-2026-Common-Instructions-Veranda-RACE.pdf#page=6"
+      }
+    ],
+    "intro": "143 vacancies including Junior Transcriptor/Typist and other posts; application closes 27 January 2027. Photo and signature are fixed-size JPGs. मद्रास हाई कोर्ट फोटो 20–50 KB, हस्ताक्षर 20 KB से कम और ग्रेस्केल PDF 200 KB से कम।",
+    "usageSteps": [
+      "Use a professionally taken recent photograph.",
+      "Crop the signature to 140×60 px.",
+      "Prepare each requested document separately as a readable grayscale PDF."
+    ],
+    "limitations": "The Common Instructions were checked via the mirrored issuer PDF (pages 6–8); the issuer direct PDF was unavailable. Strict below-limit requirements are implemented with conservative 19 KB and 199 KB caps. Grayscale PDF pages are rasterised; check legibility. The official application recommends a desktop/laptop.",
+    "rejectionReasons": [
+      "Selfie, old photo or incorrect exact pixel dimensions.",
+      "Signature at or above 20 KB; colour PDF or PDF at or above 200 KB."
+    ],
+    "faqs": [
+      {
+        "q": "What are the Madras High Court photo and signature dimensions?",
+        "a": "Photo 200×230 px, JPG 20–50 KB; signature 140×60 px, JPG below 20 KB."
+      },
+      {
+        "q": "Can I submit a colour certificate PDF?",
+        "a": "The common instructions require grayscale PDF below 200 KB per applicable document. This tool converts to grayscale and compresses."
+      },
+      {
+        "q": "मद्रास हाई कोर्ट हस्ताक्षर का साइज कितना है?",
+        "a": "140×60 px JPG, 20 KB से कम। PDF ग्रेस्केल और 200 KB से कम।"
+      }
+    ],
+    "relatedSlugs": [
+      "all-government-exams",
+      "signature-resizer",
+      "compress-pdf-to-200kb"
+    ]
+  },
+  {
+    "slug": "jkssb-si-signature-resizer",
+    "kind": "exam",
+    "examId": "jkssb_si",
+    "primaryExamId": "jkssb_si",
+    "focusDocumentKey": "signature",
+    "h1": "JKSSB SI 2026–27 Signature Resizer & Live Photo Guide",
+    "heroSpecPill": "Signature 10–20 KB • Applicable PDFs up to 200 KB • Live photo",
+    "metaTitle": "JKSSB SI 2026–27 Signature Resizer & Live Photo Guide | ExamResizer",
+    "metaDescription": "Signature 10–20 KB • Applicable PDFs up to 200 KB • Live photo. Prepare documents privately in your browser for JKSSB Sub-Inspector / SI Telecom 2026–27.",
+    "source": {
+      "label": "JKSSB advertisement 14/2026, section 16(f), page 10",
+      "href": "https://jkssb.nic.in/Pdf/Advertisement_Notification_14OF2026_26122026.pdf",
+      "checked": "30 December 2026"
+    },
+    "intro": "274 Sub-Inspector / SI Telecom vacancies; scheduled applications 22 January–20 February 2027. The notice requires a live photograph, not an uploaded photo. जेकेएसएसबी एसआई हस्ताक्षर 10–20 KB और लागू प्रमाणपत्र PDF 200 KB तक।",
+    "usageSteps": [
+      "Take your live photo in the official form.",
+      "Resize your signature to 10–20 KB.",
+      "Prepare each requested self-attested qualification, experience or category certificate separately."
+    ],
+    "limitations": "No signature pixel dimensions or format are stated in the notice. JPG is the tool output, not a verified mandatory format. Check specific upload fields when the portal opens, including any smaller PDF limits.",
+    "rejectionReasons": [
+      "Attempting to substitute an uploaded photo for live capture.",
+      "Signature outside 10–20 KB or certificate PDF above the applicable limit."
+    ],
+    "faqs": [
+      {
+        "q": "What is the JKSSB SI signature size?",
+        "a": "10–20 KB per advertisement 14/2026; check exact format and dimensions on the live portal."
+      },
+      {
+        "q": "Does JKSSB SI require an uploaded photo?",
+        "a": "No saved photo replaces the live photo capture required by the notice."
+      },
+      {
+        "q": "जेकेएसएसबी SI सिग्नेचर और PDF साइज?",
+        "a": "हस्ताक्षर 10–20 KB, लागू प्रमाणपत्र PDF अधिकतम 200 KB; पोर्टल की विशेष सीमा जांचें।"
+      }
+    ],
+    "relatedSlugs": [
+      "all-government-exams",
+      "signature-resizer",
+      "compress-pdf-to-200kb"
+    ]
+  },
+  {
     "slug": "crpf-paramedical-photo-signature-resizer",
     "kind": "exam",
     "examId": "crpf_paramedical",
@@ -954,11 +1104,11 @@ export const SEO_PAGES: SeoPageConfig[] = [
     slug: 'all-government-exams',
     kind: 'directory',
     isSitelinkHub: true,
-    h1: 'All 49 Indian Exam Document Presets',
+    h1: `All ${EXAMS.length} Indian Exam Document Presets`,
     heroSpecPill: 'Central • Banking • Defence • NTA & Teaching • Police • Patwari & Clerk • State PSC',
-    metaTitle: 'All 49 Exam Photo & Signature Sizes | ExamResizer',
+    metaTitle: `All ${EXAMS.length} Exam Photo & Signature Sizes | ExamResizer`,
     metaDescription:
-      'Browse exact photo, signature, thumb impression and PDF upload sizes for all 49 Indian exam presets: UPSC, SSC, RRB, IBPS, AFCAT, NEET, JEE, GATE, BARC, UP Police, BPSC & more.',
+      `Browse photo, signature, thumb impression and PDF upload guidance for all ${EXAMS.length} Indian exam presets: UPSC, SSC, RRB, IBPS, AFCAT, NEET, JEE, GATE, BARC, UP Police, BPSC & more.`,
     rejectionReasons: [
       'Using outdated 2022–2023 blog pixel charts instead of current 2026–2027 OTR and Live Photo portal rules.',
       'Uploading scanned PDFs with owner/user passwords from DigiLocker or e-Aadhaar.',
@@ -967,7 +1117,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
     faqs: [
       {
         q: 'How many government exams are included in ExamResizer?',
-        a: 'ExamResizer covers 49 major Central, Banking, Defence, NTA/Teaching, State Police, Patwari/Clerk, and State PSC portals.',
+        a: `ExamResizer covers ${EXAMS.length} major Central, Banking, Defence, NTA/Teaching, State Police, Patwari/Clerk, and State PSC presets.`,
       },
       {
         q: 'Are my photos and Aadhaar/marksheet PDFs uploaded to any server?',

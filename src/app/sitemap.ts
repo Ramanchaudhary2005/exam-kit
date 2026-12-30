@@ -25,6 +25,8 @@ const TARGETED_SEO_UPDATES = new Set([
 ]);
 const DEC_29_EXAMS = new Set(['crpf-paramedical-photo-signature-resizer', 'eastern-railway-apprentice-photo-signature-resizer', 'tgpsc-technical-photo-signature-resizer', 'kea-agriculture-photo-signature-resizer']);
 
+const DEC_30_EXAMS = new Set(["uiic-assistant-photo-signature-resizer", "madras-high-court-photo-signature-resizer", "jkssb-si-signature-resizer"]);
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const homeEntry: MetadataRoute.Sitemap = [
     {
@@ -39,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
   const rootSeoEntries: MetadataRoute.Sitemap = canonicalSeoPages.map((page) => ({
     url: `${SITE_URL}/${page.slug}`,
-    ...(page.kind === 'exam' ? { lastModified: DEC_29_EXAMS.has(page.slug) ? '2026-12-29' : '2026-12-15' } : TARGETED_SEO_UPDATES.has(page.slug) ? { lastModified: '2026-12-12' } : {}),
+    ...(page.kind === 'exam' ? { lastModified: DEC_30_EXAMS.has(page.slug) ? '2026-12-30' : DEC_29_EXAMS.has(page.slug) ? '2026-12-29' : '2026-12-15' } : TARGETED_SEO_UPDATES.has(page.slug) ? { lastModified: '2026-12-12' } : {}),
     changeFrequency: 'weekly',
     priority:
       page.slug === 'up-police-signature-resizer' ? 0.9 : page.isSitelinkHub ? 0.9 : 0.85,

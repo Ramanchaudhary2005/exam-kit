@@ -65,6 +65,8 @@ export interface DocumentSpec {
   specialTool: SpecialTool | null;
   /** Require the user to confirm the actual date the photograph was taken. */
   actualCaptureDateRequired?: boolean;
+  /** Convert certificate PDFs to actual grayscale before export. */
+  grayscale?: boolean;
   rules: string[];
 }
 
@@ -169,6 +171,8 @@ export interface PdfCompressOptions {
   password?: string;
   /** Fit each rendered page inside the requested physical page size. */
   pageSize?: 'A4';
+  /** Force grayscale pages; never return the original colour PDF. */
+  grayscale?: boolean;
 }
 
 /** Output choice for `image_or_pdf` document slots. */

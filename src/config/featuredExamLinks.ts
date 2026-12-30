@@ -1,5 +1,8 @@
 /** Featured cycle-specific pages; keep URLs stable and labels descriptive. */
 export const FEATURED_EXAM_LINKS = [
+  {"href": "/uiic-assistant-photo-signature-resizer", "label": "UIIC Assistant 2026–27 Photo & Signature Resizer", "detail": "Photo 20–50 KB • Thumb 20–50 KB • Declaration 50–100 KB • Signature size: check portal"},
+  {"href": "/madras-high-court-photo-signature-resizer", "label": "Madras High Court 2026–27 Photo & Signature Resizer", "detail": "Photo 20–50 KB (200×230) • Signature <20 KB (140×60) • Grayscale PDF <200 KB"},
+  {"href": "/jkssb-si-signature-resizer", "label": "JKSSB SI 2026–27 Signature Resizer & Live Photo Guide", "detail": "Signature 10–20 KB • Applicable PDFs up to 200 KB • Live photo"},
   {"href": "/crpf-paramedical-photo-signature-resizer", "label": "CRPF Paramedical Staff 2027 Photo & Signature Resizer", "detail": "Photo 50–100 KB with capture date • Signature 50–100 KB • Certificates 100–500 KB"},
   {"href": "/eastern-railway-apprentice-photo-signature-resizer", "label": "Eastern Railway Act Apprentice 2026–27 Photo & Signature Resizer", "detail": "Photo 20–50 KB • Signature & left thumb 10–40 KB • PDF 100–300 KB"},
   {"href": "/tgpsc-technical-photo-signature-resizer", "label": "TGPSC Technical Recruitment 2026 Photo & Signature Resizer", "detail": "Photo 100–200 KB • Signature 20–30 KB • Separate live photo guide"},

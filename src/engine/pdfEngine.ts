@@ -191,7 +191,7 @@ export async function mergePdfs(files: Blob[], fileName = 'merged'): Promise<Pro
  */
 export async function compressPdf(file: Blob, opts: PdfCompressOptions = {}): Promise<ProcessedFileResult> {
   assertBrowser('PDF compression');
-  const { PDFDocument, rgb } = await import('pdf-lib');
+  const { PDFDocument, rgb, pushGraphicsState, popGraphicsState, concatTransformationMatrix, drawObject } = await import('pdf-lib');
   const doc = await openPdfjsDocument(file, opts.password);
   const presets = [
     { dpi: 150, q: 0.82 },
@@ -205,27 +205,41 @@ export async function compressPdf(file: Blob, opts: PdfCompressOptions = {}): Pr
   let best: Uint8Array<ArrayBuffer> | null = null;
   let usedDpi = presets[0].dpi;
 
-  for (const preset of presets) {
+  const attempts = opts.grayscale
+    ? [150, 120, 100, 90, 72].map(dpi => ({ dpi, q: 1 }))
+    : presets;
+  for (const preset of attempts) {
     const out = await PDFDocument.create();
     for (let p = 1; p <= doc.numPages; p++) {
       const page = await doc.getPage(p);
       const pts = page.getViewport({ scale: 1 });
       const canvas = await renderPage(page, preset.dpi);
-      const jpg = await canvasToJpegBytes(canvas, preset.q);
-      const img = await out.embedJpg(jpg);
       const pageWidth = opts.pageSize === 'A4' ? A4_PT.width : pts.width;
       const pageHeight = opts.pageSize === 'A4' ? A4_PT.height : pts.height;
       const pg = out.addPage([pageWidth, pageHeight]);
       pg.drawRectangle({ x: 0, y: 0, width: pageWidth, height: pageHeight, color: rgb(1, 1, 1) });
-      const scale = Math.min(pageWidth / img.width, pageHeight / img.height);
-      const drawWidth = img.width * scale;
-      const drawHeight = img.height * scale;
-      pg.drawImage(img, {
-        x: (pageWidth - drawWidth) / 2,
-        y: (pageHeight - drawHeight) / 2,
-        width: drawWidth,
-        height: drawHeight,
-      });
+      const scale = Math.min(pageWidth / canvas.width, pageHeight / canvas.height);
+      const drawWidth = canvas.width * scale;
+      const drawHeight = canvas.height * scale;
+      const x = (pageWidth - drawWidth) / 2;
+      const y = (pageHeight - drawHeight) / 2;
+      if (opts.grayscale) {
+        const pixels = get2d(canvas).getImageData(0, 0, canvas.width, canvas.height).data;
+        const gray = new Uint8Array(canvas.width * canvas.height);
+        for (let i = 0; i < gray.length; i++) {
+          const j = i * 4;
+          gray[i] = Math.round(0.299 * pixels[j] + 0.587 * pixels[j + 1] + 0.114 * pixels[j + 2]);
+        }
+        const stream = out.context.flateStream(gray, {
+          Type: 'XObject', Subtype: 'Image', Width: canvas.width, Height: canvas.height,
+          ColorSpace: 'DeviceGray', BitsPerComponent: 8,
+        });
+        const name = pg.node.newXObject('GrayScan', out.context.register(stream));
+        pg.pushOperators(pushGraphicsState(), concatTransformationMatrix(drawWidth, 0, 0, drawHeight, x, y), drawObject(name), popGraphicsState());
+      } else {
+        const img = await out.embedJpg(await canvasToJpegBytes(canvas, preset.q));
+        pg.drawImage(img, { x, y, width: drawWidth, height: drawHeight });
+      }
     }
     const candidate = new Uint8Array(await out.save());
     const sizeKB = candidate.length / KB;
@@ -247,7 +261,7 @@ export async function compressPdf(file: Blob, opts: PdfCompressOptions = {}): Pr
   const warnings: string[] = [];
   if (!best) throw new PdfProcessingError(new Error('PDF compression produced no output.'));
 
-  if (best.length >= file.size) {
+  if (!opts.grayscale && best.length >= file.size) {
     warnings.push('Compression did not reduce this file size; the original PDF is provided.');
     if (opts.maxKB != null && file.size / KB > opts.maxKB) {
       warnings.push(`The ${opts.maxKB} KB maximum could not be reached. The original file is ${(file.size / KB).toFixed(1)} KB.`);
@@ -269,7 +283,7 @@ export async function compressPdf(file: Blob, opts: PdfCompressOptions = {}): Pr
   if (opts.minKB != null && best.length / KB < opts.minKB) {
     warnings.push(`Could not reach the ${opts.minKB} KB minimum; output is ${(best.length / KB).toFixed(1)} KB.`);
   }
-  warnings.unshift('Pages were rasterised; text is no longer selectable.');
+  warnings.unshift(opts.grayscale ? 'Converted to grayscale; pages were rasterised. Check readability before upload.' : 'Pages were rasterised; text is no longer selectable.');
   return bytesOut(best, sanitizeFileName(opts.fileName ?? fileName, '.pdf'), warnings);
 }
 
@@ -358,6 +372,7 @@ export async function processPdfSlot(
     minKB,
     maxKB: Number.isFinite(maxKB) ? maxKB : undefined,
     pageSize: spec.pageSize === 'A4' ? 'A4' : undefined,
+    grayscale: spec.grayscale,
     password: opts.password,
   });
   let bytes = new Uint8Array(await compressed.blob.arrayBuffer());
