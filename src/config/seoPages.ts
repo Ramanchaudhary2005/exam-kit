@@ -99,7 +99,6 @@ export const SEO_PAGES: SeoPageConfig[] = [
     "relatedSlugs": [
       "banking-exam-resizer",
       "all-government-exams",
-      "signature-resizer",
       "image-compressor"
     ]
   },
@@ -1105,11 +1104,11 @@ export const SEO_PAGES: SeoPageConfig[] = [
     slug: 'all-government-exams',
     kind: 'directory',
     isSitelinkHub: true,
-    h1: 'All 49 Indian Exam Document Presets',
+    h1: `All ${EXAMS.length} Indian Exam Document Presets`,
     heroSpecPill: 'Central • Banking • Defence • NTA & Teaching • Police • Patwari & Clerk • State PSC',
-    metaTitle: 'All 49 Exam Photo & Signature Sizes | ExamResizer',
+    metaTitle: `All ${EXAMS.length} Exam Photo & Signature Sizes | ExamResizer`,
     metaDescription:
-      'Browse exact photo, signature, thumb impression and PDF upload sizes for all 49 Indian exam presets: UPSC, SSC, RRB, IBPS, AFCAT, NEET, JEE, GATE, BARC, UP Police, BPSC & more.',
+      `Browse photo, signature, thumb impression and PDF upload guidance for all ${EXAMS.length} Indian exam presets: UPSC, SSC, RRB, IBPS, AFCAT, NEET, JEE, GATE, BARC, UP Police, BPSC & more.`,
     rejectionReasons: [
       'Using outdated 2022–2023 blog pixel charts instead of current 2026–2027 OTR and Live Photo portal rules.',
       'Uploading scanned PDFs with owner/user passwords from DigiLocker or e-Aadhaar.',
@@ -1118,7 +1117,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
     faqs: [
       {
         q: 'How many government exams are included in ExamResizer?',
-        a: 'ExamResizer covers 49 major Central, Banking, Defence, NTA/Teaching, State Police, Patwari/Clerk, and State PSC portals.',
+        a: `ExamResizer covers ${EXAMS.length} major Central, Banking, Defence, NTA/Teaching, State Police, Patwari/Clerk, and State PSC presets.`,
       },
       {
         q: 'Are my photos and Aadhaar/marksheet PDFs uploaded to any server?',
