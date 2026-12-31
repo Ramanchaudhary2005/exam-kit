@@ -27,12 +27,15 @@ const DEC_29_EXAMS = new Set(['crpf-paramedical-photo-signature-resizer', 'easte
 
 const DEC_30_EXAMS = new Set(["uiic-assistant-photo-signature-resizer", "madras-high-court-photo-signature-resizer", "jkssb-si-signature-resizer"]);
 
+const JAN_01_UPDATES = new Set(['up-police-si-asi-signature-resizer', 'barc-photo-signature-resizer', 'cuet-pg-photo-signature-resizer', 'oicl-ao-photo-signature-resizer', 'compress-pdf-to-100kb', 'compress-pdf-to-200kb']);
+
 const DEC_31_EXAMS = new Set(["oicl-ao-photo-signature-resizer", "jkssb-constable-signature-resizer", "up-police-si-asi-signature-resizer"]);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const homeEntry: MetadataRoute.Sitemap = [
     {
       url: SITE_URL,
+      lastModified: '2027-01-01',
       changeFrequency: 'weekly',
       priority: 1.0,
     },
@@ -43,7 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
   const rootSeoEntries: MetadataRoute.Sitemap = canonicalSeoPages.map((page) => ({
     url: `${SITE_URL}/${page.slug}`,
-    ...(page.kind === 'exam' ? { lastModified: DEC_31_EXAMS.has(page.slug) ? '2026-12-31' : DEC_30_EXAMS.has(page.slug) ? '2026-12-30' : DEC_29_EXAMS.has(page.slug) ? '2026-12-29' : '2026-12-15' } : TARGETED_SEO_UPDATES.has(page.slug) ? { lastModified: '2026-12-12' } : {}),
+    ...(JAN_01_UPDATES.has(page.slug) ? { lastModified: '2027-01-01' } : page.kind === 'exam' ? { lastModified: DEC_31_EXAMS.has(page.slug) ? '2026-12-31' : DEC_30_EXAMS.has(page.slug) ? '2026-12-30' : DEC_29_EXAMS.has(page.slug) ? '2026-12-29' : '2026-12-15' } : TARGETED_SEO_UPDATES.has(page.slug) ? { lastModified: '2026-12-12' } : {}),
     changeFrequency: 'weekly',
     priority:
       page.slug === 'up-police-signature-resizer' ? 0.9 : page.isSitelinkHub ? 0.9 : 0.85,

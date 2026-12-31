@@ -58,12 +58,12 @@ export const SEO_PAGES: SeoPageConfig[] = [
     "focusDocumentKey": "photo",
     "h1": "OICL AO 2026–27 Photo & Signature Resizer",
     "heroSpecPill": "Photo 20–50 KB • Signature 10–20 KB • Thumb 20–50 KB • Declaration 50–100 KB",
-    "metaTitle": "OICL AO 2026–27 Photo & Signature Resizer | ExamResizer",
+    "metaTitle": "OICL AO 2026–27 Photo & Signature Resizer | 10–50 KB",
     "metaDescription": "Photo 20–50 KB • Signature 10–20 KB • Thumb 20–50 KB • Declaration 50–100 KB. Prepare documents privately in your browser.",
     "source": {
       "label": "OICL AO official advertisement, 29 Dec 2026, §10C pp. 20–21",
       "href": "https://oicl-cms-media.s3.ap-south-1.amazonaws.com/ADVERTISEMENT_DR_AO_EXERCISE_2026_GENERALIST_and_SPECIALIST_fdadabfddd.pdf#page=20",
-      "checked": "31 December 2026"
+      "checked": "1 January 2027"
     },
     "additionalSources": [
       {
@@ -96,6 +96,10 @@ export const SEO_PAGES: SeoPageConfig[] = [
         "a": "Thumb 20–50 KB, preferred 240×240 px at 200 DPI; declaration 50–100 KB, preferred 800×400 px at 200 DPI."
       },
       {
+        "q": "What should I do if the OICL AO declaration or thumb image is rejected?",
+        "a": "Select the correct separate JPG/JPEG slot: thumb 20–50 KB, declaration 50–100 KB. The preferred sizes are 240×240 and 800×400 pixels at 200 DPI respectively. Use your own handwriting and thumb impression, check clarity, and do not convert the declaration to PDF."
+      },
+      {
         "q": "ओआईसीएल एओ फोटो और हस्ताक्षर का साइज क्या है?",
         "a": "फोटो 20–50 KB, हस्ताक्षर 10–20 KB, अंगूठा 20–50 KB, घोषणा 50–100 KB JPG/JPEG। अलग लाइव फोटो भी लें।"
       }
@@ -103,6 +107,8 @@ export const SEO_PAGES: SeoPageConfig[] = [
     "relatedSlugs": [
       "banking-exam-resizer",
       "uiic-assistant-photo-signature-resizer",
+      "compress-image-to-50kb",
+      "signature-resizer",
       "all-government-exams"
     ]
   },
@@ -809,12 +815,12 @@ export const SEO_PAGES: SeoPageConfig[] = [
     "focusDocumentKey": "signature",
     "h1": "UP Police Civil SI, Confidential SI & ASI 2026 Signature Resizer & Live Photo Guide",
     "heroSpecPill": "Signature 30–50 KB JPG • 140×60 px • Live photo guide",
-    "metaTitle": "UP Police SI & ASI 2026 Photo & Signature Resizer | ExamResizer",
+    "metaTitle": "UP Police SI/ASI 2026–27 Photo & Signature Resizer | 30–50 KB",
     "metaDescription": "UP Police Civil SI/PAC/SSF, Confidential SI and ASI Clerk/Accounts 2026: JPG/JPEG signature 30–50 KB (140×60 px), live photo and separate notice deadlines.",
     "source": {
       "label": "UPPRPB 01/2026 — Confidential SI/ASI, pp. 19–21 (151 posts; 17 Jan cutoff)",
       "href": "https://uppbpb.gov.in/FilesUploaded/Notice/vig_17122026468041f3-100b-42af-b723-4af0beba2241.pdf#page=20",
-      "checked": "24 December 2026"
+      "checked": "1 January 2027"
     },
     "intro": "Two separate UPPRPB recruitments share the same signature and live-photo requirements. Civil SI/PAC/SSF (25/2026, 1,668 posts) and Confidential SI/ASI Clerk/Accounts (01/2026, 151 posts) have different application deadlines. This guide is separate from Constable. यूपी पुलिस SI और ASI की दो अलग भर्तियों में हस्ताक्षर JPG/JPEG 30–50 KB, लाइव फोटो आधिकारिक फॉर्म में लें।",
     "usageSteps": [
@@ -824,7 +830,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
       "Capture the real-time photo in the UPPRPB application.",
       "Attach certificates through DigiLocker where available; scan missing certificates and follow the live portal for file limits."
     ],
-    "limitations": "Neither notice states a PDF size or format for the scanned DigiLocker fallback; no guessed certificate size preset is imposed. The December 4 Civil SI upload clauses were checked in the mirrored issuer notice. Live photo is required on the official form, not an uploaded static file. Check the official board for any later changes.",
+    "limitations": "Neither notice states a PDF size or format for the scanned DigiLocker fallback; no guessed certificate size preset is imposed. The Civil SI and Confidential SI/ASI upload clauses were checked in both original UPPRPB PDFs. Live photo is required on the official form, not an uploaded static file. Check the official board for any later changes.",
     "rejectionReasons": [
       "Signature outside 30–50 KB, wrong format or wrong dimensions.",
       "Signature in block letters or somebody else’s signature.",
@@ -848,12 +854,17 @@ export const SEO_PAGES: SeoPageConfig[] = [
         "a": "No. Civil SI/PAC/SSF closes 4 January 2027 (fee reconciliation 7 January); Confidential SI/ASI closes 17 January 2027 (fee reconciliation 20 January). Follow your own advertisement."
       },
       {
+        "q": "How do I fix an UP Police SI signature rejected for size or dimensions?",
+        "a": "Use the SI/ASI signature slot for a 140×60 px JPG/JPEG in the 30–50 KB range. Sign in black ink on white paper inside the 50×20 mm box, crop without cutting off the writing, then confirm the saved size. Do not use a 10–20 KB bank-exam signature preset."
+      },
+      {
         "q": "यूपी पुलिस SI और ASI फॉर्म की अंतिम तारीख क्या है?",
         "a": "सिविल SI/PAC/SSF: 4 जनवरी; गोपनीय SI/ASI क्लर्क/अकाउंट्स: 17 जनवरी 2027। शुल्क समायोजन की अलग तारीखें क्रमशः 7 और 20 जनवरी हैं।"
       }
     ],
     "relatedSlugs": [
       "up-police-signature-resizer",
+      "compress-image-to-50kb",
       "all-government-exams"
     ],
     "additionalSources": [
@@ -1058,9 +1069,9 @@ export const SEO_PAGES: SeoPageConfig[] = [
     source: {
       label: 'Official BARC OCES/DGFS 2027 Information Brochure — Step 6',
       href: 'https://documents-oces-dgfs-ddfs.onlinereg.in/common/Information_brochure_OCES_DGFS-2027.pdf#page=21',
-      checked: '23 December 2026',
+      checked: '1 January 2027',
     },
-    intro: 'Use the BARC 2027 image resizer for the OCES/DGFS scientific officer application. Prepare the portrait JPG/JPEG at 20–50 KB and a horizontal signature JPG/JPEG of more than 10 KB and at most 20 KB. BARC specifies physical proportions; this tool provides suggested pixel crops rather than claiming mandatory DPI. BARC आवेदन के लिए फोटो और हस्ताक्षर अलग-अलग तैयार करें।',
+    intro: 'Use the BARC 2027 image resizer for the OCES/DGFS scientific officer application. The brochure lists 12 January 2027 as the online registration deadline; confirm the current application portal before submitting. Prepare the portrait JPG/JPEG at 20–50 KB and a horizontal signature JPG/JPEG of more than 10 KB and at most 20 KB. BARC specifies physical proportions; this tool provides suggested pixel crops rather than claiming mandatory DPI. BARC आवेदन के लिए फोटो और हस्ताक्षर अलग-अलग तैयार करें।',
     usageSteps: [
       'Choose the passport photograph tool to resize a recent clear portrait to 20–50 KB.',
       'Choose the signature resizer, crop your signature in the 4.5×2 cm ratio and review its size and legibility.',
@@ -1076,9 +1087,10 @@ export const SEO_PAGES: SeoPageConfig[] = [
       { q: 'What is the BARC OCES/DGFS 2027 photo size?', a: 'Use a recent passport-sized JPG/JPEG of 20–50 KB, 3.5 cm wide and 4.5 cm high.' },
       { q: 'What is the BARC 2027 signature size?', a: 'The signature is a horizontal JPG/JPEG of 4.5 cm wide by 2 cm high. Section 5.1.9 is stricter than the Step 6 shorthand: the file should be more than 10 KB and not larger than 20 KB.' },
       { q: 'Does BARC require 300 DPI or a specific pixel size?', a: 'The brochure specifies centimetres and file size, not a required DPI or exact pixel count. Suggested crops are 350×450 px for the photo and 450×200 px for the signature; follow any live form validation.' },
+      { q: 'My signature is exactly 10 KB. Is that accepted for BARC?', a: 'No, Section 5.1.9 requires more than 10 KB and no more than 20 KB. Use the dedicated signature slot, aim for about 11–19 KB, and check both its size and readability before uploading.' },
       { q: 'BARC 2027 फोटो और हस्ताक्षर कितने KB के होने चाहिए?', a: 'फोटो 20–50 KB JPG/JPEG (3.5×4.5 सेमी) और हस्ताक्षर 10 KB से अधिक से 20 KB तक JPG/JPEG (4.5×2 सेमी) रखें।' },
     ],
-    relatedSlugs: ['gate-photo-resizer', 'upsc-photo-resizer', 'cds-photo-signature-resizer', 'compress-image-to-20kb', 'all-government-exams'],
+    relatedSlugs: ['gate-photo-resizer', 'upsc-photo-resizer', 'cds-photo-signature-resizer', 'compress-image-to-20kb', 'image-compressor', 'all-government-exams'],
   },
   {
     slug: 'rrb-group-d-photo-signature-resizer',
@@ -1545,12 +1557,12 @@ export const SEO_PAGES: SeoPageConfig[] = [
     focusDocumentKey: 'photo',
     h1: 'CUET PG 2027 Photo & Signature Resizer',
     heroSpecPill: 'Photo 10–200 KB JPG • Live photo required • Signature 15–25 KB safe target • Applicable PDFs 50–300 KB',
-    metaTitle: 'CUET PG 2027 Photo & Signature Resizer | ExamResizer',
+    metaTitle: 'CUET PG 2027 Photo & Signature Size Resizer | 10–200 KB',
     metaDescription: 'Resize CUET PG 2027 photo 10–200 KB and candidate signature to a safe 15–25 KB JPG. Separate live photo guide and applicable disability PDFs 50–300 KB.',
     source: {
       label: 'Official NTA CUET (PG) 2027 Information Bulletin — Step 2 (PDF pages 7–8)',
       href: 'https://examination.nta.gov.in/uploads/CUET_PG_Information_Bulletin_db3ff863f3.pdf#page=7',
-      checked: '24 December 2026',
+      checked: '1 January 2027',
     },
     intro: 'Prepare CUET PG 2027 application images with this free, private browser image resizer. The 21 December 2026 NTA notice lists the regular submission deadline as 11 January 2027, 11:50 PM IST; check the latest official notice for any extension. The candidate’s recent passport JPG/JPEG (10–200 KB) is separate from live capture on NTA’s application. Candidate signature is 10–50 KB in Step 2 and the candidate table; a later tutorial says 4–30 KB, so this tool uses an overlap target of 15–25 KB. फोटो और हस्ताक्षर अलग से तैयार करें और लाइव फोटो NTA फॉर्म में लें।',
     usageSteps: [
@@ -1571,9 +1583,10 @@ export const SEO_PAGES: SeoPageConfig[] = [
       { q: 'Is CUET PG 2027 signature size 10–50 KB or 4–30 KB?', a: 'The main instructions and candidate upload table say 10–50 KB; the tutorial says 4–30 KB. A 15–25 KB JPG/JPEG is inside both ranges. Follow the specific live candidate form if it differs.' },
       { q: 'Can I use a phone for the CUET PG live photo?', a: 'Yes. The official form can use a webcam or camera; if unavailable, its QR code can be scanned with a mobile or tablet. This resizer only prepares the separate upload.' },
       { q: 'Is a Class 10 marksheet PDF universally required for CUET PG?', a: 'The 2027 Step 2 upload instructions do not specify a universal Class 10 PDF. They specify applicable Disability/UDID and physical limitation to write certificates at 50–300 KB. Check your own live application for applicable documents.' },
+      { q: 'My CUET PG signature is rejected because of file size; what should I check?', a: 'Choose the candidate signature slot, not the photo or scribe field. Check the actual saved JPG/JPEG file size, aiming for 15–25 KB to fit both published ranges. Inspect the result for readable handwriting and follow the current candidate slot if its limits differ.' },
       { q: 'CUET PG 2027 में फोटो और हस्ताक्षर का आकार क्या है?', a: 'पासपोर्ट फोटो 10–200 KB JPG/JPEG और हस्ताक्षर का सुरक्षित लक्ष्य 15–25 KB JPG/JPEG है। NTA फॉर्म में अलग से लाइव फोटो लें। लागू होने पर दिव्यांगता/UDID या लिखने की कठिनाई का प्रमाणपत्र PDF 50–300 KB रखें।' },
     ],
-    relatedSlugs: ['cuet-ugc-net-photo-resizer', 'jee-main-photo-resizer', 'neet-photo-resizer', 'gate-photo-resizer', 'all-government-exams', 'compress-pdf-to-300kb'],
+    relatedSlugs: ['cuet-ugc-net-photo-resizer', 'jee-main-photo-resizer', 'neet-photo-resizer', 'gate-photo-resizer', 'all-government-exams', 'compress-pdf-to-300kb', 'image-compressor'],
   },
   {
     slug: 'cuet-ugc-net-photo-resizer',
@@ -1847,7 +1860,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
     kind: 'kb_pdf_compress',
     maxKB: 200,
     h1: 'Compress PDF to 200KB Online',
-    heroSpecPill: 'Maximum: 200 KB PDF â€¢ Processed locally in your browser',
+    heroSpecPill: 'Maximum: 200 KB PDF • Processed locally in your browser',
     metaTitle: 'Compress PDF to 200KB Online Free | ExamResizer',
     metaDescription:
       'Compress a PDF to a 200 KB maximum and download it in one click. Free, ad-free processing runs in your browser with zero server uploads or waiting.',
@@ -1871,6 +1884,10 @@ export const SEO_PAGES: SeoPageConfig[] = [
         a: 'No. The result depends on the original PDF, its page count, and its images. The tool reports when it cannot reach the requested maximum.',
       },
       {
+        q: 'How can I reduce a PDF below 200 KB for an online application?',
+        a: 'Open the PDF compressor, select the file, set the maximum to 200 KB or slightly lower if the portal says strictly below 200 KB, then inspect the saved file’s size, page count and legibility. If the tool reports the limit was not reached, use a clearer source scan or follow the form’s allowed alternatives.',
+      },
+      {
         q: 'Will PDF compression affect selectable text?',
         a: 'This compressor rasterizes pages to reduce file size, so text may no longer be selectable. Review the saved result before using it.',
       },
@@ -1879,14 +1896,14 @@ export const SEO_PAGES: SeoPageConfig[] = [
         a: 'No. The tool processes the selected document in your browser.',
       },
     ],
-    relatedSlugs: ['compress-pdf-to-100kb', 'compress-pdf-to-300kb', 'photo-to-pdf-under-300kb'],
+    relatedSlugs: ['compress-pdf-to-100kb', 'compress-pdf-to-300kb', 'photo-to-pdf-under-300kb', 'jkssb-si-signature-resizer', 'jkssb-constable-signature-resizer'],
   },
   {
     slug: 'compress-pdf-to-100kb',
     kind: 'kb_pdf_compress',
     maxKB: 100,
     h1: 'Compress PDF to 100KB Online',
-    heroSpecPill: 'Maximum: 100 KB PDF â€¢ Processed locally in your browser',
+    heroSpecPill: 'Maximum: 100 KB PDF • Processed locally in your browser',
     metaTitle: 'Compress PDF to 100KB Online Free | ExamResizer',
     metaDescription:
       'Compress a PDF to a 100 KB maximum and download it in one click. Free, ad-free processing runs in your browser with zero server uploads or waiting.',
@@ -1910,6 +1927,10 @@ export const SEO_PAGES: SeoPageConfig[] = [
         a: 'No. Some PDFs contain too many pages or detailed scans to reach 100 KB. The compressor reports when it cannot reach the requested maximum.',
       },
       {
+        q: 'How can I reduce a PDF below 100 KB for an online application?',
+        a: 'Open the PDF compressor, select the file, set the maximum to 100 KB or slightly lower if the portal says strictly below 100 KB, then inspect the saved file’s size, page count and legibility. If the tool reports the limit was not reached, use a clearer source scan or follow the form’s allowed alternatives.',
+      },
+      {
         q: 'Does compressing a PDF to 100 KB preserve its original quality?',
         a: 'Not always. Reducing a PDF this much can lower scan clarity, and this compressor rasterizes pages. Check that all text remains legible.',
       },
@@ -1918,7 +1939,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
         a: 'Yes. If a selected PDF requires a password, enter it when the tool prompts you.',
       },
     ],
-    relatedSlugs: ['compress-pdf-to-200kb', 'compress-pdf-to-300kb', 'photo-to-pdf-under-300kb'],
+    relatedSlugs: ['compress-pdf-to-200kb', 'compress-pdf-to-300kb', 'photo-to-pdf-under-300kb', 'all-government-exams'],
   },
   {
     slug: 'signature-resizer',
@@ -2227,7 +2248,7 @@ for (const exam of EXAMS) {
   const slug = PRIMARY_EXAM_SLUG_MAP.get(exam.id);
   const page = SEO_PAGES.find((candidate) => candidate.slug === slug);
   if (!page) throw new Error(`Missing canonical SEO page for ${exam.id}`);
-  if (!['jee_main_2027', 'barc_oces_dgfs_2027', 'rrb_group_d', 'cuet_pg_2027', 'nabard_grade_a', 'nscl_recruitment', 'bank_of_maharashtra_go', 'rcf_recruitment', 'ippb_cyber_security', 'nhpc_recruitment', 'up_police_si_asi', 'icg_ac_2028', 'ladakh_lssssb', 'crpf_paramedical', 'eastern_railway_apprentice', 'tgpsc_technical', 'kea_agriculture'].includes(exam.id)) {
+  if (!['jee_main_2027', 'barc_oces_dgfs_2027', 'rrb_group_d', 'cuet_pg_2027', 'nabard_grade_a', 'nscl_recruitment', 'bank_of_maharashtra_go', 'rcf_recruitment', 'ippb_cyber_security', 'nhpc_recruitment', 'up_police_si_asi', 'icg_ac_2028', 'ladakh_lssssb', 'crpf_paramedical', 'eastern_railway_apprentice', 'tgpsc_technical', 'kea_agriculture', 'oicl_ao'].includes(exam.id)) {
     page.h1 = getExamSearchHeading(exam);
     page.metaTitle = getExamSearchTitle(exam);
     page.metaDescription = getExamSearchDescription(exam);

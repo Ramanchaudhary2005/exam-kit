@@ -67,7 +67,7 @@ for (const [id, expected] of [["nabard_grade_a", {"photo": {"min": 20, "max": 50
   const exam = EXAMS.find(e => e.id === id);
   for (const [key, range] of Object.entries(expected)) assert.deepEqual(exam.documents[key].sizeKB, range);
   const page = getSeoPageBySlug(getPrimaryRootSlugForExam(id));
-  assert.equal(page.source.checked, '24 December 2026');
+  assert.equal(page.source.checked, id === 'up_police_si_asi' ? '1 January 2027' : '24 December 2026');
   if (exam.documents.live_photo) assert.equal(exam.documents.live_photo.captureMode, 'live_camera');
 }
 // Independently checked December 29 recruitment-specific ranges.
@@ -338,7 +338,7 @@ for (const notice of ['15/2026','16/2026','17/2026']) assert.ok(constablePage.us
 const upSiPage = getSeoPageBySlug('up-police-si-asi-signature-resizer');
 assert.match(upSiPage.usageSteps[0], /4 January 2027; 7 January/);
 assert.match(upSiPage.usageSteps[1], /17 January 2027; 20 January/);
-assert.equal(upSiPage.source.checked, '24 December 2026');
+assert.equal(upSiPage.source.checked, '1 January 2027');
 for (const [query,id] of [['ओआईसीएल एओ हस्ताक्षर','oicl_ao'],['जेकेएसएसबी कांस्टेबल सिग्नेचर','jkssb_constable'],['यूपी पुलिस सिविल एसआई हस्ताक्षर','up_police_si_asi'],['UP Police Civil SI signature','up_police_si_asi'],['UP Police SI Confidential signature','up_police_si_asi']]) {
   assert.equal(searchExams(query,1)[0]?.exam.id,id,query);
   assert.ok(getExamSearchHref(id,query).startsWith('/'+getPrimaryRootSlugForExam(id)+'#exam-doc-'));
@@ -366,6 +366,31 @@ for (const slug of ['barc-photo-signature-resizer', 'cds-photo-signature-resizer
 }
 assert.ok(home.indexOf('id="featured-exams"') < home.indexOf('aria-label="Tool modes"'));
 assert.ok(home.includes('href="/tools/pdf-compress"'));
+// Jan 1: direct crawler-visible priority links and PDF tools, with source-backed FAQs.
+const featured = require('../src/config/featuredExamLinks.ts').FEATURED_EXAM_LINKS;
+const prioritized = ['up-police-si-asi-signature-resizer','cuet-pg-photo-signature-resizer','barc-photo-signature-resizer','oicl-ao-photo-signature-resizer'];
+assert.deepEqual(featured.slice(0,4).map(x => x.href), prioritized.map(x => '/'+x));
+assert.equal(new Set(featured.map(x=>x.href)).size, featured.length);
+for (const slug of prioritized) {
+  const page = getSeoPageBySlug(slug);
+  assert.equal(page.source.checked,'1 January 2027');
+  assert.ok(home.indexOf('href="/'+slug+'"') < home.indexOf('id="popular-pdf-tools"'));
+  assert.ok(page.faqs.some(f => /reject|exactly 10 KB/i.test(f.q)));
+}
+for (const max of [100,200]) {
+  const slug = `compress-pdf-to-${max}kb`;
+  assert.ok(home.includes('href="/'+slug+'"'));
+  const page = getSeoPageBySlug(slug);
+  assert.equal(page.maxKB,max);
+  assert.ok(page.faqs.some(f => f.q.includes(`below ${max} KB`)));
+  assert.doesNotMatch(page.heroSpecPill,/â€¢/);
+  const html=fs.readFileSync(path.join(root,'.next/server/app',slug+'.html'),'utf8');
+  assert.match(html,new RegExp(`below ${max} KB`));
+}
+for (const slug of [...prioritized,'compress-pdf-to-100kb','compress-pdf-to-200kb']) {
+  assert.ok(sitemap.includes(`<loc>${site}/${slug}</loc>\n<lastmod>2027-01-01`), `updated lastmod ${slug}`);
+}
+
 
 // Every sitemap URL must match its own server-rendered canonical. This also
 // catches inherited homepage canonicals on About/Contact/policy pages.

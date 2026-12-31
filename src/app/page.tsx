@@ -66,7 +66,35 @@ export default function HomePage() {
         <section className="w-full pt-4 border-t border-[#F3F4F6]" aria-labelledby="featured-exams">
           <h2 id="featured-exams" className="text-sm font-semibold text-[#374151] mb-3">Find a photo or signature resizer by exam name</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-left">
-            {FEATURED_EXAM_LINKS.map((exam) => (
+            {FEATURED_EXAM_LINKS.slice(0, 4).map((exam) => (
+              <Link key={exam.href} href={exam.href} className="rounded-xl border border-[#E5E7EB] bg-white px-4 py-3 hover:border-[#1A73E8] transition-colors">
+                <span className="block text-sm font-semibold text-[#1A73E8]">{exam.label}</span>
+                <span className="block mt-1 text-xs text-[#4B5563]">{exam.detail}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* Direct entry points for the most searched PDF limits. */}
+        <section aria-labelledby="popular-pdf-tools" className="w-full mt-5 pt-4 border-t border-[#F3F4F6]">
+          <h2 id="popular-pdf-tools" className="text-sm font-semibold text-[#374151] mb-3">Popular PDF compression tools</h2>
+          <div className="grid grid-cols-2 gap-2 text-left">
+            <Link href="/compress-pdf-to-100kb" className="rounded-xl border border-[#E5E7EB] bg-white px-3 sm:px-4 py-3 hover:border-[#1A73E8] transition-colors">
+              <span className="block text-sm font-semibold text-[#1A73E8]">Compress PDF to 100 KB</span>
+              <span className="block mt-1 text-xs text-[#4B5563]">For tight file limits</span>
+            </Link>
+            <Link href="/compress-pdf-to-200kb" className="rounded-xl border border-[#E5E7EB] bg-white px-3 sm:px-4 py-3 hover:border-[#1A73E8] transition-colors">
+              <span className="block text-sm font-semibold text-[#1A73E8]">Compress PDF to 200 KB</span>
+              <span className="block mt-1 text-xs text-[#4B5563]">For document uploads</span>
+            </Link>
+          </div>
+          <p className="mt-2 text-xs text-[#6B7280]">Free, local processing. Always check the file size and readability before submitting.</p>
+        </section>
+
+        <section className="w-full mt-6 pt-4 border-t border-[#F3F4F6]" aria-labelledby="more-featured-exams">
+          <h2 id="more-featured-exams" className="text-sm font-semibold text-[#374151] mb-3">More exam-specific document guides</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-left">
+            {FEATURED_EXAM_LINKS.slice(4).map((exam) => (
               <Link key={exam.href} href={exam.href} className="rounded-xl border border-[#E5E7EB] bg-white px-4 py-3 hover:border-[#1A73E8] transition-colors">
                 <span className="block text-sm font-semibold text-[#1A73E8]">{exam.label}</span>
                 <span className="block mt-1 text-xs text-[#4B5563]">{exam.detail}</span>
