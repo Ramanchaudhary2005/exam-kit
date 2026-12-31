@@ -117,6 +117,12 @@ export default async function SeoLandingPage({ params }: PageProps) {
           <div className="rounded-xl border border-[#BFDBFE] bg-[#F0F7FF] px-4 py-3 text-xs text-[#1E3A8A] leading-relaxed">
             <a className="font-semibold underline" href={page.source.href} target="_blank" rel="noopener noreferrer">{page.source.label}</a>
             {page.additionalSources?.map(source => <a key={source.href} className="block font-semibold underline mt-1" href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a>)}
+            {page.toolNotice && (
+              <p className="mt-2 text-[#1E3A8A]">
+                {page.toolNotice}{' '}
+                <Link href="/compress-image-to-20kb" className="font-semibold underline">Custom 10–20 KB image tool</Link>.
+              </p>
+            )}
             <span className="block">Notice checked {page.source.checked}. Follow the live portal instructions for exact file sizes; the tool displays existing exam presets.</span>
           </div>
         </aside>

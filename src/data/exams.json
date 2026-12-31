@@ -294,7 +294,7 @@
                     "dpi": 300,
                     "specialTool": null,
                     "rules": [
-                        "Kuch notices mein 140x60 px bhi accept hota hai; 6.0x2.0 cm aspect ratio maintain karein."
+                        "Default preset: 6×2 cm at 300 DPI. CGL/CHSL 2026 annexures also show 4×2 cm; current form instructions check karein."
                     ]
                 },
                 "pwbd_scribe_pdf": {

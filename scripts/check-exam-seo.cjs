@@ -430,3 +430,35 @@ for (const slug of ['index', 'all-government-exams', 'image-compressor', 'resize
   assert.ok(html.includes('href="/passport-size-photo-maker"'), slug + ' missing direct passport tool link');
 }
 console.log('Technical audit: canonical client paths and 4 passport links verified.');
+
+// January keyword work: keep the existing four URLs, preserve their real
+// file-size presets, and ensure bilingual, truthful answers and cross-links.
+const improvedKeywords = [
+  ['compress-image-to-20kb', 10, 20],
+  ['compress-image-to-50kb', 20, 50],
+  ['resize-image-to-100kb', undefined, 100],
+];
+for (const [slug, min, max] of improvedKeywords) {
+  const page = getSeoPageBySlug(slug);
+  assert.equal(page.minKB, min);
+  assert.equal(page.maxKB, max);
+  assert.ok(page.usageSteps.some(step => /[\u0900-\u097F]/.test(step)));
+  assert.ok(page.faqs.some(faq => /[\u0900-\u097F]/.test(faq.q)));
+  assert.doesNotMatch(page.metaDescription, /exact/i);
+  assert.doesNotMatch(page.heroSpecPill, /â€¢/);
+  assert.ok(home.includes('href="/'+slug+'"'));
+  assert.ok(sitemap.includes(`<loc>${site}/${slug}</loc>\n<lastmod>2027-01-01`));
+  const html = fs.readFileSync(path.join(root, '.next/server/app', slug+'.html'), 'utf8');
+  for (const other of improvedKeywords.map(p=>p[0]).filter(s=>s!==slug)) assert.ok(html.includes('href="/'+other+'"'));
+}
+const sscKeywordPage = getSeoPageBySlug('ssc-photo-signature-resizer');
+assert.equal(getCanonicalSlugForPage(sscKeywordPage), 'ssc-photo-signature-resizer');
+assert.match(sscKeywordPage.metaTitle,/CGL.*CHSL.*GD.*MTS/);
+assert.equal(sscKeywordPage.source.checked,'1 January 2027');
+assert.match(sscKeywordPage.toolNotice,/4×2 cm/);
+assert.ok(sscKeywordPage.faqs.some(f=>/कैसे/.test(f.q)));
+assert.deepEqual(EXAMS.find(e=>e.id==='ssc').documents.signature.sizeKB,{min:10,max:20});
+assert.deepEqual(EXAMS.find(e=>e.id==='ssc').documents.signature.dimensionsPx,{width:709,height:236,strict:false});
+assert.equal(EXAMS.find(e=>e.id==='ssc').documents.photo.captureMode,'live_camera');
+assert.ok(sitemap.includes(`<loc>${site}/ssc-photo-signature-resizer</loc>\n<lastmod>2027-01-01`));
+console.log('Keyword optimization: all four pages, bilingual guides, preset and canonical links verified.');

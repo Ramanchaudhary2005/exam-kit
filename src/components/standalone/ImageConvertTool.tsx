@@ -270,7 +270,7 @@ export function ImageConvertTool({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DCFCE7] text-[#16A34A] text-xs font-medium">
               <CheckCircle2 className="w-4 h-4" />
-              {results.length} JPG{results.length === 1 ? '' : 's'} ready
+              {results.length} JPG{results.length === 1 ? '' : 's'} converted
             </span>
             {results.length > 1 && (
               <button
@@ -303,7 +303,7 @@ export function ImageConvertTool({
                   />
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-medium text-[#16A34A] truncate">
+                  <span className="text-xs font-medium text-[#374151] truncate">
                     {item.sizeKB.toFixed(1)} KB • {item.width}×{item.height} px
                     {item.dpi ? ` • ${item.dpi} DPI` : ''}
                   </span>
@@ -317,6 +317,13 @@ export function ImageConvertTool({
                     <span>JPG</span>
                   </a>
                 </div>
+                {item.warnings.length > 0 && (
+                  <ul aria-label="Conversion notes" className="space-y-1 rounded-lg border border-amber-200 bg-amber-50 p-2 text-xs text-[#78350F]">
+                    {item.warnings.map((warning, warningIndex) => (
+                      <li key={warningIndex}>{warning}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
           </div>
