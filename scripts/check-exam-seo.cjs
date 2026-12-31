@@ -413,3 +413,20 @@ for (const url of sitemapUrls) {
 const canonicalExamPages = SEO_PAGES.filter(page => page.kind === 'exam' && getCanonicalSlugForPage(page) === page.slug);
 assert.equal(canonicalExamPages.length, 59, 'avoid duplicate photo/signature doorway pages');
 console.log(`SEO checks passed: ${canonicalExams.size} canonical preset pages + CDS guide, ${sitemapUrls.size} sitemap URLs, real rendered shortcut links, updated search-intent routes.`);
+
+// Technical-audit regression: search client receives canonical paths rather than
+// the full SEO registry; passport tool is discoverable from relevant routes.
+const { getExamCanonicalHrefs } = require('../src/config/seoPages.ts');
+const { getSearchHref } = require('../src/config/examSearchHref.ts');
+const clientHrefs = getExamCanonicalHrefs();
+assert.equal(Object.keys(clientHrefs).length, EXAMS.length);
+for (const exam of EXAMS) {
+  for (const query of [exam.name, exam.name + ' signature', exam.name + ' photo', 'CDS signature']) {
+    assert.equal(getSearchHref(exam.id, query, clientHrefs[exam.id]), getExamSearchHref(exam.id, query));
+  }
+}
+for (const slug of ['index', 'all-government-exams', 'image-compressor', 'resize-image-to-100kb']) {
+  const html = fs.readFileSync(path.join(root, '.next/server/app', slug + '.html'), 'utf8');
+  assert.ok(html.includes('href="/passport-size-photo-maker"'), slug + ' missing direct passport tool link');
+}
+console.log('Technical audit: canonical client paths and 4 passport links verified.');

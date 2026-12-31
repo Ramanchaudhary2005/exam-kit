@@ -6,7 +6,7 @@ import { PopularExamChips } from '@/components/home/PopularExamChips';
 import { ToolModeTabs } from '@/components/home/ToolModeTabs';
 import { BrandLogo } from '@/components/layout/BrandLogo';
 import { getExamSearchHeading } from '@/config/examSearchIntent';
-import { getCanonicalExamHref } from '@/config/seoPages';
+import { getCanonicalExamHref, getExamCanonicalHrefs } from '@/config/seoPages';
 import { SITE_URL } from '@/config/site';
 import { FEATURED_EXAM_LINKS } from '@/config/featuredExamLinks';
 import { EXAMS, getExamsByCategory } from '@/data/searchIndex';
@@ -55,7 +55,7 @@ export default function HomePage() {
 
         {/* Google-style Centered Search */}
         <div className="w-full mb-5">
-          <ExamSearchBar />
+          <ExamSearchBar canonicalHrefs={getExamCanonicalHrefs()} />
         </div>
 
         {/* Popular Exam Chips */}
@@ -67,7 +67,7 @@ export default function HomePage() {
           <h2 id="featured-exams" className="text-sm font-semibold text-[#374151] mb-3">Find a photo or signature resizer by exam name</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-left">
             {FEATURED_EXAM_LINKS.slice(0, 4).map((exam) => (
-              <Link key={exam.href} href={exam.href} className="rounded-xl border border-[#E5E7EB] bg-white px-4 py-3 hover:border-[#1A73E8] transition-colors">
+              <Link prefetch={false} key={exam.href} href={exam.href} className="rounded-xl border border-[#E5E7EB] bg-white px-4 py-3 hover:border-[#1A73E8] transition-colors">
                 <span className="block text-sm font-semibold text-[#1A73E8]">{exam.label}</span>
                 <span className="block mt-1 text-xs text-[#4B5563]">{exam.detail}</span>
               </Link>
@@ -95,7 +95,7 @@ export default function HomePage() {
           <h2 id="more-featured-exams" className="text-sm font-semibold text-[#374151] mb-3">More exam-specific document guides</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-left">
             {FEATURED_EXAM_LINKS.slice(4).map((exam) => (
-              <Link key={exam.href} href={exam.href} className="rounded-xl border border-[#E5E7EB] bg-white px-4 py-3 hover:border-[#1A73E8] transition-colors">
+              <Link prefetch={false} key={exam.href} href={exam.href} className="rounded-xl border border-[#E5E7EB] bg-white px-4 py-3 hover:border-[#1A73E8] transition-colors">
                 <span className="block text-sm font-semibold text-[#1A73E8]">{exam.label}</span>
                 <span className="block mt-1 text-xs text-[#4B5563]">{exam.detail}</span>
               </Link>
@@ -113,7 +113,7 @@ export default function HomePage() {
               <Link
                 key={hub.href}
                 href={hub.href}
-                className="px-3 py-1.5 rounded-lg text-xs font-medium text-[#1A73E8] bg-[#F8FAFC] border border-[#E5E7EB] hover:border-[#1A73E8] hover:bg-[#E8F0FE]/40 transition-colors"
+                className="px-3 py-1.5 rounded-lg text-xs font-medium text-[#1557B0] bg-[#F8FAFC] border border-[#E5E7EB] hover:border-[#1A73E8] hover:bg-[#E8F0FE]/40 transition-colors"
               >
                 {hub.label}
               </Link>
@@ -141,6 +141,7 @@ export default function HomePage() {
                     {list.map((exam) => (
                       <Link
                         key={exam.id}
+                        prefetch={false}
                         href={getCanonicalExamHref(exam.id)}
                         className="px-3.5 py-2.5 rounded-xl border border-[#E5E7EB] hover:border-[#1A73E8] hover:bg-[#F8FAFC] transition-colors flex items-center justify-between gap-2"
                       >
@@ -162,7 +163,10 @@ export default function HomePage() {
         <section className="w-full mt-6 pt-5 border-t border-[#F3F4F6] text-center">
           <h2 className="text-xs font-semibold text-[#6B7280] mb-3">General Image &amp; PDF Tools</h2>
           <ToolModeTabs />
-          <Link href="/compress-image-to-20kb" className="inline-block mt-3 text-xs text-[#1A73E8] hover:underline">Compress image to 20 KB</Link>
+          <div className="flex flex-wrap justify-center gap-2 mt-3">
+            <Link href="/compress-image-to-20kb" className="inline-flex min-h-11 items-center px-3 text-xs text-[#1557B0] hover:underline">Compress image to 20 KB</Link>
+            <Link href="/passport-size-photo-maker" className="inline-flex min-h-11 items-center px-3 text-xs font-medium text-[#1557B0] hover:underline">Passport Size Photo Maker</Link>
+          </div>
         </section>
         <ReviewsPanel />
       </div>
