@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Search, X } from 'lucide-react';
 import { getExamSearchHeading, isCdsQuery } from '@/config/examSearchIntent';
-import { getExamSearchHref } from '@/config/seoPages';
+import { getSearchHref } from '@/config/examSearchHref';
 import { FEATURED_EXAM_LINKS } from '@/config/featuredExamLinks';
 import { EXAMS, searchExams } from '@/data/searchIndex';
 import type { ExamCategory } from '@/types/contract';
@@ -32,6 +32,7 @@ const UTILITY_LINKS = [
   { href: '/compress-image-to-50kb', label: 'Compress Image to 50KB' },
   { href: '/resize-image-to-100kb', label: 'Resize Image to 100KB' },
   { href: '/image-compressor', label: 'Image Compressor' },
+  { href: '/passport-size-photo-maker', label: 'Passport Size Photo Maker' },
   { href: '/signature-resizer', label: 'Signature Resizer' },
   { href: '/compress-pdf-to-100kb', label: 'Compress PDF to 100KB' },
   { href: '/compress-pdf-to-200kb', label: 'Compress PDF to 200KB' },
@@ -39,7 +40,7 @@ const UTILITY_LINKS = [
   { href: '/photo-to-pdf-under-300kb', label: 'Photo to PDF Under 300KB' },
 ];
 
-export function AllExamsDirectory() {
+export function AllExamsDirectory({ canonicalHrefs }: { canonicalHrefs: Record<string, string> }) {
   const [filter, setFilter] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<'all' | ExamCategory>('all');
 
@@ -67,6 +68,7 @@ export function AllExamsDirectory() {
           <input
             type="text"
             value={filter}
+            aria-label="Filter exams by name or alias"
             onChange={(e) => setFilter(e.target.value)}
             placeholder="Filter exams by name or alias (e.g. IAS, Daroga, Vyapam, Clerk)..."
             className="w-full bg-transparent text-base text-[#1F2937] placeholder:text-[#9CA3AF] focus:outline-none"
@@ -117,7 +119,7 @@ export function AllExamsDirectory() {
           <h2 id="featured-directory-exams" className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">Featured government and entrance exam resizers</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {FEATURED_EXAM_LINKS.map((exam) => (
-              <Link key={exam.href} href={exam.href} className="block rounded-xl border border-[#BFDBFE] bg-[#F0F7FF] px-4 py-3 text-sm font-medium text-[#1A73E8]">
+              <Link prefetch={false} key={exam.href} href={exam.href} className="block rounded-xl border border-[#BFDBFE] bg-[#F0F7FF] px-4 py-3 text-sm font-medium text-[#1557B0]">
                 {exam.label}<span className="block mt-1 text-xs font-normal text-[#4B5563]">{exam.detail}</span>
               </Link>
             ))}
@@ -144,7 +146,8 @@ export function AllExamsDirectory() {
                   {list.map((exam) => (
                     <Link
                       key={exam.id}
-                      href={getExamSearchHref(exam.id, filter)}
+                      prefetch={false}
+                      href={getSearchHref(exam.id, filter, canonicalHrefs[exam.id] ?? '/all-government-exams')}
                       className="px-4 py-3 rounded-xl border border-[#E5E7EB] bg-white hover:border-[#1A73E8] hover:bg-[#F8FAFC] transition-colors flex items-center justify-between gap-3 group"
                     >
                       <div className="min-w-0">

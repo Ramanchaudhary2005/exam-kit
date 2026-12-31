@@ -24,13 +24,13 @@ export function Footer() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-5 space-y-3">
         <nav
           aria-label="Site links"
-          className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-[#4B5563]"
+          className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-[#4B5563]"
         >
           {SITELINK_HUBS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="hover:text-[#1A73E8] transition-colors"
+              className="inline-flex min-h-11 items-center hover:text-[#1557B0] transition-colors"
             >
               {link.label}
             </Link>

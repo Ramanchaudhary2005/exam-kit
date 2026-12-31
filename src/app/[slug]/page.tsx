@@ -12,7 +12,7 @@ import { ImageToPdfTool } from '@/components/standalone/ImageToPdfTool';
 import { PdfCompressTool } from '@/components/standalone/PdfCompressTool';
 import { DualExamWorkspace } from '@/components/workspace/DualExamWorkspace';
 import { ExamWorkspace } from '@/components/workspace/ExamWorkspace';
-import { getAllSeoSlugs, getCanonicalSlugForPage, getPageExamPreset, getSeoPageBySlug } from '@/config/seoPages';
+import { getAllSeoSlugs, getExamCanonicalHrefs, getCanonicalSlugForPage, getPageExamPreset, getSeoPageBySlug } from '@/config/seoPages';
 import { SITE_URL } from '@/config/site';
 import { getExamById } from '@/data/searchIndex';
 import type { ExamPreset } from '@/types/contract';
@@ -173,7 +173,7 @@ export default async function SeoLandingPage({ params }: PageProps) {
 
       {page.kind === 'directory' && (
         <div className="max-w-4xl w-full mx-auto px-4 sm:px-6 py-5 pb-10">
-          <AllExamsDirectory />
+          <AllExamsDirectory canonicalHrefs={getExamCanonicalHrefs()} />
         </div>
       )}
 

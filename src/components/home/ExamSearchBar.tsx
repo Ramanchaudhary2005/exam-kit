@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, Search, X } from 'lucide-react';
 import { isCdsQuery } from '@/config/examSearchIntent';
-import { getExamSearchHref } from '@/config/seoPages';
+import { getSearchHref } from '@/config/examSearchHref';
 import { searchExams } from '@/data/searchIndex';
 import type { ExamCategory } from '@/types/contract';
 
@@ -18,7 +18,7 @@ const CATEGORY_LABELS: Record<ExamCategory, string> = {
   state_psc: 'State PSC',
 };
 
-export function ExamSearchBar() {
+export function ExamSearchBar({ canonicalHrefs }: { canonicalHrefs: Record<string, string> }) {
   const router = useRouter();
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
@@ -52,11 +52,12 @@ export function ExamSearchBar() {
 
   function navigateToExam(examId: string) {
     setOpen(false);
-    router.push(getExamSearchHref(examId, query));
+    router.push(getSearchHref(examId, query, canonicalHrefs[examId] ?? '/all-government-exams'));
   }
 
   function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
     if (!open && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      e.preventDefault();
       setOpen(true);
       return;
     }
@@ -73,12 +74,15 @@ export function ExamSearchBar() {
         navigateToExam(target.exam.id);
       }
     } else if (e.key === 'Escape') {
+      e.preventDefault();
       setOpen(false);
-      inputRef.current?.blur();
+    } else if (e.key === 'Tab') {
+      setOpen(false);
     }
   }
 
   const showDropdown = open && query.trim().length > 0;
+  const showOptions = showDropdown && hits.length > 0;
 
   return (
     <div ref={containerRef} className="relative w-full max-w-2xl mx-auto">
@@ -102,7 +106,10 @@ export function ExamSearchBar() {
           onKeyDown={handleKeyDown}
           placeholder="Search exam — BARC photo resize, CDS signature, JEE..."
           aria-label="Search government and entrance exam resizers"
-          aria-expanded={showDropdown}
+          role="combobox"
+          aria-expanded={showOptions}
+          aria-controls={showOptions ? "exam-search-options" : undefined}
+          aria-activedescendant={showOptions && hits[activeIndex] ? `exam-search-option-${activeIndex}` : undefined}
           aria-autocomplete="list"
           className="w-full bg-transparent text-base text-[#1F2937] placeholder:text-[#9CA3AF] focus:outline-none"
         />
@@ -123,23 +130,25 @@ export function ExamSearchBar() {
 
       {showDropdown && (
         <div
-          role="listbox"
           className="absolute left-0 right-0 mt-2 bg-white border border-[#E5E7EB] rounded-2xl shadow-lg overflow-hidden z-40"
         >
           {hits.length === 0 ? (
-            <div className="px-5 py-4 text-sm text-[#6B7280]">
+            <div role="status" className="px-5 py-4 text-sm text-[#6B7280]">
               No matching exam found for &ldquo;{query}&rdquo;. Try IAS, SSC, IBPS, Daroga, Vyapam, NEET, or Patwari.
             </div>
           ) : (
-            <ul className="divide-y divide-[#F3F4F6] max-h-80 overflow-y-auto">
+            <ul id="exam-search-options" role="listbox" aria-label="Matching exam resizers" className="divide-y divide-[#F3F4F6] max-h-80 overflow-y-auto">
               {hits.map((hit, idx) => {
                 const docCount = Object.keys(hit.exam.documents).length;
                 const isSelected = idx === activeIndex;
                 return (
-                  <li key={hit.exam.id}>
+                  <li key={hit.exam.id} role="presentation">
                     <button
                       type="button"
                       role="option"
+                      id={`exam-search-option-${idx}`}
+                      tabIndex={-1}
+                      onMouseDown={(e) => e.preventDefault()}
                       aria-selected={isSelected}
                       onMouseEnter={() => setActiveIndex(idx)}
                       onClick={() => navigateToExam(hit.exam.id)}
