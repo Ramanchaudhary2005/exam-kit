@@ -165,6 +165,8 @@ export default function HomePage() {
           <ToolModeTabs />
           <div className="flex flex-wrap justify-center gap-2 mt-3">
             <Link href="/compress-image-to-20kb" className="inline-flex min-h-11 items-center px-3 text-xs text-[#1557B0] hover:underline">Compress image to 20 KB</Link>
+            <Link href="/compress-image-to-50kb" className="inline-flex min-h-11 items-center px-3 text-xs text-[#1557B0] hover:underline">Compress image to 50 KB</Link>
+            <Link href="/resize-image-to-100kb" className="inline-flex min-h-11 items-center px-3 text-xs text-[#1557B0] hover:underline">Resize image to 100 KB</Link>
             <Link href="/passport-size-photo-maker" className="inline-flex min-h-11 items-center px-3 text-xs font-medium text-[#1557B0] hover:underline">Passport Size Photo Maker</Link>
           </div>
         </section>

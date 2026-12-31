@@ -45,6 +45,7 @@ export interface SeoPageConfig {
   intro?: string;
   usageSteps?: string[];
   limitations?: string;
+  toolNotice?: string;
   rejectionReasons: string[];
   faqs: SeoFaqItem[];
   relatedSlugs: string[];
@@ -979,37 +980,44 @@ export const SEO_PAGES: SeoPageConfig[] = [
     primaryExamId: 'ssc',
     examId: 'ssc',
     focusDocumentKey: 'signature',
-    h1: 'SSC Photo & Signature Resizer (10–20 KB Exact)',
-    heroSpecPill: 'Signature: 10–20 KB • 6.0×2.0 cm (300 DPI) • Live Webcam Photo Rules',
-    metaTitle: 'SSC Photo & Signature Resizer (CGL, MTS, GD) | ExamResizer',
-    metaDescription:
-      'Resize SSC CGL, CHSL, MTS, GD and CPO signature to exact 10–20 KB JPG at 300 DPI and check MySSC Live Photo rules offline in your browser.',
+    h1: 'SSC Photo & Signature Resizer for CGL, CHSL, GD and MTS',
+    heroSpecPill: 'Signature: 10–20 KB JPG • Live photo guide • Check current dimensions',
+    metaTitle: 'SSC CGL, CHSL, GD & MTS Photo and Signature Resizer | ExamResizer',
+    metaDescription: 'Resize SSC CGL, CHSL, GD and MTS signature to 10–20 KB JPG. Check live photo instructions, notice-specific dimensions and private browser processing.',
+    source: {
+      label: 'SSC CGL 2026 official notice, section 9.4–9.6 (page 18)',
+      href: 'https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf#page=18',
+      checked: '1 January 2027',
+    },
+    additionalSources: [
+      { label: 'CGL 2026 Annexure IV (page 71; alternate dimensions)', href: 'https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf#page=71' },
+      { label: 'SSC CHSL 2026 issuer notice (page 12; annexure p. 53)', href: 'https://sscsr.gov.in/indexes/pdf_view?file=pJRuXmZKzxHjdXlU23K98A%2Fkp99uV16cUUHPnsIVQ8mX6r5kzc1pOZecSQLk0OlY5%2FJ4T9MM%2BpJ3LVQ39Nn5jPpiTInsN5Ra1nFHqGjN3LJPEJXUcub4b76%2B2Yjtxbjw0KcFUlxAsTTler0E8o%2Bkuw%3D%3D&token=0751b216aaad6eb2457b2f2525895d3c1b08a045dff15168677420b38fe7afb1#page=12' },
+      { label: 'SSC GD 2026 official notice (page 48)', href: 'https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CTGD_2026.pdf#page=48' },
+      { label: 'SSC MTS/Havaldar 2025 official notice (page 13)', href: 'https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_mts_2025.pdf#page=13' },
+    ],
+    toolNotice: 'The existing SSC signature preset is 10–20 KB JPG, 709×236 px at 300 DPI (approximately 6×2 cm). CGL 2026 and CHSL 2026 notices also show about 4×2 cm in their annexures. If your current application requires different dimensions, use the linked 10–20 KB image tool below with the requested width, height and DPI. These are cycle-specific notices, not verified requirements for every future SSC exam.',
+    intro: 'The CGL 2026, CHSL 2026, GD 2026 and MTS/Havaldar 2025 notices checked specify live application photography and a scanned JPG/JPEG signature between 10 and 20 KB. The main instructions generally state about 6×2 cm; CGL and CHSL annexures show about 4×2 cm. Do not treat either dimension as universal. The existing SSC tool prepares the 6×2 cm preset; use the custom image tool if your current upload slot specifies something different.',
+    usageSteps: [
+      'Check the notice and the live SSC form for the signature size, format and dimensions. Capture your own photograph live as instructed; do not take a photo of a printed picture.',
+      'Sign clearly on plain paper. Scan or photograph your usual signature and crop away excess margins without cutting the strokes.',
+      'Choose the Signature slot, upload your image, and download only after checking the file is a readable JPG between 10 and 20 KB and meets your current form dimensions.',
+      'SSC सिग्नेचर 10 से 20 KB कैसे करें: अपना हस्ताक्षर चुनें, जरूरत के हिसाब से सही आकार रखें और डाउनलोड से पहले फाइल साइज व साफ़ हस्ताक्षर जांचें। लाइव फोटो सरकारी पोर्टल पर ही लें।',
+    ],
+    limitations: 'File size alone does not establish acceptance. Use the current official instructions, including any applicable Aadhaar-authentication or special document rules; this tool cannot submit or approve an SSC application.',
     rejectionReasons: [
-      'Uploading a static passport photo instead of capturing Live Photo via the MySSC app or webcam.',
-      'Signature file falling below 10 KB or exceeding 20 KB on the new ssc.gov.in OTR portal.',
-      'Signing in CAPITAL LETTERS or using faint blue ink instead of clear black ink on white paper.',
-      'Blurring signature edges by cropping too loosely around wide margins.',
+      'Trying to upload or photograph a printed portrait when live capture is required.',
+      'A signature under 10 KB or over 20 KB for the cited notice cycles, or the wrong JPG/JPEG format.',
+      'Using a fixed pixel size without checking the current SSC form, or submitting a cropped or blurred signature.',
     ],
     faqs: [
-      {
-        q: 'Can I upload a passport photo file on the new ssc.gov.in portal?',
-        a: 'No. SSC OTR and application forms require a Live Photograph captured directly via webcam or the MySSC mobile app on a plain background.',
-      },
-      {
-        q: 'What is the exact SSC signature size in KB and cm?',
-        a: 'SSC requires a JPG signature between 10 KB and 20 KB with a 6.0×2.0 cm aspect ratio (709×236 px at 300 DPI). Some older notices also accept 140×60 px.',
-      },
-      {
-        q: 'Why does my SSC signature become under 10 KB after cropping?',
-        a: 'Small white-background signature JPGs often compress below 10 KB. ExamResizer pads the JFIF comment segment cleanly without reducing visual sharpness so it stays safely inside 10–20 KB.',
-      },
+      { q: 'What is the SSC CGL signature size in KB?', a: 'The CGL 2026 notice specifies a JPG/JPEG scanned signature between 10 and 20 KB. The main notice quotes about 6×2 cm, while Annexure IV quotes about 4×2 cm. Follow the dimensions shown in your actual application.' },
+      { q: 'What size should I use for SSC GD, CHSL and MTS signatures?', a: 'For GD 2026, CHSL 2026 and MTS/Havaldar 2025, the cited notices specify 10–20 KB JPG/JPEG. GD 2026 gives about 6×2 cm at 300 DPI. CHSL 2026 has a dimension discrepancy in its annexure. Check your own recruitment notice, especially for later cycles.' },
+      { q: 'How many pixels is a 6×2 cm SSC signature at 300 DPI?', a: 'Approximately 709×236 pixels. If the form specifies 4×2 cm at 300 DPI instead, that is approximately 472×236 pixels. These conversions are not additional official requirements; match the current portal.' },
+      { q: 'SSC signature 10–20 KB कैसे बनाएं?', a: 'सफेद कागज़ पर साफ़ हस्ताक्षर करें, फोटो या स्कैन चुनें और 10–20 KB JPG में बदलें। पोर्टल में दिया गया साइज़ और DPI अलग हो तो custom image tool इस्तेमाल करें।' },
+      { q: 'Do I need a resized passport photo for SSC?', a: 'The CGL 2026, CHSL 2026, GD 2026 and MTS 2025 notices checked use live photograph capture. Use a webcam or the officially instructed app; do not upload a pre-existing portrait in place of live capture.' },
+      { q: 'Why is my signature smaller than 10 KB after cropping?', a: 'Simple signature images can compress to very small JPGs. The preset targets the 10–20 KB range and may add a JPEG comment segment if necessary, without changing visual pixels. Check the downloaded file and current portal.' },
     ],
-    relatedSlugs: [
-      'ssc-cgl-signature-resizer',
-      'ssc-chsl-signature-resizer',
-      'compress-image-to-20kb',
-      'up-police-signature-resizer',
-    ],
+    relatedSlugs: ['compress-image-to-20kb', 'signature-resizer', 'compress-image-to-50kb', 'compress-pdf-to-200kb', 'all-government-exams'],
   },
   {
     slug: 'upsc-photo-resizer',
@@ -1175,42 +1183,32 @@ export const SEO_PAGES: SeoPageConfig[] = [
     isSitelinkHub: true,
     minKB: 10,
     maxKB: 20,
-    h1: 'Compress Image to 20KB Online (10–20 KB Exact)',
-    heroSpecPill: 'Target: 10–20 KB JPG • White Background • Optional Pixel & DPI Lock',
-    metaTitle: 'Compress Image to 20KB Online Free (JPG) | ExamResizer',
-    metaDescription:
-      'Resize an image to an exact 20 KB JPG and download it in one click. Free, ad-free processing runs in your browser with zero server uploads or waiting.',
-    intro:
-      'Applying for UP Police Constable 2026? The official notice specifies a 30–50 KB signature. Use the dedicated UP Police Constable 2026 resizer linked below.',
+    h1: 'Compress Image to 20KB Online',
+    heroSpecPill: '10–20 KB JPG preset • Adjustable size, pixels & DPI',
+    metaTitle: 'Compress Image to 20KB Online Free | Photo & Signature Resizer',
+    metaDescription: 'Compress photo or signature to 20 KB or a 10–20 KB JPG range. Adjust pixels and DPI, review the result, and download without uploading to a server.',
+    intro: 'Make a photo or signature JPG up to 20 KB. The starting preset is 10–20 KB because some application forms have both a minimum and a maximum. If your destination says only “under 20 KB”, clear Min KB; do not increase an existing acceptable file just to reach 20 KB.',
+    usageSteps: [
+      'Choose a JPG, PNG, WebP or HEIC file. For a signature, start with a clear crop around the handwriting.',
+      'Keep Max KB at 20. Keep Min KB at 10 only if your form specifies that minimum, and enter width, height or DPI only when required.',
+      'Click Convert to White-BG JPG, inspect the preview, displayed file size and dimensions, then download the JPG.',
+      'फोटो 20 KB कैसे करें: फोटो चुनें, Max KB में 20 रखें, जरूरत हो तो Min KB हटाएं। Convert दबाकर फाइल का साइज और फोटो की साफ़ क्वालिटी जांचें, फिर डाउनलोड करें।',
+    ],
+    limitations: '20 KB is a target maximum, not a promise that every input will be exactly 20 KB. Highly detailed images may remain above the limit; use smaller valid dimensions or a clearer source, and do not submit a file that fails the portal requirements.',
     rejectionReasons: [
-      'Online compressors hitting 20.4 KB, which portals reject because 1 KB = 1024 bytes.',
-      'Signatures dropping to 6 KB and failing minimum 10 KB portal validation.',
-      'PNG transparency turning solid black when saved as JPG without white fill.',
+      'Rounding the displayed KB value without checking the actual download size; this tool uses 1 KB = 1024 bytes.',
+      'Keeping a 10 KB minimum when the upload field has no minimum, or reducing a signature below a required minimum.',
+      'Using the wrong file format, changing required pixel dimensions, or making handwriting unreadable.',
     ],
     faqs: [
-      {
-        q: 'Which Indian exam forms require 10–20 KB images?',
-        a: 'SSC (CGL/CHSL/MTS/GD), IBPS/SBI, Delhi Police, MPSC/TNPSC/JPSC, and Agniveer forms use 10–20 KB signature images. Check the current notice for your application.',
-      },
-      {
-        q: 'What signature size does UP Police Constable 2026 require?',
-        a: 'The UPPRPB 2026 notice specifies a 30–50 KB JPG signature at 140×60 pixels. Use the dedicated UP Police Constable 2026 Signature Resizer linked below.',
-      },
-      {
-        q: 'What happens if my image compresses below 10 KB?',
-        a: 'Our engine pads the JPEG COM segment cleanly without altering a single pixel so your file lands strictly inside 10–20 KB.',
-      },
-      {
-        q: 'Can I also set 200 DPI or 300 DPI for 20 KB files?',
-        a: 'Yes. Select 200 DPI (IBPS/NEET) or 300 DPI (SSC) in the JFIF DPI selector to patch exact header bytes.',
-      },
+      { q: 'How do I reduce a photo to below 20 KB?', a: 'Choose the photo, clear Min KB if there is no minimum, keep Max KB at 20, and convert to JPG. If the resulting size is too large, try smaller permitted pixel dimensions. Inspect the final file before uploading.' },
+      { q: 'Will my file be exactly 20 KB?', a: 'Not necessarily. The tool targets the selected range or maximum. A clear 18 KB JPG is within a 20 KB maximum when the portal has no contrary minimum or dimension limit.' },
+      { q: 'Can I resize a signature between 10 and 20 KB?', a: 'Yes, the default range is 10–20 KB. Check the current exam-specific requirements; the linked SSC resizer provides the relevant live photo guidance and notice links.' },
+      { q: 'Can I set pixels and DPI as well as KB?', a: 'Yes. Enter the requested width and height and select 200 or 300 DPI when required. A DPI setting alone does not add image detail.' },
+      { q: '20 KB की फोटो बनाने के लिए क्या अपलोड करनी पड़ेगी?', a: 'फोटो अपने ब्राउज़र में चुनें। प्रोसेसिंग आपके डिवाइस पर होती है; फाइल सर्वर पर अपलोड नहीं होती। JPG डाउनलोड करने से पहले साइज और क्वालिटी जांचें।' },
+      { q: 'What if a UP Police form asks for a 30–50 KB signature?', a: 'Use the dedicated UP Police signature guide or the 50 KB tool instead. A 20 KB file would not meet a 30 KB minimum.' },
     ],
-    relatedSlugs: [
-      'compress-image-to-50kb',
-      'ssc-photo-signature-resizer',
-      'banking-exam-resizer',
-      'up-police-signature-resizer',
-    ],
+    relatedSlugs: ['compress-image-to-50kb', 'resize-image-to-100kb', 'signature-resizer', 'ssc-photo-signature-resizer', 'up-police-signature-resizer', 'passport-size-photo-maker'],
   },
   {
     slug: 'banking-exam-resizer',
@@ -1753,36 +1751,31 @@ export const SEO_PAGES: SeoPageConfig[] = [
     kind: 'kb_image',
     minKB: 20,
     maxKB: 50,
-    h1: 'Compress Image to 50KB Online (20–50 KB Exact)',
-    heroSpecPill: 'Target: 20–50 KB JPG • White Background • Optional Pixel & DPI Lock',
-    metaTitle: 'Compress Image to 50KB Online Free (JPG) | ExamResizer',
-    metaDescription:
-      'Resize an image to an exact 50 KB JPG and download it in one click. Free, ad-free processing runs in your browser with zero server uploads or waiting.',
+    h1: 'Compress Image to 50KB Online',
+    heroSpecPill: '20–50 KB JPG preset • Adjustable file size, pixels & DPI',
+    metaTitle: 'Compress Image to 50KB Online Free | Photo Resizer',
+    metaDescription: 'Resize a photo to 50 KB or a 20–50 KB JPG range. Set optional pixels and DPI, check the preview, and download privately in your browser.',
+    intro: 'Reduce a photo or document image to a 50 KB maximum. Start with the 20–50 KB preset if both limits are required; for example, the tool can prepare a photo for a form specifying that range. If the form only requires a maximum, clear Min KB.',
+    usageSteps: [
+      'Select a clear JPG, PNG, WebP or HEIC photo. Make sure the framing and background already match the form requirements.',
+      'Keep Max KB at 50 and Min KB at 20 if the form requires 20–50 KB. Enter both destination pixel dimensions and optional DPI if specified.',
+      'Convert to JPG and inspect the size, dimensions and visible detail on the preview. Download the accepted result; if it exceeds the limit, try permitted smaller dimensions.',
+      'फोटो 50 KB कैसे करें: फोटो चुनें, Max KB में 50 रखें और जरूरत होने पर Min KB में 20 रखें। Convert करने के बाद JPG का साइज व फोटो की क्वालिटी जांचें।',
+    ],
+    limitations: 'A 50 KB cap is not the same as exactly 50 KB; the output may be smaller or, for complex inputs at fixed dimensions, exceed the target. The white background fills transparency, not the background of an existing portrait.',
     rejectionReasons: [
-      'Photo dropping under 20 KB and triggering minimum size validation errors.',
-      'Missing 200 DPI metadata required by banking and medical exam portals.',
-      'HEIC photos from iPhones failing upload on government websites.',
+      'Submitting an image under 20 KB when a 20 KB minimum applies, or over the receiving form’s maximum.',
+      'Using incorrect dimensions or relying on a DPI setting to improve image resolution.',
+      'Submitting an unsupported format or cropped, unreadable photograph.',
     ],
     faqs: [
-      {
-        q: 'Which exams require 20–50 KB photos?',
-        a: 'IBPS PO/Clerk, SBI PO/Clerk, RRB Photo (safe), UPPSC, BPSC, MPSC, TNPSC, JPSC, and Army/Navy Agniveer all accept 20–50 KB JPGs.',
-      },
-      {
-        q: 'Can I set exact pixels like 200×230 px alongside 20–50 KB?',
-        a: 'Yes. Enter optional Width and Height in pixels and pick 200 DPI or 300 DPI before clicking Convert.',
-      },
-      {
-        q: 'Does this tool convert iPhone HEIC files directly?',
-        a: 'Yes. HEIC/HEIF photos are automatically decoded and converted onto a clean white JPG background.',
-      },
+      { q: 'How do I resize a photo to 20–50 KB?', a: 'Choose your image, keep Min KB 20 and Max KB 50, enter any required pixels and DPI, then convert to JPG. Review the result before downloading.' },
+      { q: 'How do I compress an image to less than 50 KB?', a: 'Keep Max KB at 50 and clear Min KB if your form has no minimum. A smaller readable image is acceptable for a maximum-only limit if the rest of the form specification matches.' },
+      { q: 'Can I convert an iPhone HEIC photo to JPG at 50 KB?', a: 'The tool attempts HEIC/HEIF decoding in the browser and outputs JPG. If your file cannot be decoded, export it as JPG first and then resize it.' },
+      { q: 'Can I set 200×230 pixels while targeting 50 KB?', a: 'Yes. Enter width 200 and height 230 if those dimensions are specified by the receiving form; use the linked banking exam guide for its listed presets.' },
+      { q: '50 KB की फोटो कैसे बनाएं?', a: 'Max KB में 50 डालें, फॉर्म में दिया गया pixel size जरूरत के अनुसार चुनें, और Convert दबाएं। डाउनलोड से पहले साइज व चेहरे की स्पष्टता देखें।' },
     ],
-    relatedSlugs: [
-      'compress-image-to-20kb',
-      'banking-exam-resizer',
-      'ibps-po-thumb-resizer',
-      'compress-pdf-to-300kb',
-    ],
+    relatedSlugs: ['compress-image-to-20kb', 'resize-image-to-100kb', 'image-compressor', 'banking-exam-resizer', 'barc-photo-signature-resizer', 'passport-size-photo-maker'],
   },
   {
     slug: 'compress-pdf-to-300kb',
@@ -1986,40 +1979,31 @@ export const SEO_PAGES: SeoPageConfig[] = [
     slug: 'resize-image-to-100kb',
     kind: 'kb_image',
     maxKB: 100,
-    h1: 'Resize an Image to 100KB Online',
-    heroSpecPill: 'Maximum: 100 KB JPG â€¢ Optional pixel and DPI settings',
-    metaTitle: 'Resize Image to 100KB Online Free (JPG) | ExamResizer',
-    metaDescription:
-      'Resize an image to an exact 100 KB JPG and download it in one click. Free, ad-free processing runs in your browser with zero server uploads or waiting.',
-    intro:
-      'Set a maximum file size of 100 KB for an image and optionally enter pixel dimensions or DPI. The output is a JPG, so inspect it before uploading.',
+    h1: 'Resize or Compress Image to 100KB Online',
+    heroSpecPill: 'Maximum: 100 KB JPG • Optional pixel and DPI settings',
+    metaTitle: 'Resize Image to 100KB Online Free | Compress Photo to 100 KB',
+    metaDescription: 'Compress image or photo to a 100 KB maximum JPG, with optional pixel dimensions and DPI. Review the preview and download privately in your browser.',
+    intro: 'Reduce a photo, scanned document image or JPG to a maximum of 100 KB. This tool starts with no minimum, so the output does not need to be exactly 100 KB. Set a minimum only if your destination specifies one.',
     usageSteps: [
-      'Select one or more JPG, PNG, WebP, or HEIC images.',
-      'Confirm the maximum is 100 KB; optionally enter width, height, or DPI when your destination specifies them.',
-      'Convert and review the output size, dimensions, and image quality before downloading.',
+      'Select one or more JPG, PNG, WebP or HEIC images. For scanned documents, start with a clear image that shows all important text.',
+      'Keep Max KB at 100. Enter the required width, height or DPI only when your form specifies them.',
+      'Convert to JPG and compare the resulting size, dimensions and readability before downloading. If you need a PDF instead, use the separate 100 KB PDF tool.',
+      'फोटो 100 KB कैसे करें: अपनी फोटो चुनें, Max KB में 100 रखें, जरूरत हो तो pixel size सेट करें। Convert दबाएं और डाउनलोड से पहले फाइल का साइज व पठनीयता देखें।',
     ],
-    limitations:
-      'The tool targets a maximum size but cannot guarantee every source image will meet it at acceptable quality. Resizing or compression can reduce detail; use a larger limit if the result is not clear enough.',
+    limitations: 'The tool targets a maximum size, but cannot guarantee every image will fit at acceptable quality. If a file remains above 100 KB, choose permitted smaller dimensions or a larger limit if allowed. Do not degrade essential details just to hit a number.',
     rejectionReasons: [
-      'Checking the file size without checking that the image remains clear.',
-      'Using dimensions or DPI that do not match the destination form.',
-      'Assuming the same 100 KB limit applies to every upload field.',
+      'Confusing a 100 KB JPG limit with a 100 KB PDF limit.',
+      'Checking the file size but ignoring unreadable text or incorrect dimensions.',
+      'Setting an unnecessary minimum or assuming the same requirement applies to all fields.',
     ],
     faqs: [
-      {
-        q: 'Does the tool guarantee an image will be exactly 100 KB?',
-        a: 'No. It uses 100 KB as a maximum target. The achievable output depends on the source image and any selected dimensions; review the result before using it.',
-      },
-      {
-        q: 'Can I set image dimensions while targeting 100 KB?',
-        a: 'Yes. Enter optional width and height values before conversion. Use dimensions requested by the destination form.',
-      },
-      {
-        q: 'Which image formats can I convert?',
-        a: 'The tool accepts JPG, PNG, WebP, and HEIC images and produces JPG output.',
-      },
+      { q: 'How can I compress a JPG to under 100 KB?', a: 'Choose the image, leave Min KB blank, keep Max KB at 100, and convert. Check the result; if it remains too large, reduce permitted pixel dimensions and retry.' },
+      { q: 'Does the tool guarantee an image will be exactly 100 KB?', a: 'No. A readable 80 KB JPG fits a 100 KB maximum when the form has no higher minimum. The actual output depends on source details and selected dimensions.' },
+      { q: 'Can I resize an image to 100 KB without uploading it?', a: 'Yes. Select the file locally, use the JPG converter, and download the output. Processing takes place in the browser.' },
+      { q: 'Which image formats can I convert?', a: 'The tool accepts JPG, PNG, WebP and supported HEIC files; output is JPG. Inspect the result before submitting.' },
+      { q: '100 KB की फोटो का साइज कैसे कम करें?', a: 'फोटो चुनकर Max KB में 100 रखें। JPG बनने पर डाउनलोड से पहले साइज और क्वालिटी जांचें। फॉर्म में PDF मांगी गई हो तो PDF टूल का उपयोग करें।' },
     ],
-    relatedSlugs: ['image-compressor', 'compress-image-to-50kb', 'compress-image-to-20kb', 'passport-size-photo-maker'],
+    relatedSlugs: ['image-compressor', 'compress-image-to-50kb', 'compress-image-to-20kb', 'compress-pdf-to-100kb', 'passport-size-photo-maker'],
   },
   {
     slug: 'image-compressor',
@@ -2249,7 +2233,7 @@ for (const exam of EXAMS) {
   const slug = PRIMARY_EXAM_SLUG_MAP.get(exam.id);
   const page = SEO_PAGES.find((candidate) => candidate.slug === slug);
   if (!page) throw new Error(`Missing canonical SEO page for ${exam.id}`);
-  if (!['jee_main_2027', 'barc_oces_dgfs_2027', 'rrb_group_d', 'cuet_pg_2027', 'nabard_grade_a', 'nscl_recruitment', 'bank_of_maharashtra_go', 'rcf_recruitment', 'ippb_cyber_security', 'nhpc_recruitment', 'up_police_si_asi', 'icg_ac_2028', 'ladakh_lssssb', 'crpf_paramedical', 'eastern_railway_apprentice', 'tgpsc_technical', 'kea_agriculture', 'oicl_ao'].includes(exam.id)) {
+  if (!['ssc', 'jee_main_2027', 'barc_oces_dgfs_2027', 'rrb_group_d', 'cuet_pg_2027', 'nabard_grade_a', 'nscl_recruitment', 'bank_of_maharashtra_go', 'rcf_recruitment', 'ippb_cyber_security', 'nhpc_recruitment', 'up_police_si_asi', 'icg_ac_2028', 'ladakh_lssssb', 'crpf_paramedical', 'eastern_railway_apprentice', 'tgpsc_technical', 'kea_agriculture', 'oicl_ao'].includes(exam.id)) {
     page.h1 = getExamSearchHeading(exam);
     page.metaTitle = getExamSearchTitle(exam);
     page.metaDescription = getExamSearchDescription(exam);
