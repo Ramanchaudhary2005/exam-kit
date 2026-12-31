@@ -1,5 +1,7 @@
 /** Featured cycle-specific pages; keep URLs stable and labels descriptive. */
 export const FEATURED_EXAM_LINKS = [
+  {"href": "/oicl-ao-photo-signature-resizer", "label": "OICL AO 2026–27 Photo & Signature Resizer", "detail": "Photo 20–50 KB • Signature 10–20 KB • Thumb 20–50 KB • Declaration 50–100 KB"},
+  {"href": "/jkssb-constable-signature-resizer", "label": "JKSSB Police Constable 2026–27 Signature Resizer & Live Photo Guide", "detail": "Signature 10–20 KB • Each applicable PDF up to 200 KB • Live photo"},
   {"href": "/uiic-assistant-photo-signature-resizer", "label": "UIIC Assistant 2026–27 Photo & Signature Resizer", "detail": "Photo 20–50 KB • Thumb 20–50 KB • Declaration 50–100 KB • Signature size: check portal"},
   {"href": "/madras-high-court-photo-signature-resizer", "label": "Madras High Court 2026–27 Photo & Signature Resizer", "detail": "Photo 20–50 KB (200×230) • Signature <20 KB (140×60) • Grayscale PDF <200 KB"},
   {"href": "/jkssb-si-signature-resizer", "label": "JKSSB SI 2026–27 Signature Resizer & Live Photo Guide", "detail": "Signature 10–20 KB • Applicable PDFs up to 200 KB • Live photo"},
@@ -19,7 +21,7 @@ export const FEATURED_EXAM_LINKS = [
   {"href": "/rcf-photo-signature-resizer", "label": "RCF Recruitment 2026–27 Photo & Signature Resizer", "detail": "Photo 20–50 KB · Signature 10–20 KB"},
   {"href": "/ippb-photo-signature-resizer", "label": "IPPB Cyber Security Experts 2026 Photo & Signature Resizer", "detail": "Photo 20–50 KB · Signature 10–20 KB"},
   {"href": "/nhpc-photo-signature-resizer", "label": "NHPC Recruitment 2026 Photo & Signature Resizer", "detail": "Photo <50 KB · Signature <25 KB · PDF 100–400 KB"},
-  {"href": "/up-police-si-asi-signature-resizer", "label": "UP Police SI / ASI 2026 Photo & Signature Resizer", "detail": "Signature 30–50 KB · Live photo guide"},
+  {"href": "/up-police-si-asi-signature-resizer", "label": "UP Police Civil SI / Confidential SI / ASI 2026 Photo & Signature Resizer", "detail": "Signature 30–50 KB · Live photo guide"},
   {"href": "/coast-guard-ac-photo-signature-resizer", "label": "Indian Coast Guard Assistant Commandant 2028 Photo & Signature Resizer", "detail": "Photo 100–200 KB · Signature 80–150 KB"},
   {"href": "/ladakh-lssssb-photo-signature-resizer", "label": "Ladakh LSSSSB Graduate Recruitment 2026 Photo & Signature Resizer", "detail": "Photo 5 KB–1 MB · Signature 3 KB–1 MB"},
 ];

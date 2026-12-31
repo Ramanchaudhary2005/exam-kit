@@ -51,6 +51,124 @@ export interface SeoPageConfig {
 
 export const SEO_PAGES: SeoPageConfig[] = [
   {
+    "slug": "oicl-ao-photo-signature-resizer",
+    "kind": "exam",
+    "examId": "oicl_ao",
+    "primaryExamId": "oicl_ao",
+    "focusDocumentKey": "photo",
+    "h1": "OICL AO 2026–27 Photo & Signature Resizer",
+    "heroSpecPill": "Photo 20–50 KB • Signature 10–20 KB • Thumb 20–50 KB • Declaration 50–100 KB",
+    "metaTitle": "OICL AO 2026–27 Photo & Signature Resizer | ExamResizer",
+    "metaDescription": "Photo 20–50 KB • Signature 10–20 KB • Thumb 20–50 KB • Declaration 50–100 KB. Prepare documents privately in your browser.",
+    "source": {
+      "label": "OICL AO official advertisement, 29 Dec 2026, §10C pp. 20–21",
+      "href": "https://oicl-cms-media.s3.ap-south-1.amazonaws.com/ADVERTISEMENT_DR_AO_EXERCISE_2026_GENERALIST_and_SPECIALIST_fdadabfddd.pdf#page=20",
+      "checked": "31 December 2026"
+    },
+    "additionalSources": [
+      {
+        "label": "Official IBPS application portal (registration/payment by 12 January)",
+        "href": "https://ibpsreg.ibps.in/oiclaoapr26/"
+      }
+    ],
+    "intro": "596 Administrative Officer (Generalist and Specialist) posts. Registration and application/payment window 29 December 2026–12 January 2027; 27 January is the printing deadline only. Prepare four scanned JPG/JPEG uploads AND take the separate live photo in the official application. ओआईसीएल एओ फोटो, सिग्नेचर, अंगूठा और घोषणा का सही साइज; अलग लाइव फोटो जरूरी है।",
+    "usageSteps": [
+      "Prepare the recent passport photograph, 20–50 KB, and your own signature, 10–20 KB.",
+      "Prepare your left thumb impression and your own English handwritten declaration using the official text.",
+      "Complete the separate live photo via the official webcam or mobile QR capture before submitting."
+    ],
+    "limitations": "Pixel dimensions are preferred, not mandatory. Notice advises scanning at 200 DPI or higher. The tool cannot create or replace the official live photo, verify identity, or guarantee acceptance; follow actual slot instructions.",
+    "rejectionReasons": [
+      "Missing the separate live photograph or confusing upload slots.",
+      "Unreadable images, wrong size/format, or all-capital signature/declaration."
+    ],
+    "faqs": [
+      {
+        "q": "What is the OICL AO photo and signature size?",
+        "a": "Photo JPG/JPEG 20–50 KB, preferred 200×230 px; signature 10–20 KB, preferred 140×60 px."
+      },
+      {
+        "q": "Do I need both a scanned photo and a live photo?",
+        "a": "Yes. Upload the scanned photo and capture a separate live photo during the official application."
+      },
+      {
+        "q": "What are the thumb and declaration sizes?",
+        "a": "Thumb 20–50 KB, preferred 240×240 px at 200 DPI; declaration 50–100 KB, preferred 800×400 px at 200 DPI."
+      },
+      {
+        "q": "ओआईसीएल एओ फोटो और हस्ताक्षर का साइज क्या है?",
+        "a": "फोटो 20–50 KB, हस्ताक्षर 10–20 KB, अंगूठा 20–50 KB, घोषणा 50–100 KB JPG/JPEG। अलग लाइव फोटो भी लें।"
+      }
+    ],
+    "relatedSlugs": [
+      "banking-exam-resizer",
+      "uiic-assistant-photo-signature-resizer",
+      "all-government-exams"
+    ]
+  },
+  {
+    "slug": "jkssb-constable-signature-resizer",
+    "kind": "exam",
+    "examId": "jkssb_constable",
+    "primaryExamId": "jkssb_constable",
+    "focusDocumentKey": "signature",
+    "h1": "JKSSB Police Constable 2026–27 Signature Resizer & Live Photo Guide",
+    "heroSpecPill": "Signature 10–20 KB • Each applicable PDF up to 200 KB • Live photo",
+    "metaTitle": "JKSSB Police Constable 2026–27 Signature Resizer & Live Photo Guide | ExamResizer",
+    "metaDescription": "Signature 10–20 KB • Each applicable PDF up to 200 KB • Live photo. Prepare documents privately in your browser.",
+    "source": {
+      "label": "JKSSB 15/2026 — Executive, 1,346 posts, 8 Feb–9 Mar 2027",
+      "href": "https://jkssb.nic.in/Pdf/Advertisement_15OF2026_28122026.pdf",
+      "checked": "31 December 2026"
+    },
+    "additionalSources": [
+      {
+        "label": "JKSSB 16/2026 — Armed/SDRF, 1,111 posts, 15 Feb–16 Mar 2027",
+        "href": "https://jkssb.nic.in/Pdf/Advertisement_16OF2026_28122026.pdf"
+      },
+      {
+        "label": "JKSSB 17/2026 — Telecommunication/Photographer, 187 posts, 30 Jan–28 Feb 2027",
+        "href": "https://jkssb.nic.in/Pdf/Advertisement_17OF2026_28122026.pdf"
+      }
+    ],
+    "intro": "Three separate JKSSB Constable recruitments announced 28 December 2026 total 2,644 posts. The scheduled application windows are different; select the advertisement that matches your form. जेकेएसएसबी पुलिस कांस्टेबल की तीन अलग भर्तियां: हस्ताक्षर 10–20 KB, प्रति लागू प्रमाणपत्र PDF 200 KB तक।",
+    "usageSteps": [
+      "Executive (15/2026), 1,346 posts: applications 8 February–9 March 2027. कार्यकारी: 8 फरवरी–9 मार्च।",
+      "Armed/SDRF (16/2026), 1,111 posts: applications 15 February–16 March 2027. सशस्त्र/SDRF: 15 फरवरी–16 मार्च।",
+      "Telecommunication/Photographer (17/2026), 187 posts: applications 30 January–28 February 2027. दूरसंचार/फोटोग्राफर: 30 जनवरी–28 फरवरी।",
+      "Take the live photo on the official form; resize your signature and each applicable self-attested qualification, experience or category PDF separately."
+    ],
+    "limitations": "Section 16(f) of all three notices specifies these size limits but does not specify signature format or fixed pixels. JPG is tool output, not a verified mandatory format. Recheck actual form fields when the relevant application opens, including any smaller slot-specific PDF maximum. No uploaded photo replaces the official live capture.",
+    "rejectionReasons": [
+      "Using the wrong advertisement or application dates.",
+      "Signature outside 10–20 KB, certificate PDF above the applicable cap, or submitting a static image instead of live capture."
+    ],
+    "faqs": [
+      {
+        "q": "What signature size does JKSSB Constable require?",
+        "a": "10–20 KB in all three notices; check the actual portal format and dimensions."
+      },
+      {
+        "q": "What are the JKSSB Constable application dates?",
+        "a": "Executive: 8 February–9 March; Armed/SDRF: 15 February–16 March; Telecom/Photographer: 30 January–28 February 2027. Separate applications."
+      },
+      {
+        "q": "What is the JKSSB Constable certificate PDF limit?",
+        "a": "Up to 200 KB each for applicable documents; follow any smaller limit shown in the individual upload field."
+      },
+      {
+        "q": "जेकेएसएसबी कांस्टेबल हस्ताक्षर और PDF का साइज क्या है?",
+        "a": "हस्ताक्षर 10–20 KB, प्रत्येक लागू PDF अधिकतम 200 KB; लाइव फोटो आधिकारिक फॉर्म पर लें।"
+      }
+    ],
+    "relatedSlugs": [
+      "jkssb-si-signature-resizer",
+      "signature-resizer",
+      "compress-pdf-to-200kb",
+      "all-government-exams"
+    ]
+  },
+  {
     "slug": "uiic-assistant-photo-signature-resizer",
     "kind": "exam",
     "examId": "uiic_assistant",
@@ -689,22 +807,24 @@ export const SEO_PAGES: SeoPageConfig[] = [
     "examId": "up_police_si_asi",
     "primaryExamId": "up_police_si_asi",
     "focusDocumentKey": "signature",
-    "h1": "UP Police SI / ASI 2026 Signature Resizer & Live Photo Guide",
+    "h1": "UP Police Civil SI, Confidential SI & ASI 2026 Signature Resizer & Live Photo Guide",
     "heroSpecPill": "Signature 30–50 KB JPG • 140×60 px • Live photo guide",
-    "metaTitle": "UP Police SI / ASI 2026 Photo & Signature Resizer | ExamResizer",
-    "metaDescription": "UP Police SI Confidential, ASI Clerk and ASI Accounts 2026 signature resizer, 30–50 KB JPG, 140×60 pixels, with official real-time photo guidance.",
+    "metaTitle": "UP Police SI & ASI 2026 Photo & Signature Resizer | ExamResizer",
+    "metaDescription": "UP Police Civil SI/PAC/SSF, Confidential SI and ASI Clerk/Accounts 2026: JPG/JPEG signature 30–50 KB (140×60 px), live photo and separate notice deadlines.",
     "source": {
-      "label": "UPPRPB advertisement 01/2026 — sections 7.7–7.10 (pp. 19–21)",
+      "label": "UPPRPB 01/2026 — Confidential SI/ASI, pp. 19–21 (151 posts; 17 Jan cutoff)",
       "href": "https://uppbpb.gov.in/FilesUploaded/Notice/vig_17122026468041f3-100b-42af-b723-4af0beba2241.pdf#page=20",
       "checked": "24 December 2026"
     },
-    "intro": "UP Police Sub-Inspector (Confidential), Assistant Sub-Inspector (Clerk) and Assistant Sub-Inspector (Accounts), advertisement 01/2026. Published application window 18 December 2026 to 17 January 2027; 20 January is only fee reconciliation. This is separate from Constable. लाइव फोटो आधिकारिक फॉर्म में लें, हस्ताक्षर JPG/JPEG 30–50 KB तैयार करें।",
+    "intro": "Two separate UPPRPB recruitments share the same signature and live-photo requirements. Civil SI/PAC/SSF (25/2026, 1,668 posts) and Confidential SI/ASI Clerk/Accounts (01/2026, 151 posts) have different application deadlines. This guide is separate from Constable. यूपी पुलिस SI और ASI की दो अलग भर्तियों में हस्ताक्षर JPG/JPEG 30–50 KB, लाइव फोटो आधिकारिक फॉर्म में लें।",
     "usageSteps": [
+      "Civil SI/PAC/SSF (25/2026): applications and payment 5 December 2026–4 January 2027; 7 January is fee reconciliation only. सिविल SI की अंतिम तिथि 4 जनवरी 2027।",
+      "Confidential SI/ASI Clerk/Accounts (01/2026): applications and payment 18 December 2026–17 January 2027; 20 January is fee reconciliation only. गोपनीय SI/ASI की अंतिम तिथि 17 जनवरी 2027।",
       "Sign inside the 50×20 mm box and prepare your own JPG/JPEG in the signature slot.",
       "Capture the real-time photo in the UPPRPB application.",
       "Attach certificates through DigiLocker where available; scan missing certificates and follow the live portal for file limits."
     ],
-    "limitations": "The notice does not state a PDF size or format for the scanned DigiLocker fallback. No unverified certificate size preset is imposed. The official photo capture cannot be replaced with an uploaded static file.",
+    "limitations": "Neither notice states a PDF size or format for the scanned DigiLocker fallback; no guessed certificate size preset is imposed. The December 4 Civil SI upload clauses were checked in the mirrored issuer notice. Live photo is required on the official form, not an uploaded static file. Check the official board for any later changes.",
     "rejectionReasons": [
       "Signature outside 30–50 KB, wrong format or wrong dimensions.",
       "Signature in block letters or somebody else’s signature.",
@@ -712,7 +832,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
     ],
     "faqs": [
       {
-        "q": "What signature size applies to UP Police SI Confidential and ASI Clerk/Accounts?",
+        "q": "What signature size applies to UP Police Civil SI, Confidential SI and ASI?",
         "a": "JPG/JPEG 30–50 KB, 50×20 mm box or 140×60 px; black ink, white paper, running signature."
       },
       {
@@ -722,11 +842,29 @@ export const SEO_PAGES: SeoPageConfig[] = [
       {
         "q": "यूपी पुलिस SI/ASI के हस्ताक्षर का आकार क्या है?",
         "a": "हस्ताक्षर JPG/JPEG 30–50 KB, 140×60 पिक्सेल या 50×20 mm बॉक्स; लाइव फोटो आधिकारिक फॉर्म में लें।"
+      },
+      {
+        "q": "Are the Civil SI and Confidential SI/ASI deadlines the same?",
+        "a": "No. Civil SI/PAC/SSF closes 4 January 2027 (fee reconciliation 7 January); Confidential SI/ASI closes 17 January 2027 (fee reconciliation 20 January). Follow your own advertisement."
+      },
+      {
+        "q": "यूपी पुलिस SI और ASI फॉर्म की अंतिम तारीख क्या है?",
+        "a": "सिविल SI/PAC/SSF: 4 जनवरी; गोपनीय SI/ASI क्लर्क/अकाउंट्स: 17 जनवरी 2027। शुल्क समायोजन की अलग तारीखें क्रमशः 7 और 20 जनवरी हैं।"
       }
     ],
     "relatedSlugs": [
       "up-police-signature-resizer",
       "all-government-exams"
+    ],
+    "additionalSources": [
+      {
+        "label": "UPPRPB 25/2026 — Civil SI/PAC/SSF, §§5.7–5.11 (1,668 posts; 4 Jan cutoff)",
+        "href": "https://uppbpb.gov.in/FilesUploaded/Notice/1-%20Application%20Form%20Vigyapti%20Dated-04.12.20261e36f29e-6d40-44e1-afef-f0d3ddc6d69f.pdf#page=24"
+      },
+      {
+        "label": "Civil SI issuer notice, mirrored copy pp. 23–25",
+        "href": "https://haryanajobs.in/wp-content/uploads/UP-Police-SI-Recruitment-2026-Notification.pdf#page=24"
+      }
     ]
   },
   {
