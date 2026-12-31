@@ -1,4 +1,4 @@
-// Run after npm run build. Verifies 56 canonical presets, the CDS guide,
+// Run after npm run build. Verifies 58 canonical presets, the CDS guide,
 // rendered metadata, indexable sitemap URLs and actual jump targets.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -26,7 +26,7 @@ const sitemap = fs.readFileSync(path.join(root, '.next/server/app/sitemap.xml.bo
 const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]));
 const site = 'https://examresizer.online';
 
-assert.equal(EXAMS.length, 56);
+assert.equal(EXAMS.length, 58);
 const canonicalExams = new Set();
 for (const exam of EXAMS) {
   const slug = getPrimaryRootSlugForExam(exam.id);
@@ -320,6 +320,29 @@ for (const [query, id] of [['यूआईआईसी असिस्टें�
   assert.equal(searchExams(query, 1)[0]?.exam.id, id);
   assert.ok(getExamSearchHref(id, query).startsWith('/' + getPrimaryRootSlugForExam(id) + '#exam-doc-'));
 }
+// December 31 verified cycle coverage.
+const oicl = EXAMS.find(e => e.id === 'oicl_ao');
+assert.deepEqual(oicl.documents.photo.sizeKB, { min: 20, max: 50 });
+assert.equal(oicl.documents.live_photo.captureMode, 'live_camera');
+assert.deepEqual(oicl.documents.signature.sizeKB, { min: 10, max: 20 });
+assert.deepEqual(oicl.documents.signature.dimensionsPx, { width: 140, height: 60, strict: false });
+assert.deepEqual(oicl.documents.left_thumb.sizeKB, { min: 20, max: 50 });
+assert.deepEqual(oicl.documents.handwritten_declaration.sizeKB, { min: 50, max: 100 });
+const constable = EXAMS.find(e => e.id === 'jkssb_constable');
+assert.equal(constable.documents.photo.fileType, 'none');
+assert.equal(constable.documents.signature.dimensionsPx, null);
+assert.deepEqual(constable.documents.signature.sizeKB, { min: 10, max: 20 });
+assert.equal(constable.documents.certificates_pdf.sizeKB.max, 200);
+const constablePage = getSeoPageBySlug('jkssb-constable-signature-resizer');
+for (const notice of ['15/2026','16/2026','17/2026']) assert.ok(constablePage.usageSteps.some(step => step.includes(notice)));
+const upSiPage = getSeoPageBySlug('up-police-si-asi-signature-resizer');
+assert.match(upSiPage.usageSteps[0], /4 January 2027; 7 January/);
+assert.match(upSiPage.usageSteps[1], /17 January 2027; 20 January/);
+assert.equal(upSiPage.source.checked, '24 December 2026');
+for (const [query,id] of [['ओआईसीएल एओ हस्ताक्षर','oicl_ao'],['जेकेएसएसबी कांस्टेबल सिग्नेचर','jkssb_constable'],['यूपी पुलिस सिविल एसआई हस्ताक्षर','up_police_si_asi'],['UP Police Civil SI signature','up_police_si_asi'],['UP Police SI Confidential signature','up_police_si_asi']]) {
+  assert.equal(searchExams(query,1)[0]?.exam.id,id,query);
+  assert.ok(getExamSearchHref(id,query).startsWith('/'+getPrimaryRootSlugForExam(id)+'#exam-doc-'));
+}
 // Check both search intents for each primary, existing exam alias. The
 // destination remains a single page with different anchors per document.
 for (const exam of EXAMS) {
@@ -363,5 +386,5 @@ for (const url of sitemapUrls) {
   assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/i, url);
 }
 const canonicalExamPages = SEO_PAGES.filter(page => page.kind === 'exam' && getCanonicalSlugForPage(page) === page.slug);
-assert.equal(canonicalExamPages.length, 57, 'avoid duplicate photo/signature doorway pages');
+assert.equal(canonicalExamPages.length, 59, 'avoid duplicate photo/signature doorway pages');
 console.log(`SEO checks passed: ${canonicalExams.size} canonical preset pages + CDS guide, ${sitemapUrls.size} sitemap URLs, real rendered shortcut links, updated search-intent routes.`);

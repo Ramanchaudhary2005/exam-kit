@@ -94,7 +94,7 @@ export function CropModal({
     setDateError('');
     setProcessing(true);
     try {
-      const useConservativeBounds = ['jee_main_2027', 'barc_oces_dgfs_2027', 'rrb_group_d', 'cuet_pg_2027', 'nabard_grade_a', 'nscl_recruitment', 'bank_of_maharashtra_go', 'rcf_recruitment', 'ippb_cyber_security', 'nhpc_recruitment', 'up_police_si_asi', 'icg_ac_2028', 'ladakh_lssssb', 'crpf_paramedical', 'eastern_railway_apprentice', 'tgpsc_technical', 'kea_agriculture', 'uiic_assistant', 'madras_high_court', 'jkssb_si'].includes(examId);
+      const useConservativeBounds = ['jee_main_2027', 'barc_oces_dgfs_2027', 'rrb_group_d', 'cuet_pg_2027', 'nabard_grade_a', 'nscl_recruitment', 'bank_of_maharashtra_go', 'rcf_recruitment', 'ippb_cyber_security', 'nhpc_recruitment', 'up_police_si_asi', 'icg_ac_2028', 'ladakh_lssssb', 'crpf_paramedical', 'eastern_railway_apprentice', 'tgpsc_technical', 'kea_agriculture', 'uiic_assistant', 'madras_high_court', 'jkssb_si', 'oicl_ao', 'jkssb_constable'].includes(examId);
       // BARC §5.1.9 requires a signature strictly above 10 KB.
       const processingMinKB = examId === 'barc_oces_dgfs_2027' && docKey === 'signature'
         ? 11 : effectiveMinKB;

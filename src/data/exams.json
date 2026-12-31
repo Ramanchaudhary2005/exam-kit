@@ -4330,7 +4330,17 @@
                 "UP ASI Clerk",
                 "UP ASI Accounts",
                 "UP Police SI 2026",
-                "UP Police ASI 2026"
+                "UP Police ASI 2026",
+                "UP Police Civil SI",
+                "UP Police SI Civil Police",
+                "UP Police Sub Inspector Civil",
+                "UP Police SI PAC",
+                "UP Police PAC Platoon Commander",
+                "UP Police SI SSF",
+                "UP Police Platoon Commander",
+                "UP Police SI 1668",
+                "UP Police SI 25 2026",
+                "UP Police Daroga"
             ],
             "documents": {
                 "photo": {
@@ -5158,6 +5168,226 @@
                     "specialTool": null,
                     "rules": [
                         "Signature 10–20 KB under notice 14/2026. No fixed pixel dimensions or format stated; this tool outputs JPG. Check the live portal before submitting.",
+                        "हस्ताक्षर 10–20 KB; पिक्सेल और फॉर्मेट पोर्टल में जांचें।"
+                    ]
+                },
+                "certificates_pdf": {
+                    "label": "Individual Category / Qualification / Experience PDF",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "max": 200
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Upload each applicable category or self-attested qualification/experience certificate requested by the official form as a PDF not exceeding 200 KB. Check any smaller slot-specific limits when the portal opens.",
+                        "प्रत्येक लागू प्रमाणपत्र अलग PDF 200 KB तक; पोर्टल की विशेष सीमा जांचें।"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "oicl_ao",
+            "slug": "oicl-ao-photo-signature-resizer-documents",
+            "name": "OICL Administrative Officer (AO) 2026–27",
+            "category": "banking",
+            "aliases": [
+                "OICL AO",
+                "OICL AO 2026",
+                "OICL AO 2027",
+                "Oriental Insurance AO",
+                "Oriental Insurance Administrative Officer",
+                "OICL Administrative Officer",
+                "OICL AO Specialist",
+                "OICL AO Generalist"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Scanned Passport Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 200,
+                        "height": 230,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "Recent colour passport photo JPG/JPEG 20–50 KB, 200×230 px preferred; light background. Notice describes a 4.5×3.5 cm photograph. Separate live capture is also required.",
+                        "फोटो JPG/JPEG 20–50 KB, 200×230 px बेहतर; अलग लाइव फोटो भी जरूरी है।"
+                    ]
+                },
+                "live_photo": {
+                    "label": "Live Photograph (official application)",
+                    "fileType": "none",
+                    "acceptedFormats": [],
+                    "captureMode": "live_camera",
+                    "required": true,
+                    "sizeKB": null,
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Complete the separate live photograph in the official application using the webcam or the phone QR-code capture. A saved photo cannot replace this step.",
+                        "अलग लाइव फोटो आधिकारिक फॉर्म में वेबकैम या मोबाइल QR से लें।"
+                    ]
+                },
+                "signature": {
+                    "label": "Candidate Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 20
+                    },
+                    "dimensionsPx": {
+                        "width": 140,
+                        "height": 60,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "Own running signature in black ink on white paper (not all capital letters). JPG/JPEG 10–20 KB, 140×60 px preferred. Scan at 200 DPI or above.",
+                        "सफेद कागज पर काली स्याही से अपने हस्ताक्षर, JPG/JPEG 10–20 KB, 140×60 px बेहतर; बड़े अक्षरों में नहीं।"
+                    ]
+                },
+                "left_thumb": {
+                    "label": "Left Thumb Impression",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 20,
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 240,
+                        "height": 240,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "Own clear left thumb impression in black or blue ink on white paper; right thumb if left is unavailable as the notice permits. JPG/JPEG 20–50 KB, preferred 240×240 at 200 DPI.",
+                        "बाएं अंगूठे का निशान JPG/JPEG 20–50 KB; 240×240 px, 200 DPI बेहतर।"
+                    ]
+                },
+                "handwritten_declaration": {
+                    "label": "Handwritten Declaration",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 50,
+                        "max": 100
+                    },
+                    "dimensionsPx": {
+                        "width": 800,
+                        "height": 400,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": 200,
+                    "specialTool": null,
+                    "rules": [
+                        "Use the declaration text in the official notice, clearly handwritten by the candidate in English in black ink on white paper, not all capital letters. JPG/JPEG 50–100 KB, preferred 800×400 px at 200 DPI. Follow the notice’s exception for eligible visually impaired candidates.",
+                        "अपने हाथ से अंग्रेजी में घोषणा लिखें; JPG/JPEG 50–100 KB, 800×400 px, 200 DPI बेहतर।"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "jkssb_constable",
+            "slug": "jkssb-constable-signature-resizer-documents",
+            "name": "JKSSB Police Constable 2026–27",
+            "category": "police",
+            "aliases": [
+                "JKSSB Constable",
+                "JKSSB Police Constable",
+                "JK Police Constable",
+                "Jammu Kashmir Police Constable",
+                "JKSSB Constable Executive",
+                "JKSSB Constable Armed SDRF",
+                "JKSSB Constable Telecom",
+                "JKSSB Constable Photographer",
+                "JKSSB 15 2026",
+                "JKSSB 16 2026",
+                "JKSSB 17 2026"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Live Photograph (official application)",
+                    "fileType": "none",
+                    "acceptedFormats": [],
+                    "captureMode": "live_camera",
+                    "required": true,
+                    "sizeKB": null,
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Take the live photograph directly in the official application; a saved photo is not a substitute.",
+                        "लाइव फोटो आधिकारिक फॉर्म में ही लें।"
+                    ]
+                },
+                "signature": {
+                    "label": "Candidate Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 20
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Signature 10–20 KB under each of notices 15/2026, 16/2026 and 17/2026. The notices do not state fixed pixels or signature format; tool exports JPG. Verify the live slot when your form opens.",
                         "हस्ताक्षर 10–20 KB; पिक्सेल और फॉर्मेट पोर्टल में जांचें।"
                     ]
                 },
