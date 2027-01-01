@@ -1746,7 +1746,8 @@
                     "dpi": 96,
                     "specialTool": null,
                     "rules": [
-                        "Normal passport ki jagah Postcard size photo upload hoti hai."
+                        "Existing postcard preset (5×7 inch, 480×672 px, 50–300 KB), supported by an older OARS guide; confirm current required size in your own form.",
+                        "पुराना पोस्टकार्ड प्रीसेट; वर्तमान आवेदन में आकार जांचें।"
                     ]
                 },
                 "signature": {
@@ -1771,7 +1772,8 @@
                     "dpi": null,
                     "specialTool": null,
                     "rules": [
-                        "Maximum 20 KB; exact 140x110 px."
+                        "Existing preset targets 140×110 px, 1–20 KB. Current 07/2026 advertisement does not verify these values; the older OARS guide specifies 110×140 JPG, up to 40 KB. Use the adjustable image resizer if your portal asks for different values.",
+                        "यह पुराना प्रीसेट है; नए आवेदन में हस्ताक्षर का वास्तविक आकार और KB सीमा जांचें।"
                     ]
                 },
                 "left_thumb": {
@@ -1793,7 +1795,7 @@
                     "dpi": null,
                     "specialTool": null,
                     "rules": [
-                        "Exact 110x140 px; current portal KB limit form par verify karein."
+                        "Existing preset targets 110×140 px; the older OARS guide shows JPG up to 40 KB. Check your current upload field for both dimensions and byte limit."
                     ]
                 },
                 "right_thumb": {
@@ -1815,7 +1817,7 @@
                     "dpi": null,
                     "specialTool": null,
                     "rules": [
-                        "Exact 110x140 px; left aur right dono alag-alag upload hote hain."
+                        "Existing preset targets 110×140 px; the older OARS guide shows JPG up to 40 KB. Check whether a separate right-thumb upload is requested and follow the field-specific size limit."
                     ]
                 }
             }
@@ -5410,6 +5412,153 @@
                     "rules": [
                         "Upload each applicable category or self-attested qualification/experience certificate requested by the official form as a PDF not exceeding 200 KB. Check any smaller slot-specific limits when the portal opens.",
                         "प्रत्येक लागू प्रमाणपत्र अलग PDF 200 KB तक; पोर्टल की विशेष सीमा जांचें।"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "jkssb_junior_assistant",
+            "slug": "jkssb-junior-assistant-signature-resizer-documents",
+            "name": "JKSSB Junior Assistant / Junior Secretariat Assistant 2026–27",
+            "category": "state_patwari_clerk",
+            "aliases": [
+                "JKSSB Junior Assistant",
+                "JKSSB Junior Secretariat Assistant",
+                "JKSSB JA",
+                "JKSSB JSA",
+                "JKSSB 13 2026",
+                "Jammu Kashmir Junior Assistant"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Live Photograph (official application)",
+                    "fileType": "none",
+                    "acceptedFormats": [],
+                    "captureMode": "live_camera",
+                    "required": true,
+                    "sizeKB": null,
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Take the live photograph directly in the official application; a saved photo is not a substitute.",
+                        "लाइव फोटो आधिकारिक फॉर्म में ही लें।"
+                    ]
+                },
+                "signature": {
+                    "label": "Candidate Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "min": 10,
+                        "max": 20
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Signature 10–20 KB under advertisement 13/2026 §17(f). Fixed pixels and signature format are not specified; this tool exports JPG. Check the current portal instructions before submission.",
+                        "हस्ताक्षर 10–20 KB; पिक्सेल और फॉर्मेट पोर्टल में जांचें।"
+                    ]
+                },
+                "certificates_pdf": {
+                    "label": "Individual Category / Qualification / Experience PDF",
+                    "fileType": "pdf",
+                    "acceptedFormats": [
+                        "application/pdf"
+                    ],
+                    "captureMode": "upload",
+                    "required": false,
+                    "sizeKB": {
+                        "max": 200
+                    },
+                    "dimensionsPx": null,
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "Each applicable category or self-attested qualification/experience certificate requested by the form separately in PDF, maximum 200 KB. Check any smaller field-specific cap when the portal opens.",
+                        "प्रत्येक लागू प्रमाणपत्र अलग PDF 200 KB तक; पोर्टल की विशेष सीमा जांचें।"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "npcil_maps",
+            "slug": "npcil-maps-photo-signature-resizer-documents",
+            "name": "NPCIL MAPS 2026–27",
+            "category": "central",
+            "aliases": [
+                "NPCIL MAPS",
+                "NPCIL MAPS Technician",
+                "NPCIL Scientific Assistant",
+                "NPCIL Stipendiary Trainee",
+                "NPCIL Kalpakkam",
+                "NPCIL MAPS Nurse",
+                "NPCIL MAPS Assistant Grade 1"
+            ],
+            "documents": {
+                "photo": {
+                    "label": "Candidate Photograph",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "max": 50
+                    },
+                    "dimensionsPx": {
+                        "width": 250,
+                        "height": 330,
+                        "minWidth": 125,
+                        "minHeight": 165,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "JPEG photograph, maximum 50 KB; official minimum 125×165 px. Tool output target 250×330 px (not an exact requirement); keep the face clear.",
+                        "फोटो JPG/JPEG अधिकतम 50 KB, न्यूनतम 125×165 पिक्सेल।"
+                    ]
+                },
+                "signature": {
+                    "label": "Candidate Signature",
+                    "fileType": "image",
+                    "acceptedFormats": [
+                        "image/jpeg"
+                    ],
+                    "captureMode": "upload",
+                    "required": true,
+                    "sizeKB": {
+                        "max": 20
+                    },
+                    "dimensionsPx": {
+                        "width": 250,
+                        "height": 160,
+                        "minWidth": 125,
+                        "minHeight": 80,
+                        "strict": false
+                    },
+                    "physicalSize": null,
+                    "pageSize": null,
+                    "dpi": null,
+                    "specialTool": null,
+                    "rules": [
+                        "JPEG signature, maximum 20 KB; official minimum 125×80 px. Tool output target 250×160 px (not an exact requirement); check legibility.",
+                        "हस्ताक्षर JPG/JPEG अधिकतम 20 KB, न्यूनतम 125×80 पिक्सेल।"
                     ]
                 }
             }

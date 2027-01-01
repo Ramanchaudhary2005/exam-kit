@@ -118,7 +118,7 @@ export function ExamWorkspace({
   // Stay inside both KB interpretations for verified individual notices.
   // Leave unrelated exam presets and the displayed official ranges unchanged.
   function noticeProcessingSpec(spec: DocumentSpec): DocumentSpec {
-    if (!['jee_main_2027', 'rrb_group_d', 'cuet_pg_2027', 'nabard_grade_a', 'nscl_recruitment', 'bank_of_maharashtra_go', 'rcf_recruitment', 'ippb_cyber_security', 'nhpc_recruitment', 'up_police_si_asi', 'icg_ac_2028', 'ladakh_lssssb', 'crpf_paramedical', 'eastern_railway_apprentice', 'tgpsc_technical', 'kea_agriculture', 'uiic_assistant', 'madras_high_court', 'jkssb_si', 'oicl_ao', 'jkssb_constable'].includes(exam.id) || spec.sizeKB?.max == null) return spec;
+    if (!['jee_main_2027', 'rrb_group_d', 'cuet_pg_2027', 'nabard_grade_a', 'nscl_recruitment', 'bank_of_maharashtra_go', 'rcf_recruitment', 'ippb_cyber_security', 'nhpc_recruitment', 'up_police_si_asi', 'icg_ac_2028', 'ladakh_lssssb', 'crpf_paramedical', 'eastern_railway_apprentice', 'tgpsc_technical', 'kea_agriculture', 'uiic_assistant', 'madras_high_court', 'jkssb_si', 'oicl_ao', 'jkssb_constable', 'jkssb_junior_assistant', 'npcil_maps'].includes(exam.id) || spec.sizeKB?.max == null) return spec;
     return {
       ...spec,
       sizeKB: { ...spec.sizeKB, max: Math.floor(spec.sizeKB.max * 1000 / 1024) },
@@ -126,14 +126,16 @@ export function ExamWorkspace({
   }
 
   function assertNoticeOutput(docKey: string, result: ProcessedFileResult) {
-    if (!['jee_main_2027', 'barc_oces_dgfs_2027', 'rrb_group_d', 'cuet_pg_2027', 'nabard_grade_a', 'nscl_recruitment', 'bank_of_maharashtra_go', 'rcf_recruitment', 'ippb_cyber_security', 'nhpc_recruitment', 'up_police_si_asi', 'icg_ac_2028', 'ladakh_lssssb', 'crpf_paramedical', 'eastern_railway_apprentice', 'tgpsc_technical', 'kea_agriculture', 'uiic_assistant', 'madras_high_court', 'jkssb_si', 'oicl_ao', 'jkssb_constable'].includes(exam.id)) return;
+    if (!['jee_main_2027', 'barc_oces_dgfs_2027', 'rrb_group_d', 'cuet_pg_2027', 'nabard_grade_a', 'nscl_recruitment', 'bank_of_maharashtra_go', 'rcf_recruitment', 'ippb_cyber_security', 'nhpc_recruitment', 'up_police_si_asi', 'icg_ac_2028', 'ladakh_lssssb', 'crpf_paramedical', 'eastern_railway_apprentice', 'tgpsc_technical', 'kea_agriculture', 'uiic_assistant', 'madras_high_court', 'jkssb_si', 'oicl_ao', 'jkssb_constable', 'jkssb_junior_assistant', 'npcil_maps'].includes(exam.id)) return;
     const spec = exam.documents[docKey];
     const range = spec.sizeKB;
     if (!range) return;
     const size = result.blob.size;
     const strictBarcMin = exam.id === 'barc_oces_dgfs_2027' && docKey === 'signature';
     const groupDSignature = exam.id === 'rrb_group_d' && docKey === 'signature';
-    if ((groupDSignature && ((result.width ?? 0) < 140 || (result.height ?? 0) < 60 || (result.dpi ?? 0) < 100)) ||
+    const npcMinDimensions = exam.id === 'npcil_maps' && spec.dimensionsPx;
+    if ((npcMinDimensions && ((result.width ?? 0) < (npcMinDimensions.minWidth ?? 0) || (result.height ?? 0) < (npcMinDimensions.minHeight ?? 0))) ||
+        (groupDSignature && ((result.width ?? 0) < 140 || (result.height ?? 0) < 60 || (result.dpi ?? 0) < 100)) ||
         (range.min != null && (strictBarcMin ? size <= range.min * 1024 : size < range.min * 1024)) ||
         (range.max != null && size > range.max * 1000) ||
         !spec.acceptedFormats.includes(result.mimeType)) {

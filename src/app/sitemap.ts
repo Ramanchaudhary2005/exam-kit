@@ -27,7 +27,7 @@ const DEC_29_EXAMS = new Set(['crpf-paramedical-photo-signature-resizer', 'easte
 
 const DEC_30_EXAMS = new Set(["uiic-assistant-photo-signature-resizer", "madras-high-court-photo-signature-resizer", "jkssb-si-signature-resizer"]);
 
-const JAN_01_UPDATES = new Set(['ssc-photo-signature-resizer', 'compress-image-to-20kb', 'compress-image-to-50kb', 'resize-image-to-100kb', 'up-police-si-asi-signature-resizer', 'barc-photo-signature-resizer', 'cuet-pg-photo-signature-resizer', 'oicl-ao-photo-signature-resizer', 'compress-pdf-to-100kb', 'compress-pdf-to-200kb']);
+const JAN_01_UPDATES = new Set(['jkssb-junior-assistant-signature-resizer', 'npcil-maps-photo-signature-resizer', 'dsssb-image-resizer', 'ssc-photo-signature-resizer', 'compress-image-to-20kb', 'compress-image-to-50kb', 'resize-image-to-100kb', 'up-police-si-asi-signature-resizer', 'barc-photo-signature-resizer', 'cuet-pg-photo-signature-resizer', 'oicl-ao-photo-signature-resizer', 'compress-pdf-to-100kb', 'compress-pdf-to-200kb']);
 
 const DEC_31_EXAMS = new Set(["oicl-ao-photo-signature-resizer", "jkssb-constable-signature-resizer", "up-police-si-asi-signature-resizer"]);
 

@@ -1,4 +1,4 @@
-// Run after npm run build. Verifies 58 canonical presets, the CDS guide,
+// Run after npm run build. Verifies 60 canonical presets, the CDS guide,
 // rendered metadata, indexable sitemap URLs and actual jump targets.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -26,7 +26,7 @@ const sitemap = fs.readFileSync(path.join(root, '.next/server/app/sitemap.xml.bo
 const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]));
 const site = 'https://examresizer.online';
 
-assert.equal(EXAMS.length, 58);
+assert.equal(EXAMS.length, 60);
 const canonicalExams = new Set();
 for (const exam of EXAMS) {
   const slug = getPrimaryRootSlugForExam(exam.id);
@@ -411,7 +411,7 @@ for (const url of sitemapUrls) {
   assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/i, url);
 }
 const canonicalExamPages = SEO_PAGES.filter(page => page.kind === 'exam' && getCanonicalSlugForPage(page) === page.slug);
-assert.equal(canonicalExamPages.length, 59, 'avoid duplicate photo/signature doorway pages');
+assert.equal(canonicalExamPages.length, 61, 'avoid duplicate photo/signature doorway pages');
 console.log(`SEO checks passed: ${canonicalExams.size} canonical preset pages + CDS guide, ${sitemapUrls.size} sitemap URLs, real rendered shortcut links, updated search-intent routes.`);
 
 // Technical-audit regression: search client receives canonical paths rather than
@@ -462,3 +462,51 @@ assert.deepEqual(EXAMS.find(e=>e.id==='ssc').documents.signature.dimensionsPx,{w
 assert.equal(EXAMS.find(e=>e.id==='ssc').documents.photo.captureMode,'live_camera');
 assert.ok(sitemap.includes(`<loc>${site}/ssc-photo-signature-resizer</loc>\n<lastmod>2027-01-01`));
 console.log('Keyword optimization: all four pages, bilingual guides, preset and canonical links verified.');
+
+// January 1: two separate recruitment presets plus a source-qualified DSSSB update.
+const junior = EXAMS.find(e => e.id === 'jkssb_junior_assistant');
+assert.deepEqual(junior.documents.signature.sizeKB,{min:10,max:20});
+assert.equal(junior.documents.signature.dimensionsPx,null);
+assert.equal(junior.documents.photo.captureMode,'live_camera');
+assert.equal(junior.documents.photo.fileType,'none');
+assert.deepEqual(junior.documents.certificates_pdf.sizeKB,{max:200});
+const npcil = EXAMS.find(e => e.id === 'npcil_maps');
+assert.deepEqual(npcil.documents.photo.sizeKB,{max:50});
+assert.deepEqual(npcil.documents.signature.sizeKB,{max:20});
+assert.equal(npcil.documents.photo.dimensionsPx.minWidth,125);
+assert.equal(npcil.documents.photo.dimensionsPx.minHeight,165);
+assert.equal(npcil.documents.signature.dimensionsPx.minWidth,125);
+assert.equal(npcil.documents.signature.dimensionsPx.minHeight,80);
+for (const doc of Object.values(npcil.documents)) {
+  assert.equal(doc.dimensionsPx.strict,false);
+  assert.ok(doc.dimensionsPx.width>=doc.dimensionsPx.minWidth && doc.dimensionsPx.height>=doc.dimensionsPx.minHeight);
+  assert.deepEqual(doc.acceptedFormats,['image/jpeg']);
+}
+const dsssb = EXAMS.find(e => e.id === 'dsssb');
+assert.deepEqual(dsssb.documents.signature.sizeKB,{min:1,max:20});
+assert.deepEqual(dsssb.documents.signature.dimensionsPx,{width:140,height:110,strict:true});
+assert.deepEqual(dsssb.documents.postcard_photo.sizeKB,{min:50,max:300});
+assert.equal(dsssb.documents.left_thumb.sizeKB,null);
+assert.equal(dsssb.documents.right_thumb.sizeKB,null);
+const dsssbPage = getSeoPageBySlug('dsssb-image-resizer');
+assert.match(dsssbPage.toolNotice, /NOT verified/);
+assert.match(dsssbPage.toolNotice, /110×140 px JPG signature up to 40 KB/);
+assert.equal(dsssbPage.toolNoticeLink.href,'/tools/image-resizer');
+const janSlugs = ['jkssb-junior-assistant-signature-resizer','npcil-maps-photo-signature-resizer','dsssb-image-resizer'];
+for (const slug of janSlugs) {
+  const page = getSeoPageBySlug(slug);
+  assert.equal(page.source.checked,'1 January 2027');
+  assert.ok(sitemap.includes(`<loc>${site}/${slug}</loc>\n<lastmod>2027-01-01`), slug + ' sitemap update');
+  assert.ok(page.faqs.some(q => /[\u0900-\u097f]/.test(q.q)));
+  assert.ok(home.includes('href="/'+slug+'"'));
+  assert.ok(directory.includes('href="/'+slug+'"'));
+}
+for (const [query,id,doc] of [['जेकेएसएसबी जूनियर असिस्टेंट हस्ताक्षर','jkssb_junior_assistant','signature'],['JKSSB Junior Secretariat Assistant photo','jkssb_junior_assistant','photo'],['एनपीसीआईएल मैप्स फोटो','npcil_maps','photo'],['NPCIL MAPS signature','npcil_maps','signature'],['डीएसएसएसबी हस्ताक्षर','dsssb','signature']]) {
+  assert.equal(searchExams(query,1)[0]?.exam.id,id,query);
+  assert.equal(getExamSearchHref(id,query),'/'+getPrimaryRootSlugForExam(id)+'#exam-doc-'+doc);
+}
+assert.equal(sitemapUrls.size,85);
+const dsssbHtml = fs.readFileSync(path.join(root,'.next/server/app/dsssb-image-resizer.html'),'utf8');
+assert.match(dsssbHtml,/NOT verified for advertisement 07\/2026/);
+assert.ok(dsssbHtml.includes('href="/tools/image-resizer"'));
+console.log('January 1: JKSSB Junior Assistant, NPCIL MAPS, DSSSB source and search checks passed.');
