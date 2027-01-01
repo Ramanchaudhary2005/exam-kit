@@ -120,7 +120,7 @@ export default async function SeoLandingPage({ params }: PageProps) {
             {page.toolNotice && (
               <p className="mt-2 text-[#1E3A8A]">
                 {page.toolNotice}{' '}
-                <Link href="/compress-image-to-20kb" className="font-semibold underline">Custom 10–20 KB image tool</Link>.
+                <Link href={page.toolNoticeLink?.href ?? "/compress-image-to-20kb"} className="font-semibold underline">{page.toolNoticeLink?.label ?? "Custom 10–20 KB image tool"}</Link>.
               </p>
             )}
             <span className="block">Notice checked {page.source.checked}. Follow the live portal instructions for exact file sizes; the tool displays existing exam presets.</span>

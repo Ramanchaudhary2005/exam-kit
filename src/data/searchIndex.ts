@@ -29,6 +29,9 @@ export function normalizeCuetPgQuery(query: string): string {
 /** Scope Hindi transliteration to the newly verified recruitment names. */
 export function normalizeNewRecruitmentQuery(query: string): string {
   let result = query;
+  result = result.replace(/(?:जेकेएसएसबी|जे\s*के\s*एस\s*एस\s*बी)\s*(?:जूनियर\s*(?:सेक्रेटेरिएट\s*)?(?:असिस्टेंट|सहायक)|कनिष्ठ\s*सहायक)/gu, " JKSSB Junior Assistant ");
+  result = result.replace(/(?:एनपीसीआईएल|एन\s*पी\s*सी\s*आई\s*एल)(?:\s*(?:मैप्स|एमएपीएस|मद्रास))?/gu, " NPCIL MAPS ");
+  result = result.replace(/(?:डीएसएसएसबी|डी\s*एस\s*एस\s*एस\s*बी)/gu, " DSSSB ");
   result = result.replace(/(?:ओआईसीएल|ओ\s*आई\s*सी\s*एल)\s*(?:एओ|ए\s*ओ)/gu, " OICL AO ");
   result = result.replace(/(?:जेकेएसएसबी|जे\s*के\s*एस\s*एस\s*बी|जेके\s*पुलिस)\s*(?:पुलिस\s*)?(?:कांस्टेबल|कॉन्स्टेबल|कांस्टेबिल|सिपाही)/gu, " JKSSB Constable ");
   result = result.replace(/(?:यूपी|उत्तर\s*प्रदेश)\s*पुलिस\s*(?:सिविल\s*एसआई|एसआई\s*सिविल|दरोगा)/gu, " UP Police Civil SI ");
@@ -48,7 +51,7 @@ export function normalizeNewRecruitmentQuery(query: string): string {
   result = result.replace(/(?:यूपी|उत्तर\s*प्रदेश)\s*पुलिस\s*(?:एसआई|SI|एएसआई|ASI)(?:\s*(?:गोपनीय|लिपिक|लेखा))?/gu, " UP Police SI Confidential ");
   result = result.replace(/(?:इंडियन\s*)?कोस्ट\s*गार्ड(?:\s*(?:असिस्टेंट\s*कमांडेंट|एसी))?|भारतीय\s*तटरक्षक(?:\s*सहायक\s*कमांडेंट)?/gu, " Indian Coast Guard Assistant Commandant ");
   result = result.replace(/लद्दाख(?:\s*एलएसएसएसएसबी)?|एलएसएसएसएसबी/gu, " Ladakh LSSSSB ");
-  if (result === query && !/\b(?:NABARD|National Seeds Corporation|NSCL|Bank of Maharashtra|BOM|RCF(?:L)?|IPPB|India Post Payments Bank|NHPC|UP Police (?:SI|ASI)|UP (?:SI|ASI)|Indian Coast Guard|Coast Guard AC|ICG AC|ICG Assistant Commandant|CGCAT|Ladakh LSSSSB|LSSSSB|CRPF Paramedical|Eastern Railway Apprentice|TGPSC Technical|KEA Agriculture|UIIC Assistant|Madras High Court|JKSSB SI|JKSSB Constable|OICL AO)\b/iu.test(result)) return result;
+  if (result === query && !/\b(?:NABARD|National Seeds Corporation|NSCL|Bank of Maharashtra|BOM|RCF(?:L)?|IPPB|India Post Payments Bank|NHPC|UP Police (?:SI|ASI)|UP (?:SI|ASI)|Indian Coast Guard|Coast Guard AC|ICG AC|ICG Assistant Commandant|CGCAT|Ladakh LSSSSB|LSSSSB|CRPF Paramedical|Eastern Railway Apprentice|TGPSC Technical|KEA Agriculture|UIIC Assistant|Madras High Court|JKSSB SI|JKSSB Constable|JKSSB Junior Assistant|NPCIL MAPS|DSSSB|OICL AO)\b/iu.test(result)) return result;
   return result
     .replace(/हस्ताक्षर|सिग्नेचर/gu, ' signature ')
     .replace(/फोटो|फ़ोटो|इमेज|चित्र/gu, ' photo ')

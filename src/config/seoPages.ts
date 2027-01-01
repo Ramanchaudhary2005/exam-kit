@@ -46,12 +46,205 @@ export interface SeoPageConfig {
   usageSteps?: string[];
   limitations?: string;
   toolNotice?: string;
+  toolNoticeLink?: { label: string; href: string };
   rejectionReasons: string[];
   faqs: SeoFaqItem[];
   relatedSlugs: string[];
 }
 
 export const SEO_PAGES: SeoPageConfig[] = [
+  {
+    "slug": "jkssb-junior-assistant-signature-resizer",
+    "kind": "exam",
+    "examId": "jkssb_junior_assistant",
+    "primaryExamId": "jkssb_junior_assistant",
+    "focusDocumentKey": "signature",
+    "h1": "JKSSB Junior Assistant 2026–27 Signature Resizer & Live Photo Guide",
+    "heroSpecPill": "Signature 10–20 KB • Each applicable PDF up to 200 KB • Live photo",
+    "metaTitle": "JKSSB Junior Assistant Signature Resizer 10–20 KB & Live Photo Guide 2027 | ExamResizer",
+    "metaDescription": "Resize JKSSB Junior Assistant and Junior Secretariat Assistant signatures to 10–20 KB; each applicable PDF up to 200 KB. Live photo instructions for 2026–27.",
+    "source": {
+      "label": "JKSSB official advertisement 13/2026 (24 Dec 2026), §17(f), p. 11",
+      "href": "https://jkssb.nic.in/Pdf/ADVT_13OF2026_24122026.pdf#page=11",
+      "checked": "1 January 2027"
+    },
+    "additionalSources": [
+      {
+        "label": "Copy of the issuer notice (pp. 2 and 11; issuer link unavailable at check)",
+        "href": "https://jkssbadda.com/wp-content/uploads/2026/12/JKSSB-Junior-Assistant-Recruitment-Notification-2027.pdf#page=11"
+      }
+    ],
+    "intro": "409 Junior Assistant and Junior Secretariat Assistant posts in 11 departments, notification dated 24 December 2026. Online applications 5 January–3 February 2027. जेकेएसएसबी जूनियर असिस्टेंट: हस्ताक्षर 10–20 KB, प्रत्येक लागू प्रमाणपत्र PDF 200 KB तक; लाइव फोटो आधिकारिक पोर्टल पर लें।",
+    "usageSteps": [
+      "Select the signature tool, upload a clear scan of your own signature and download it within 10–20 KB.",
+      "Compress each applicable category and self-attested qualification or experience certificate to a separate PDF of at most 200 KB, or the smaller limit shown by the portal.",
+      "Capture a live photo in the official application when it opens; a saved file does not replace the live photo.",
+      "आवेदन 5 जनवरी–3 फरवरी 2027: सिग्नेचर और आवश्यक प्रमाणपत्र तैयार करें; लाइव फोटो फॉर्म पर लें।"
+    ],
+    "limitations": "The advertisement specifies the byte limits but does not prescribe fixed signature pixels or an image format. This tool exports JPG; confirm the actual upload fields when applications open. This resizer does not capture or submit an official live photo.",
+    "rejectionReasons": [
+      "Signature outside 10–20 KB or illegible after compressing.",
+      "A certificate PDF exceeding its upload field cap, or an incorrect live photograph."
+    ],
+    "faqs": [
+      {
+        "q": "What signature size does JKSSB Junior Assistant require?",
+        "a": "10–20 KB. The notice does not specify a format or fixed pixel dimensions; check the application slot."
+      },
+      {
+        "q": "Can I upload an existing photograph instead of taking the live photograph?",
+        "a": "Use the live photo process on the official form. A saved image is not a substitute."
+      },
+      {
+        "q": "What is the JKSSB Junior Assistant document PDF size?",
+        "a": "Each applicable category or self-attested qualification/experience certificate can be up to 200 KB in PDF format. Follow any smaller limit shown in the individual field."
+      },
+      {
+        "q": "जेकेएसएसबी जूनियर असिस्टेंट सिग्नेचर और PDF का साइज क्या है?",
+        "a": "सिग्नेचर 10–20 KB; हर लागू प्रमाणपत्र PDF अधिकतम 200 KB। लाइव फोटो आधिकारिक आवेदन में लें।"
+      }
+    ],
+    "relatedSlugs": [
+      "jkssb-si-signature-resizer",
+      "jkssb-constable-signature-resizer",
+      "signature-resizer",
+      "compress-pdf-to-200kb",
+      "all-government-exams"
+    ]
+  },
+  {
+    "slug": "npcil-maps-photo-signature-resizer",
+    "kind": "exam",
+    "examId": "npcil_maps",
+    "primaryExamId": "npcil_maps",
+    "focusDocumentKey": "photo",
+    "h1": "NPCIL MAPS 2026–27 Photo & Signature Resizer",
+    "heroSpecPill": "Photo up to 50 KB, min 125×165 px • Signature up to 20 KB, min 125×80 px • JPEG",
+    "metaTitle": "NPCIL MAPS 2027 Photo 50 KB & Signature 20 KB Resizer | ExamResizer",
+    "metaDescription": "Resize NPCIL MAPS photos to up to 50 KB (min 125×165 px) and signatures to up to 20 KB (min 125×80 px). JPEG, free browser-local tool.",
+    "source": {
+      "label": "NPCIL MAPS/HRM/2026/01 official advertisement, §13(d), p. 50",
+      "href": "https://npcilcareers.co.in/MAPSSTSA20261222/documents/advt.pdf#page=50",
+      "checked": "1 January 2027"
+    },
+    "additionalSources": [
+      {
+        "label": "Official advertisement p. 30 (68 posts and application dates)",
+        "href": "https://npcilcareers.co.in/MAPSSTSA20261222/documents/advt.pdf#page=30"
+      },
+      {
+        "label": "Official application portal",
+        "href": "https://npcilcareers.co.in/MAPSSTSA20261222/candidate/Default.aspx"
+      }
+    ],
+    "intro": "NPCIL Madras Atomic Power Station (MAPS), Kalpakkam: 68 Stipendiary Trainee, Scientific Assistant, Technician, Assistant Grade-I (F&A) and Nurse/A posts. Applications 29 December 2026 at 10:00 IST–18 January 2027 at 16:00 IST. एनपीसीआईएल फोटो 50 KB तक और सिग्नेचर 20 KB तक JPG/JPEG में तैयार करें।",
+    "usageSteps": [
+      "Upload a recent clear photo. Maximum JPEG size 50 KB and minimum dimensions 125×165 pixels (notice also lists 4.4×5.8 cm). The tool uses a 250×330 px target.",
+      "Scan your own signature. Maximum JPEG size 20 KB and minimum dimensions 125×80 pixels (notice also lists 4.4×2.9 cm). The tool uses a 250×160 px target.",
+      "Preview the image, check clarity and byte limits, then upload the resulting JPEG into the respective NPCIL form slot.",
+      "फोटो कम से कम 125×165 px, सिग्नेचर कम से कम 125×80 px; आवेदन/शुल्क की अंतिम तारीख 18 जनवरी 2027, शाम 4 बजे।"
+    ],
+    "limitations": "The notice specifies minimum, not exact, pixel dimensions and maximum file sizes with no minimum byte size. Preset target dimensions are deliberately larger than the minimum. The notice does not state a DPI value. Recheck the current upload fields if they display additional constraints.",
+    "rejectionReasons": [
+      "Photo above 50 KB or below 125×165 px; signature above 20 KB or below 125×80 px.",
+      "Wrong image format or blurred scan."
+    ],
+    "faqs": [
+      {
+        "q": "What photo size is required for NPCIL MAPS?",
+        "a": "JPEG up to 50 KB and at least 125×165 pixels; the preset creates 250×330 px output."
+      },
+      {
+        "q": "What signature size is required for NPCIL MAPS?",
+        "a": "JPEG up to 20 KB and at least 125×80 pixels; the preset creates 250×160 px output."
+      },
+      {
+        "q": "Is a minimum file size or exact DPI required?",
+        "a": "Section 13(d) specifies no minimum byte size or numeric DPI. Follow any additional current upload field instructions."
+      },
+      {
+        "q": "NPCIL MAPS फोटो और हस्ताक्षर कितने KB के होने चाहिए?",
+        "a": "फोटो अधिकतम 50 KB और न्यूनतम 125×165 px, हस्ताक्षर अधिकतम 20 KB और न्यूनतम 125×80 px, दोनों JPEG।"
+      }
+    ],
+    "relatedSlugs": [
+      "compress-image-to-50kb",
+      "compress-image-to-20kb",
+      "signature-resizer",
+      "all-government-exams"
+    ]
+  },
+  {
+    "slug": "dsssb-image-resizer",
+    "kind": "exam",
+    "examId": "dsssb",
+    "primaryExamId": "dsssb",
+    "focusDocumentKey": "postcard_photo",
+    "h1": "DSSSB Photo & Signature Resizer | Check Your Current OARS Rules",
+    "heroSpecPill": "Existing postcard, signature & thumb presets • Verify current upload fields",
+    "metaTitle": "DSSSB Photo & Signature Resizer 2027 | Check OARS Upload Sizes | ExamResizer",
+    "metaDescription": "Prepare DSSSB postcard photo, signature and thumb images with existing presets. Check official 07/2026 notice and live OARS fields; use adjustable resizing when sizes differ.",
+    "source": {
+      "label": "DSSSB official advertisement 07/2026, p. 35, photo clarity guidance",
+      "href": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/final_advt_07-2026_1.pdf#page=35",
+      "checked": "1 January 2027"
+    },
+    "additionalSources": [
+      {
+        "label": "Official DSSSB FAQ: check OARS upload fields for exact size/format",
+        "href": "https://dsssb.delhi.gov.in/faqs/692"
+      },
+      {
+        "label": "Older OARS combined-exam instructions, p. 3 (historical, not current-cycle confirmation)",
+        "href": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/gen_inst_1.pdf#page=3"
+      },
+      {
+        "label": "Official OARS portal",
+        "href": "https://dsssbonline.nic.in/"
+      }
+    ],
+    "toolNotice": "The defaults below are existing presets, NOT verified for advertisement 07/2026. The older official OARS guide lists a 110×140 px JPG signature up to 40 KB, unlike the existing 140×110 px, 1–20 KB preset. Verify the current upload instructions. If different, enter the actual dimensions and KB limit here:",
+    "toolNoticeLink": {
+      "label": "Adjustable image resizer",
+      "href": "/tools/image-resizer"
+    },
+    "intro": "DSSSB advertisement 07/2026 (30 December 2026), 1,994 posts: applications scheduled from 7 January (12 noon) through 5 February 2027 (11:59 PM). The current notice requires a clear recent colour photograph, full face front view, eyes open, plain white or off-white background, and a legible signature. It does not establish exact image byte or pixel limits. DSSSB का नया आवेदन: फोटो और हस्ताक्षर का वास्तविक KB/पिक्सेल आकार OARS के अपलोड पेज पर जांचें।",
+    "usageSteps": [
+      "Open your current OARS form and note the requested file sizes, dimensions and format for each upload.",
+      "Use the existing preset below only where it matches the live field. Existing postcard photo target: 50–300 KB, 480×672 px, 96 DPI; older OARS guide corroborates these values but is not current-cycle proof.",
+      "Older OARS instructions show signature and both thumb images as JPG, 110×140 px and up to 40 KB. The existing signature preset differs (140×110 px, 1–20 KB). Use the adjustable image resizer with the actual field values if needed.",
+      "फोटो हाल की, साफ और सफेद या ऑफ-व्हाइट पृष्ठभूमि पर रखें; हस्ताक्षर स्पष्ट हों। अलग-अलग फॉर्म की वर्तमान सीमा जांचें।"
+    ],
+    "limitations": "No numerical preset was changed because the exact current-cycle upload sizes and format are not confirmed. The older combined-exam OARS guide is historical and its signature rules conflict with the existing default. The official FAQ directs candidates to the actual photo/signature/thumb upload fields. Never assume a historical value applies to every DSSSB post.",
+    "rejectionReasons": [
+      "Blurred or illegible photograph/signature; photo without full face, open eyes or required background.",
+      "Using an existing or historical preset when the current upload slot specifies another size, dimension or format."
+    ],
+    "faqs": [
+      {
+        "q": "What is the DSSSB photo size for the 07/2026 notification?",
+        "a": "The notice specifies a clear recent colour photograph with full face, front view, open eyes and a white or off-white background. It does not establish numeric limits. The older OARS guide lists postcard JPEG 480×672 px (50–300 KB, 96 DPI); confirm the live slot."
+      },
+      {
+        "q": "What is the current DSSSB signature size?",
+        "a": "Not numerically confirmed for advertisement 07/2026. The older OARS guide lists JPG 110×140 px, max 40 KB, which differs from our existing preset of 140×110 px, 1–20 KB. Use the actual OARS field instructions and adjustable resizer if necessary."
+      },
+      {
+        "q": "What are the thumb impression rules?",
+        "a": "The older guide lists JPG 110×140 px, max 40 KB for left/right thumb. Current slot requirements must be checked separately."
+      },
+      {
+        "q": "DSSSB फोटो और सिग्नेचर का सही आकार कैसे पता करें?",
+        "a": "OARS फॉर्म में फोटो, सिग्नेचर और अंगूठे के अपलोड पेज पर वर्तमान KB, पिक्सेल और फॉर्मेट देखें। पुरानी गाइड के आकार को नया नियम न मानें।"
+      }
+    ],
+    "relatedSlugs": [
+      "image-compressor",
+      "signature-resizer",
+      "passport-size-photo-maker",
+      "all-government-exams"
+    ]
+  },
   {
     "slug": "oicl-ao-photo-signature-resizer",
     "kind": "exam",
@@ -2096,7 +2289,6 @@ const NEW_EXAM_ROOT_SLUGS: Record<string, string> = {
   agniveer: 'agniveer-image-resizer',
   crpf: 'crpf-image-resizer',
   ctet: 'ctet-image-resizer',
-  dsssb: 'dsssb-image-resizer',
   delhi_police: 'delhi-police-image-resizer',
   punjab_police: 'punjab-police-image-resizer',
   bihar_police_csbc: 'bihar-police-constable-image-resizer',
@@ -2233,7 +2425,7 @@ for (const exam of EXAMS) {
   const slug = PRIMARY_EXAM_SLUG_MAP.get(exam.id);
   const page = SEO_PAGES.find((candidate) => candidate.slug === slug);
   if (!page) throw new Error(`Missing canonical SEO page for ${exam.id}`);
-  if (!['ssc', 'jee_main_2027', 'barc_oces_dgfs_2027', 'rrb_group_d', 'cuet_pg_2027', 'nabard_grade_a', 'nscl_recruitment', 'bank_of_maharashtra_go', 'rcf_recruitment', 'ippb_cyber_security', 'nhpc_recruitment', 'up_police_si_asi', 'icg_ac_2028', 'ladakh_lssssb', 'crpf_paramedical', 'eastern_railway_apprentice', 'tgpsc_technical', 'kea_agriculture', 'oicl_ao'].includes(exam.id)) {
+  if (!['ssc', 'jee_main_2027', 'barc_oces_dgfs_2027', 'rrb_group_d', 'cuet_pg_2027', 'nabard_grade_a', 'nscl_recruitment', 'bank_of_maharashtra_go', 'rcf_recruitment', 'ippb_cyber_security', 'nhpc_recruitment', 'up_police_si_asi', 'icg_ac_2028', 'ladakh_lssssb', 'crpf_paramedical', 'eastern_railway_apprentice', 'tgpsc_technical', 'kea_agriculture', 'oicl_ao', 'jkssb_junior_assistant', 'npcil_maps', 'dsssb'].includes(exam.id)) {
     page.h1 = getExamSearchHeading(exam);
     page.metaTitle = getExamSearchTitle(exam);
     page.metaDescription = getExamSearchDescription(exam);
