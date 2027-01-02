@@ -505,7 +505,7 @@ for (const [query,id,doc] of [['जेकेएसएसबी जूनिय�
   assert.equal(searchExams(query,1)[0]?.exam.id,id,query);
   assert.equal(getExamSearchHref(id,query),'/'+getPrimaryRootSlugForExam(id)+'#exam-doc-'+doc);
 }
-assert.equal(sitemapUrls.size,86);
+assert.equal(sitemapUrls.size,87);
 const dsssbHtml = fs.readFileSync(path.join(root,'.next/server/app/dsssb-image-resizer.html'),'utf8');
 assert.match(dsssbHtml,/NOT verified for advertisement 07\/2026/);
 assert.ok(dsssbHtml.includes('href="/tools/image-resizer"'));
@@ -529,3 +529,29 @@ for (const slug of ['index', 'all-government-exams', 'upsssc-pet-image-resizer']
   assert.ok(html.includes('href="/'+otrGuideSlug+'"'), slug + ' missing OTR guide link');
 }
 console.log('UPSSSC OTR guide: accurate no-upload guidance, linked, canonical and schema verified.');
+
+
+// Jan 2 HSSC and Navy: no invented current numerical requirements or duplicate presets.
+const hssc = getSeoPageBySlug('hssc-image-resizer');
+const navy = getSeoPageBySlug('indian-navy-ssc-officer-photo-document-guide');
+assert.equal(hssc.primaryExamId,'hssc_haryana');
+assert.match(hssc.toolNotice,/NOT verified for advertisements 01–09\/2027/);
+assert.equal(navy.kind,'guide');
+assert.equal(navy.examId,undefined);
+assert.match(navy.heroSpecPill,/JPG\/TIFF/);
+for (const page of [hssc,navy]) {
+  assert.equal(page.source.checked,'2 January 2027');
+  assert.equal(getCanonicalSlugForPage(page),page.slug);
+  assert.ok(sitemap.includes(`<loc>${site}/${page.slug}</loc>
+<lastmod>2027-01-02`));
+  assert.ok(home.includes('href="/'+page.slug+'"'));
+  assert.ok(directory.includes('href="/'+page.slug+'"'));
+  assert.ok(page.faqs.some(f=>/[ऀ-ॿ]/.test(f.q)));
+}
+const navyHtml = fs.readFileSync(path.join(root,'.next/server/app',navy.slug+'.html'),'utf8');
+assert.doesNotMatch(navyHtml,/type="file"|Exam Upload Presets|Preset Specification Summary/);
+assert.match(navyHtml,/Custom JPG image resizer/);
+const hsscHtml = fs.readFileSync(path.join(root,'.next/server/app',hssc.slug+'.html'),'utf8');
+assert.match(hsscHtml,/NOT verified for advertisements/);
+assert.match(hsscHtml,/Name \+ Date/);
+console.log('HSSC and Navy source-backed current cycle guides verified.');

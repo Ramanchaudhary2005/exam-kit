@@ -77,13 +77,13 @@ export function getExamIntentSlots(exam: ExamPreset, name = getExamSearchName(ex
       ? `${name} Live Photo Guide`
       : key === 'postcard_photo' ? `${name} Postcard Photo Resizer` : `${name} Photo Resizer`;
     const details = liveOnly ? 'Capture in the official portal or app; no file upload'
-      : [kbText(spec), spec.captureMode === 'upload_and_live' ? 'Check live capture requirements too' : exam.id === 'dsssb' ? 'Existing preset; verify current OARS' : 'Photo upload preset'].filter(Boolean).join(' • ');
+      : [kbText(spec), spec.captureMode === 'upload_and_live' ? 'Check live capture requirements too' : exam.id === 'hssc_haryana' ? 'Generic preset; verify 2027 portal' : exam.id === 'dsssb' ? 'Existing preset; verify current OARS' : 'Photo upload preset'].filter(Boolean).join(' • ');
     return { key, label, details, type: 'photo' };
   });
   const signatureSlots: ExamIntentSlot[] = signatures.map(([key, spec]) => ({
     key,
     label: `${name} Signature Resizer${key === 'signature_en' ? ' (English)' : key === 'signature_hi' ? ' (Hindi)' : ''}`,
-    details: [kbText(spec), spec.specialTool === 'triple_signature' ? '3-signature sheet' : spec.specialTool === 'dual_script_sign' ? 'English + Hindi signature' : exam.id === 'dsssb' ? 'Existing preset; verify current OARS' : 'Signature upload preset'].filter(Boolean).join(' • '),
+    details: [kbText(spec), spec.specialTool === 'triple_signature' ? '3-signature sheet' : spec.specialTool === 'dual_script_sign' ? 'English + Hindi signature' : exam.id === 'hssc_haryana' ? 'Generic preset; verify 2027 portal' : exam.id === 'dsssb' ? 'Existing preset; verify current OARS' : 'Signature upload preset'].filter(Boolean).join(' • '),
     type: 'signature',
   }));
   return [...photoSlots, ...signatureSlots];

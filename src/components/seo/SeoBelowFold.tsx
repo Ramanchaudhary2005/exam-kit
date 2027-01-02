@@ -178,7 +178,7 @@ export function SeoBelowFold({ page, exams }: SeoBelowFoldProps) {
         {(page.intro || page.usageSteps?.length || page.limitations) && (
           <div className="space-y-3">
             <h2 className="font-display text-lg font-semibold text-[#1F2937]">
-              {page.kind === 'guide' ? 'Application photo, signature & OTR instructions' : 'How to use this tool'}
+              {page.kind === 'guide' ? (page.slug === 'upsssc-assistant-deputy-controller-2027-otr-guide' ? 'Application photo, signature & OTR instructions' : 'Application photo and document instructions') : 'How to use this tool'}
             </h2>
             {page.intro && (
               <p className="text-sm text-[#4B5563] leading-relaxed">{page.intro}</p>

@@ -5,6 +5,8 @@ export const FEATURED_EXAM_LINKS = [
   { href: "/barc-photo-signature-resizer", label: "BARC OCES/DGFS 2027 Photo & Signature Resizer", detail: "Photo 20–50 KB • Signature over 10 KB, up to 20 KB • Notice deadline: 12 Jan 2027" },
   { href: "/oicl-ao-photo-signature-resizer", label: "OICL AO 2026–27 Photo & Signature Resizer", detail: "Photo 20–50 KB • Signature 10–20 KB • Thumb & declaration • Notice deadline: 12 Jan 2027" },
   { href: "/upsssc-assistant-deputy-controller-2027-otr-guide", label: "UPSSSC Assistant Deputy Controller 2027 OTR & Photo/Signature Guide", detail: "105 posts • 15 Jan–5 Feb 2027 • OTR images prefilled, no new upload" },
+  { href: "/hssc-image-resizer", label: "HSSC Haryana 2027 Photo & Signature Resizer", detail: "Group C, TGT & Police SI • Name/date photo • 11–23/25 Jan" },
+  { href: "/indian-navy-ssc-officer-photo-document-guide", label: "Indian Navy SSC Officer Jan 2028 Photo & Document Guide", detail: "270 tentative posts • 1 Jan–4 Feb 2027 • JPG/TIFF; check portal limits" },
   {"href": "/jkssb-constable-signature-resizer", "label": "JKSSB Police Constable 2026–27 Signature Resizer & Live Photo Guide", "detail": "Signature 10–20 KB • Each applicable PDF up to 200 KB • Live photo"},
   {"href": "/uiic-assistant-photo-signature-resizer", "label": "UIIC Assistant 2026–27 Photo & Signature Resizer", "detail": "Photo 20–50 KB • Thumb 20–50 KB • Declaration 50–100 KB • Signature size: check portal"},
   {"href": "/madras-high-court-photo-signature-resizer", "label": "Madras High Court 2026–27 Photo & Signature Resizer", "detail": "Photo 20–50 KB (200×230) • Signature <20 KB (140×60) • Grayscale PDF <200 KB"},

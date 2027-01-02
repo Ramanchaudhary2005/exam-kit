@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Download, Loader2, Upload, X } from 'lucide-react';
-import { dualScriptSign, mpeshbThreeBox, nameDateStrip, upscTripleSign } from '@/engine';
+import { dualScriptSign, mpeshbThreeBox, nameDateStrip, photoWithNameDate, upscTripleSign } from '@/engine';
 import type { DocumentSpec, ProcessedFileResult, SpecialTool } from '@/types/contract';
 import { trackEvent } from '@/lib/analytics';
 
@@ -40,6 +40,7 @@ export function SpecialToolModal({
   // Name + Date state
   const [candidateName, setCandidateName] = useState('');
   const [photoDate, setPhotoDate] = useState('');
+  const [nameDatePhoto, setNameDatePhoto] = useState<File | null>(null);
 
   // UPSC 3-sign state
   const [signFiles, setSignFiles] = useState<(File | null)[]>([null, null, null]);
@@ -57,6 +58,10 @@ export function SpecialToolModal({
     if (open) {
       setTab(initialTab);
       setError(null);
+      setResult(null);
+      setNameDatePhoto(null);
+      setCandidateName('');
+      setPhotoDate('');
     }
   }, [initialTab, open]);
 
@@ -86,10 +91,14 @@ export function SpecialToolModal({
       setError('Enter both candidate name and photograph date.');
       return;
     }
+    if (examId === 'hssc_haryana' && !nameDatePhoto) {
+      setError('Choose a recent white-background colour photo first.');
+      return;
+    }
     setError(null);
     setLoading(true);
     try {
-      const res = await nameDateStrip({
+      const res = nameDatePhoto ? await photoWithNameDate(nameDatePhoto, candidateName, photoDate) : await nameDateStrip({
         name: candidateName.trim(),
         date: photoDate.trim(),
         minKB: 10,
@@ -331,29 +340,37 @@ export function SpecialToolModal({
           {tab === 'name_date_strip' && (
             <form onSubmit={handleGenerateNameDate} className="space-y-3">
               <p className="text-xs text-[#6B7280]">
-                Generates a clean white JPG strip with your Candidate Name &amp; Date of Photograph (for HSSC / photo label notices).
+                Add your name and actual photograph date below your existing white-background photo. Download the combined JPG, then adjust it to the current portal limits. {examId !== 'hssc_haryana' && 'Without a photo, the tool generates a standalone label strip.'}
               </p>
+              <label className="block space-y-1 text-xs font-medium text-[#374151]">
+                Recent white-background photograph {examId === 'hssc_haryana' ? '(required)' : '(optional)'}
+                <input aria-label="Photo for name and date" type="file" accept="image/*,.heic,.heif" className="block w-full text-sm border rounded-lg p-2" onChange={(e) => { setNameDatePhoto(e.target.files?.[0] ?? null); replaceResult(null); }} />
+              </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-[#374151] mb-1">
+                  <label className="block text-xs font-medium text-[#374151] mb-1" htmlFor="photo-candidate-name">
                     Candidate Name
                   </label>
                   <input
+                    id="photo-candidate-name"
                     type="text"
+                    maxLength={120}
                     value={candidateName}
-                    onChange={(e) => setCandidateName(e.target.value)}
+                    onChange={(e) => { setCandidateName(e.target.value); replaceResult(null); }}
                     placeholder="e.g. RAHUL SHARMA"
                     className="w-full px-3 py-2 rounded-xl border border-[#E5E7EB] text-sm focus:outline-none focus:border-[#1A73E8]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#374151] mb-1">
+                  <label className="block text-xs font-medium text-[#374151] mb-1" htmlFor="photo-capture-date">
                     Date (DD-MM-YYYY)
                   </label>
                   <input
+                    id="photo-capture-date"
                     type="text"
+                    maxLength={10}
                     value={photoDate}
-                    onChange={(e) => setPhotoDate(e.target.value)}
+                    onChange={(e) => { setPhotoDate(e.target.value); replaceResult(null); }}
                     placeholder="e.g. 09-12-2026"
                     className="w-full px-3 py-2 rounded-xl border border-[#E5E7EB] text-sm focus:outline-none focus:border-[#1A73E8]"
                   />
@@ -365,7 +382,7 @@ export function SpecialToolModal({
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1A73E8] text-white text-xs sm:text-sm font-medium hover:bg-[#1557B0] disabled:opacity-60"
               >
                 {loading && <Loader2 className="w-4 h-4 animate-spin" />}
-                <span>Generate Name + Date Strip</span>
+                <span>{nameDatePhoto || examId === 'hssc_haryana' ? 'Generate Photo with Name + Date' : 'Generate Name + Date Strip'}</span>
               </button>
             </form>
           )}
