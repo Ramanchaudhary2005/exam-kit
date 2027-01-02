@@ -6,6 +6,7 @@ import { getExamSearchHeading, getExamSearchTitle, getExamSearchDescription } fr
 export type SeoPageKind =
   | 'exam'
   | 'dual_exam'
+  | 'guide'
   | 'kb_image'
   | 'kb_pdf_compress'
   | 'kb_image_to_pdf'
@@ -53,6 +54,46 @@ export interface SeoPageConfig {
 }
 
 export const SEO_PAGES: SeoPageConfig[] = [
+  {
+    slug: 'upsssc-assistant-deputy-controller-2027-otr-guide',
+    kind: 'guide',
+    selfCanonical: true,
+    h1: 'UPSSSC Assistant Deputy Controller 2027 Photo, Signature & OTR Guide',
+    heroSpecPill: 'OTR photo and signature auto-filled • No fresh upload in the mains form',
+    metaTitle: 'UPSSSC Assistant Deputy Controller 2027 Photo, Signature & OTR Guide',
+    metaDescription: 'UPSSSC 01-Exam/2027: 105 posts, applications 15 Jan–5 Feb 2027. Photo and signature come from OTR; no fresh upload or resize is required for this mains form.',
+    source: {
+      label: 'UPSSSC advertisement 01-Exam/2027, dated 1 January 2027, §3(ii), p. 7 (issuer PDF; direct access unavailable at check)',
+      href: 'https://upsssc.gov.in/ViewPdf.aspx?ropTJRYN83gVoPTV+148LjPqsrs45NedcnQ+dPA1aTA=',
+      checked: '2 January 2027',
+    },
+    additionalSources: [
+      { label: 'Mirror of the 33-page issuer notice, p. 7 (OTR photo/signature procedure)', href: 'https://www.resultbharat.com/NOTICE/UPSSSC-Advt.No-01-2027-Notification.pdf#page=7' },
+      { label: 'Second copy of the issuer notice, p. 1 (dates and posts)', href: 'https://quicksarkari.org/wp-content/uploads/2027/01/UPSSSC_Assistant_Deputy_Controller_Advt_01-Exam-2027_Notification_QuickSarkari.pdf#page=1' },
+      { label: 'Official UPSSSC application website', href: 'https://upsssc.gov.in/' },
+    ],
+    intro: 'Assistant Deputy Controller (सहायक उपनियंत्रक), Directorate of Civil Defence: 105 vacancies. Applications are scheduled for 15 January–5 February 2027; fee adjustment and permitted corrections end 11 February 2027. The mains recruitment requires One-Time Registration (OTR), and a valid PET 2025 or PET 2026 score. सहायक उपनियंत्रक भर्ती में फोटो व हस्ताक्षर OTR से स्वतः आएंगे; इस मुख्य परीक्षा के आवेदन में नया फोटो या हस्ताक्षर अपलोड नहीं करना है।',
+    usageSteps: [
+      'If you do not already have an OTR number, complete the Commission’s OTR registration before applying. Check the actual OTR upload instructions for a new file; these are separate from the mains notice.',
+      'When the application opens on 15 January 2027, select advertisement 01-Exam/2027 in Live Advertisement on the official UPSSSC site and authenticate with your OTR number.',
+      'Check your prefilled photograph and signature. Section 3(ii), page 7, says these cannot be altered in the mains form; view them and continue. Do not resize or upload a second photo or signature for this form.',
+      'Enter educational and other required details and retain the applicable certificates. This notice does not specify a fresh certificate PDF file-size limit for the described application procedure.',
+      'OTR पहले पूरा करें, आधिकारिक आवेदन में पहले से दिख रहे फोटो व हस्ताक्षर जाँचें, फिर आगे बढ़ें। यदि OTR विवरण गलत है, तो आयोग के वर्तमान निर्देश देखें।',
+    ],
+    limitations: 'This is an informational guide, not an upload preset. The January advertisement does not specify new photo/signature KB, dimensions, DPI or a file format for the mains form. Do not use generic UPSSSC PET file sizes as requirements for this recruitment. Follow any updated directions when the application opens.',
+    rejectionReasons: [
+      'Using an invalid OTR number or not checking the prefilled photograph and signature.',
+      'Assuming an old PET resizing preset applies to this mains form.',
+      'Missing the 5 February application deadline or assuming the 11 February correction deadline allows a fresh application.',
+    ],
+    faqs: [
+      { q: 'What is the photo and signature size for UPSSSC Assistant Deputy Controller 2027?', a: 'There is no separate photo or signature upload in the mains form under §3(ii) of the notice. Saved OTR images appear automatically and cannot be modified there. Use the current OTR instructions only if registering or correcting OTR.' },
+      { q: 'When does the UPSSSC Assistant Deputy Controller form open?', a: 'The advertisement was issued 1 January 2027. The scheduled application period is 15 January to 5 February 2027; fee adjustment and permitted corrections close 11 February 2027.' },
+      { q: 'Is a new PDF upload size prescribed?', a: 'The published application procedure asks for qualification and relevant certificate details but does not prescribe a new numeric PDF upload limit. Check the actual portal if a separate field appears.' },
+      { q: 'यूपीएसएसएससी सहायक उपनियंत्रक में फोटो और सिग्नेचर का साइज कितना होना चाहिए?', a: 'विज्ञापन के बिंदु 3(ii) के अनुसार OTR में उपलब्ध फोटो और हस्ताक्षर अपने आप प्रदर्शित होंगे। मुख्य परीक्षा के आवेदन में उनको बदलना या नया अपलोड करना नहीं है।' },
+    ],
+    relatedSlugs: ['all-government-exams', 'image-compressor', 'signature-resizer'],
+  },
   {
     "slug": "jkssb-junior-assistant-signature-resizer",
     "kind": "exam",
@@ -2417,6 +2458,7 @@ for (const exam of EXAMS) {
     .map((candidate) => PRIMARY_EXAM_SLUG_MAP.get(candidate.id))
     .filter((candidate): candidate is string => Boolean(candidate));
   page.relatedSlugs = related.slice(0, Math.min(6, Math.max(4, sameCategory.length)));
+  if (exam.id === 'upsssc') page.relatedSlugs.unshift('upsssc-assistant-deputy-controller-2027-otr-guide');
 }
 
 // Exactly one core canonical page per preset family. Improve existing URLs

@@ -505,8 +505,27 @@ for (const [query,id,doc] of [['जेकेएसएसबी जूनिय�
   assert.equal(searchExams(query,1)[0]?.exam.id,id,query);
   assert.equal(getExamSearchHref(id,query),'/'+getPrimaryRootSlugForExam(id)+'#exam-doc-'+doc);
 }
-assert.equal(sitemapUrls.size,85);
+assert.equal(sitemapUrls.size,86);
 const dsssbHtml = fs.readFileSync(path.join(root,'.next/server/app/dsssb-image-resizer.html'),'utf8');
 assert.match(dsssbHtml,/NOT verified for advertisement 07\/2026/);
 assert.ok(dsssbHtml.includes('href="/tools/image-resizer"'));
 console.log('January 1: JKSSB Junior Assistant, NPCIL MAPS, DSSSB source and search checks passed.');
+
+// UPSSSC 01-Exam/2027 uses OTR images, not a new file upload preset.
+const otrGuideSlug = 'upsssc-assistant-deputy-controller-2027-otr-guide';
+const otrGuide = getSeoPageBySlug(otrGuideSlug);
+assert.equal(otrGuide.kind, 'guide');
+assert.equal(otrGuide.examId, undefined);
+assert.equal(getCanonicalSlugForPage(otrGuide), otrGuideSlug);
+assert.match(otrGuide.heroSpecPill, /No fresh upload/);
+assert.equal(otrGuide.source.checked, '2 January 2027');
+assert.ok(sitemap.includes(`<loc>${site}/${otrGuideSlug}</loc>\n<lastmod>2027-01-02`));
+const otrHtml = fs.readFileSync(path.join(root, '.next/server/app', otrGuideSlug + '.html'), 'utf8');
+assert.match(otrHtml, /No fresh upload/);
+assert.match(otrHtml, /Application photo, signature/);
+assert.doesNotMatch(otrHtml, /type="file"|Exam Upload Presets|Preset Specification Summary|\"@type\":\"WebApplication/);
+for (const slug of ['index', 'all-government-exams', 'upsssc-pet-image-resizer']) {
+  const html = fs.readFileSync(path.join(root, '.next/server/app', slug + '.html'), 'utf8');
+  assert.ok(html.includes('href="/'+otrGuideSlug+'"'), slug + ' missing OTR guide link');
+}
+console.log('UPSSSC OTR guide: accurate no-upload guidance, linked, canonical and schema verified.');

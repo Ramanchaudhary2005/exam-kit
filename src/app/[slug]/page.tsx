@@ -82,7 +82,7 @@ export default async function SeoLandingPage({ params }: PageProps) {
     : page.h1.split('(')[0].trim();
   const breadcrumbItems = page.kind === 'directory'
     ? [{ name: 'Home', path: '/' }, { name: 'All Government Exams', path: '/all-government-exams' }]
-    : page.kind === 'exam' || page.kind === 'dual_exam'
+    : page.kind === 'exam' || page.kind === 'dual_exam' || page.kind === 'guide'
       ? [{ name: 'Home', path: '/' }, { name: 'All Exams', path: '/all-government-exams' }, { name: pageLabel, path: `/${canonicalSlug}` }]
       : page.kind === 'kb_image'
         ? [{ name: 'Home', path: '/' }, { name: 'Image Resizer', path: '/tools/image-resizer' }, { name: pageLabel, path: `/${page.slug}` }]
@@ -123,7 +123,7 @@ export default async function SeoLandingPage({ params }: PageProps) {
                 <Link href={page.toolNoticeLink?.href ?? "/compress-image-to-20kb"} className="font-semibold underline">{page.toolNoticeLink?.label ?? "Custom 10–20 KB image tool"}</Link>.
               </p>
             )}
-            <span className="block">Notice checked {page.source.checked}. Follow the live portal instructions for exact file sizes; the tool displays existing exam presets.</span>
+            <span className="block">Notice checked {page.source.checked}. {page.kind === 'guide' ? 'Follow the current official portal instructions; no upload preset is provided for this guide.' : 'Follow the live portal instructions for exact file sizes; the tool displays existing exam presets.'}</span>
           </div>
         </aside>
       )}

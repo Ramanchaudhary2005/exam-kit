@@ -77,10 +77,12 @@ export function SeoBelowFold({ page, exams }: SeoBelowFoldProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppJsonLd) }}
-      />
+      {page.kind !== 'guide' && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppJsonLd) }}
+        />
+      )}
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-10">
         {/* 1. Official Size & Specification Table */}
@@ -176,7 +178,7 @@ export function SeoBelowFold({ page, exams }: SeoBelowFoldProps) {
         {(page.intro || page.usageSteps?.length || page.limitations) && (
           <div className="space-y-3">
             <h2 className="font-display text-lg font-semibold text-[#1F2937]">
-              How to use this tool
+              {page.kind === 'guide' ? 'Application photo, signature & OTR instructions' : 'How to use this tool'}
             </h2>
             {page.intro && (
               <p className="text-sm text-[#4B5563] leading-relaxed">{page.intro}</p>
