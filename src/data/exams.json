@@ -2437,6 +2437,9 @@
                 "Haryana CET",
                 "Haryana Patwari",
                 "Haryana Clerk",
+                "HSSC Police SI",
+                "HSSC TGT",
+                "हरियाणा HSSC",
                 "Group C",
                 "Group D"
             ],
@@ -2464,7 +2467,7 @@
                     "dpi": null,
                     "specialTool": "name_date_strip",
                     "rules": [
-                        "Photo par Name + Date strip aksar mandatory hoti hai; Group C kuch portals par 10–100 KB allowed hai."
+                        "2027 HSSC notices: white background, name and actual photo date. Existing size targets are generic; confirm official portal limits."
                     ]
                 },
                 "signature": {
@@ -2511,7 +2514,7 @@
                     "dpi": 150,
                     "specialTool": null,
                     "rules": [
-                        "10–500 KB unlocked PDF."
+                        "Generic preparation target only; confirm the current HSSC portal format and size."
                     ]
                 },
                 "qualification_category_certificate": {
@@ -2532,7 +2535,7 @@
                     "dpi": 150,
                     "specialTool": null,
                     "rules": [
-                        "Tight 10–100 KB PDF limit (post-wise vary karta hai)."
+                        "Generic preparation target only; check the applicable HSSC upload field."
                     ]
                 }
             }

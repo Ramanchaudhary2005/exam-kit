@@ -29,6 +29,41 @@ export async function nameDateStrip(opts: NameDateStripOptions): Promise<Process
   return finalizeCanvas(canvas, { minKB: opts.minKB, maxKB: opts.maxKB, fileName: opts.fileName ?? 'name_date' });
 }
 
+/** Adds a readable label below the complete photo without covering the face.
+ * The output has no imposed official KB or pixel target. */
+export async function photoWithNameDate(file: Blob, name: string, date: string): Promise<ProcessedFileResult> {
+  assertBrowser('Photo with name and date');
+  if (!name.trim() || !date.trim()) throw new Error('Enter both name and actual photograph date.');
+  const img = await decodeImage(file);
+  try {
+    const W = Math.min(1600, Math.max(400, img.width));
+    const photoH = Math.max(1, Math.round(img.height * W / img.width));
+    if (photoH > 3200) throw new Error('Choose a normal portrait photograph.');
+    const font = Math.max(16, Math.round(W * 0.043));
+    const labelH = Math.ceil(font * 3.2);
+    const canvas = makeCanvas(W, photoH + labelH);
+    const ctx = get2d(canvas);
+    paintBackground(ctx, W, photoH + labelH, WHITE);
+    drawContain(ctx, img.source, 0, 0, img.width, img.height, 0, 0, W, photoH);
+    ctx.fillStyle = '#000000';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const rows = [`Name: ${name.trim()}`, `Date: ${date.trim()}`];
+    for (const [i, row] of rows.entries()) {
+      let size = font;
+      ctx.font = `${size}px Arial, Helvetica, sans-serif`;
+      while (ctx.measureText(row).width > W * 0.94 && size > 12) {
+        ctx.font = `${--size}px Arial, Helvetica, sans-serif`;
+      }
+      if (ctx.measureText(row).width > W * 0.94) throw new Error('Name or date is too long to fit legibly.');
+      ctx.fillText(row, W / 2, photoH + labelH * (i === 0 ? 0.31 : 0.72));
+    }
+    return await finalizeCanvas(canvas, { fileName: 'photo_name_date' }, ['Check the actual portal format, pixel size and KB limit before submitting.']);
+  } finally {
+    img.dispose();
+  }
+}
+
 /**
  * UPSC triple-signature: stacks up to 3 signature images top-to-bottom into one
  * white canvas, then applies the size/KB rules.

@@ -55,6 +55,82 @@ export interface SeoPageConfig {
 
 export const SEO_PAGES: SeoPageConfig[] = [
   {
+    slug: 'hssc-image-resizer',
+    kind: 'exam',
+    examId: 'hssc_haryana',
+    primaryExamId: 'hssc_haryana',
+    focusDocumentKey: 'photo',
+    h1: 'HSSC Haryana 2027 Photo & Signature Resizer – Group C, TGT, Police SI',
+    heroSpecPill: 'White-background colour photo with name and date • Scanned signature • Confirm upload sizes',
+    metaTitle: 'HSSC 2027 Photo & Signature Resizer | Group C, TGT & Police SI',
+    metaDescription: 'Prepare HSSC 2027 photo with name and date, scanned signature and certificates. Group C, TGT and Police SI notices 01–09/2027; check current portal sizes.',
+    source: { label: 'HSSC official advertisements 01–09/2027 (1 January 2027)', href: 'https://hssc.gov.in/advertisement', checked: '2 January 2027' },
+    additionalSources: [
+      { label: 'HSSC 01/2027, Chapter 16, p. 10 (photo and documents)', href: 'https://hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-cdcb92880041/advertisements#page=10' },
+      { label: 'HSSC 02/2027, Chapter 16, p. 10', href: 'https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-cdcdc1cd0043/advertisements#page=10' },
+      { label: 'HSSC 03/2027 TGT, p. 11 (copy of issuer notice)', href: 'https://www.adda247.com/jobs/wp-content/uploads/sites/22/2027/01/01085059/3-2027-TGT-mewat-and-ROH.pdf#page=11' },
+      { label: 'HSSC 09/2027 Police SI, Chapter 7, p. 8', href: 'https://hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-cdfb09910054/advertisements#page=8' },
+    ],
+    toolNotice: 'IMPORTANT: The KB, pixel, format and PDF targets in the existing presets below are generic, NOT verified for advertisements 01–09/2027. Do not treat them as mandatory. For the new applications, enter the actual portal limits in the adjustable image tool.',
+    toolNoticeLink: { label: 'Adjustable image resizer', href: '/tools/image-resizer' },
+    intro: 'HSSC issued nine recruitment advertisements on 1 January 2027. Applications for 01–08/2027, including Group C and TGT posts, are scheduled 11–23 January; 09/2027 Police SI (374 posts) runs 11–25 January 2027. All nine notices ask for a recent scanned colour photograph against a white background with the candidate name and photograph date clearly marked, a scanned signature, and applicable documents. The TGT advertisement has separate fee and correction dates. हरियाणा HSSC 2027: सफेद बैकग्राउंड वाली हाल की रंगीन फोटो पर नाम और फोटो की तारीख साफ लिखें; हस्ताक्षर व जरूरी प्रमाणपत्र तैयार रखें।',
+    usageSteps: [
+      'Start with a recent, clear colour photograph taken against a white background. Open the Name + Date guided tool, upload the photo, then enter your full name and the actual date the photograph was taken. Download the combined JPG and check the label is legible.',
+      'Prepare a clear scan of your own signature. Keep education certificates from matriculation onward and applicable category documents, including the undertaking specified by your advertisement (Annexure IX for applicable Group C notices, VIII for TGT, V for Police SI).',
+      'From 11 January, read the upload fields on the actual official application. Resize the labelled photo and signature using the adjustable image resizer, or compress a PDF only if the portal specifically accepts PDF. Verify the finished format, dimensions and size before submission.',
+      'The 01–08 application deadline is 23 January; the Police SI deadline is 25 January. For TGT, fee payment closes 25 January and permitted corrections run 26–28 January. Check your own notice and do not confuse correction windows with application deadlines.',
+    ],
+    limitations: 'The notices establish the photo/name/date and signature requirements, but the new numeric file limits and dimensions are not confirmed. Existing HSSC preset ranges are legacy preparation targets, not confirmed 2027 requirements. The name/date tool adds the label to an existing photo; it does not replace a white-background photograph or establish official size, placement or acceptance. Check the portal after applications open.',
+    rejectionReasons: [
+      'Missing or unreadable name and actual photograph date, unclear face, or non-white background.',
+      'Uploading an outdated, incorrect, or unreadable signature or missing applicable certificates and undertaking.',
+      'Assuming a legacy preset or another advertisement’s file limits apply without checking the current portal.',
+    ],
+    faqs: [
+      { q: 'What is the HSSC 2027 photo size and signature size?', a: 'The January notices require a recent white-background colour photo with name and date, and a scanned signature. Exact 2027 KB, pixels and file formats were not confirmed in the reviewed notices; follow the actual upload fields.' },
+      { q: 'How do I add name and date to an HSSC photo?', a: 'Use the Name + Date guided tool, choose your recent white-background photograph, enter your name and actual photograph date, and download the combined JPG. Adjust the final file to the portal instructions.' },
+      { q: 'When are HSSC Group C, TGT and Police SI applications open?', a: '01–08/2027 are scheduled 11–23 January; 09/2027 Police SI is scheduled 11–25 January 2027. TGT has separate fee and correction dates.' },
+      { q: 'HSSC 2027 फोटो और हस्ताक्षर का साइज कितना है?', a: 'फोटो पर नाम और तारीख, सफेद बैकग्राउंड तथा स्कैन किया हुआ हस्ताक्षर जरूरी है। नए विज्ञापनों के KB और पिक्सल अभी पुष्टि नहीं हुए हैं; आवेदन पोर्टल के निर्देश देखें।' },
+    ],
+    relatedSlugs: ['image-compressor', 'signature-resizer', 'passport-size-photo-maker', 'all-government-exams'],
+  },
+  {
+    slug: 'indian-navy-ssc-officer-photo-document-guide',
+    kind: 'guide',
+    selfCanonical: true,
+    h1: 'Indian Navy SSC Officer January 2028 Photo & Document Upload Guide',
+    heroSpecPill: 'Recent colour passport photograph • Original scanned documents • JPG/TIFF',
+    metaTitle: 'Indian Navy SSC Officer Jan 2028 Photo & Document Upload Guide',
+    metaDescription: 'Indian Navy SSC Jan 2028 (ST 28): apply 1 Jan–4 Feb 2027. Recent colour passport photo, scanned marksheets and certificates in JPG/TIFF; check portal size.',
+    source: { label: 'Indian Navy SSC Officer January 2028 notice, §11.2, p. 2 (copy of issuer notice; direct PDF unavailable at check)', href: 'https://indianewjobs.com/wp-content/uploads/2026/12/SSC_Jan_28_Notification.pdf#page=2', checked: '2 January 2027' },
+    additionalSources: [
+      { label: 'Original issuer PDF (direct access unavailable at check)', href: 'https://www.joinindiannavy.gov.in/files/SSC_Jan_28_Notification.pdf' },
+      { label: 'Official Indian Navy recruitment website', href: 'https://www.joinindiannavy.gov.in/' },
+    ],
+    toolNotice: 'The notice does not state numeric size or pixel limits. Our image tools export JPG, not TIFF. If the portal accepts JPG in your field, enter its actual upload limits in the adjustable tool.',
+    toolNoticeLink: { label: 'Custom JPG image resizer', href: '/tools/image-resizer' },
+    intro: 'Indian Navy Short Service Commission Officer January 2028 (ST 28) course: 270 tentative vacancies, applications scheduled 1 January–4 February 2027. Section 11.2 asks for a recent colour passport-size photograph and scanned originals of applicable educational and other documents in JPG/TIFF. This officer recruitment is separate from Agniveer recruitment. भारतीय नौसेना SSC Officer जनवरी 2028: रंगीन पासपोर्ट फोटो और मूल शैक्षणिक दस्तावेजों के स्कैन तैयार रखें; पोर्टल पर दिख रहे साइज और फॉर्मेट का पालन करें।',
+    usageSteps: [
+      'Prepare a recent colour passport-size photograph and scan the original applicable marksheets and documents clearly.',
+      'The notice specifies marksheets through the fifth semester for regular BE/BTech, seventh for integrated courses, and all semesters for other degrees, as applicable. Keep proof of date of birth and applicable CGPA conversion and other certificates ready.',
+      'Follow the official Navy application fields. If JPG is accepted, use the adjustable image resizer or image converter to meet the exact field limits while preserving legibility. For TIFF, use a TIFF-capable tool; ExamResizer does not export TIFF.',
+      'Check each document preview before submitting the official application. Do not use Agniveer presets or guess a separate signature limit.',
+    ],
+    limitations: 'This is an informational guide, not a confirmed upload preset. Section 11.2 specifies JPG/TIFF but does not establish numeric KB or pixel limits or a separate signature requirement. No TIFF conversion or official application submission is performed here. If the portal displays additional requirements, follow those instructions.',
+    rejectionReasons: [
+      'Blurry or illegible photo, scanned copy missing parts of an original document, or incorrect format for the particular field.',
+      'Missing applicable marksheets, DOB proof or required CGPA conversion/certificates.',
+      'Using an unrelated Agniveer upload preset or treating an inferred file size as official.',
+    ],
+    faqs: [
+      { q: 'What is the Indian Navy SSC Officer Jan 2028 photo size?', a: 'The notice asks for a recent colour passport-size photograph, with documents in JPG/TIFF. No numeric KB or pixel limits are stated in §11.2; use the actual application field limits.' },
+      { q: 'What documents should I scan for Navy SSC Officer?', a: 'The relevant original marksheets, DOB proof, applicable CGPA conversion and certificates, and a recent photo. Follow the exact document list for your qualification and entry.' },
+      { q: 'Can ExamResizer create TIFF files or a Navy SSC signature preset?', a: 'No. Our adjustable image tools export JPG, and the reviewed notice does not specify a separate signature size. Use a TIFF-capable tool if required.' },
+      { q: 'नेवी SSC Officer 2028 फोटो और दस्तावेज का साइज क्या है?', a: 'नोटिस में JPG/TIFF और हाल की रंगीन पासपोर्ट फोटो का निर्देश है। निश्चित KB या पिक्सल नहीं दिए गए हैं। आवेदन पोर्टल के निर्देश देखें।' },
+    ],
+    relatedSlugs: ['image-compressor', 'passport-size-photo-maker', 'agniveer-image-resizer', 'all-government-exams'],
+  },
+  {
     slug: 'upsssc-assistant-deputy-controller-2027-otr-guide',
     kind: 'guide',
     selfCanonical: true,
@@ -2458,6 +2534,8 @@ for (const exam of EXAMS) {
     .map((candidate) => PRIMARY_EXAM_SLUG_MAP.get(candidate.id))
     .filter((candidate): candidate is string => Boolean(candidate));
   page.relatedSlugs = related.slice(0, Math.min(6, Math.max(4, sameCategory.length)));
+  if (exam.id === 'hssc_haryana') page.relatedSlugs.unshift('image-compressor', 'signature-resizer', 'passport-size-photo-maker', 'compress-pdf-to-100kb');
+  if (exam.id === 'agniveer') page.relatedSlugs.unshift('indian-navy-ssc-officer-photo-document-guide');
   if (exam.id === 'upsssc') page.relatedSlugs.unshift('upsssc-assistant-deputy-controller-2027-otr-guide');
 }
 
@@ -2467,7 +2545,7 @@ for (const exam of EXAMS) {
   const slug = PRIMARY_EXAM_SLUG_MAP.get(exam.id);
   const page = SEO_PAGES.find((candidate) => candidate.slug === slug);
   if (!page) throw new Error(`Missing canonical SEO page for ${exam.id}`);
-  if (!['ssc', 'jee_main_2027', 'barc_oces_dgfs_2027', 'rrb_group_d', 'cuet_pg_2027', 'nabard_grade_a', 'nscl_recruitment', 'bank_of_maharashtra_go', 'rcf_recruitment', 'ippb_cyber_security', 'nhpc_recruitment', 'up_police_si_asi', 'icg_ac_2028', 'ladakh_lssssb', 'crpf_paramedical', 'eastern_railway_apprentice', 'tgpsc_technical', 'kea_agriculture', 'oicl_ao', 'jkssb_junior_assistant', 'npcil_maps', 'dsssb'].includes(exam.id)) {
+  if (!['ssc', 'jee_main_2027', 'barc_oces_dgfs_2027', 'rrb_group_d', 'cuet_pg_2027', 'nabard_grade_a', 'nscl_recruitment', 'bank_of_maharashtra_go', 'rcf_recruitment', 'ippb_cyber_security', 'nhpc_recruitment', 'up_police_si_asi', 'icg_ac_2028', 'ladakh_lssssb', 'crpf_paramedical', 'eastern_railway_apprentice', 'tgpsc_technical', 'kea_agriculture', 'oicl_ao', 'jkssb_junior_assistant', 'npcil_maps', 'dsssb', 'hssc_haryana'].includes(exam.id)) {
     page.h1 = getExamSearchHeading(exam);
     page.metaTitle = getExamSearchTitle(exam);
     page.metaDescription = getExamSearchDescription(exam);
